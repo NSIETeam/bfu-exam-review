@@ -1,0 +1,60 @@
+name: Import review materials
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download published site assets
+        shell: bash
+        run: |
+          python3 - <<'PYCODE'
+          import os, re, urllib.parse, urllib.request
+          base = "https://final-review-papers.app.workbuddy.host"
+          share = "sharecode=AIRV5E6ME3"
+          def get(url, path):
+              os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+              with urllib.request.urlopen(url, timeout=60) as r:
+                  data = r.read()
+              with open(path, "wb") as f:
+                  f.write(data)
+              print(path, len(data))
+          index_url = base + "/?" + share
+          html = urllib.request.urlopen(index_url, timeout=60).read().decode("utf-8")
+          with open("index.html", "w", encoding="utf-8") as f:
+              f.write(html)
+          for rel in re.findall(r'href="(files/[^"]+\.pdf)"', html):
+              url = base + "/" + urllib.parse.quote(rel) + "?" + share
+              get(url, rel)
+          for rel in ["quiz/xi.html", "quiz/mao.html"]:
+              get(base + "/" + rel + "?" + share, rel)
+          PYCODE
+
+      - name: Write docs and licenses
+        shell: bash
+        run: |
+          printf %s 'IyDmnJ/mnKvlpI3kuaDotYTmlpnnq5kKCumdmeaAgei1hOaWmeermSArIOS4pOenkeWIt+mimOermeOAguaXoOWQjuerr+OAgeaXoOi0puWPt+OAgeaXoOmimOW6k+aOpeWPo++8m+WBmumimOi/m+W6puS/neWtmOWcqOa1j+iniOWZqCBgbG9jYWxTdG9yYWdlYOOAggoKIyMg5YaF5a65CgotIOWFreenkeaJk+WNsOi1hOaWme+8muamgueOh+iuuuOAgeaVsOWtl+eUteWtkOaKgOacr+OAgeaVsOaNrue7k+aehOOAgeiuoeeul+acuue7hOaIkOWOn+eQhuOAgeS5oOamguOAgeavm+amggotIOavj+enke+8mjEg5Lu96K6y5LmJICsgNSDlpZfmqKHmi5/ljbfvvIxQREYg5YWxIDQyIOS7vQotIOWcqOe6v+WIt+mimO+8mgogIC0g5Lmg5qaC77yaNTU4IOmimO+8jDE3IOeroO+8jDcg57G76aKY5Z6LCiAgLSDmr5vmpoLvvJoyNzkg6aKY77yM5a+86K66ICsgOCDnq6DvvIw3IOexu+mimOWeiwotIOmimOWei++8muWNlemAieOAgeWkmumAieOAgeWIpOaWreOAgeWhq+epuuOAgeaOkuW6j+OAgei/nue6v+OAgeS4u+WKqOWbnuW/hi/mnZDmlpnliIbmnpAKLSDplJnpopjlpI3kuaDvvJrlkIzogIPngrnjgIHkuI3lkIzpopjlnovnmoTnm7jkvLzpopjmjqjojZDvvJvplJnpopjlnKjmnKzova7mnKvlsL7ph43njrAKCiMjIOWcqOe6v+iuv+mXrgoKR2l0SHViIFBhZ2Vz77yaaHR0cHM6Ly9uc2lldGVhbS5naXRodWIuaW8vZmluYWwtcmV2aWV3LWh1Yi8KCiMjIOebruW9lQoKYGBgdGV4dAouCuKUnOKUgOKUgCBpbmRleC5odG1sICAgICAgICAgICAgICAjIOi1hOaWmeS4i+i9vemmlumhtQrilJzilIDilIAgZmlsZXMvICAgICAgICAgICAgICAgICAgIyA0MiDku70gUERGCuKUnOKUgOKUgCBxdWl6LyAgICAgICAgICAgICAgICAgICAjIOWNleaWh+S7tuWIt+mimOerme+8iFBhZ2VzIOWunumZhei/kOihjOeJiOacrO+8iQrilJzilIDilIAgc3JjLwrilIIgICDilJzilIDilIAgeGktcXVpei8gICAgICAgICAgICAjIOS5oOamguWIt+mimOermea6kOeggQrilIIgICDilJTilIDilIAgbWFvLXF1aXovICAgICAgICAgICAjIOavm+amguWIt+mimOermea6kOeggQrilJTilIDilIAgc2NyaXB0cy9idWlsZF9xdWl6LnB5ICAgIyDku47mupDnoIHph43lu7rljZXmlofku7bliLfpopjnq5kKYGBgCgojIyDmnKzlnLDov5DooYwKCmBgYGJhc2gKcHl0aG9uMyAtbSBodHRwLnNlcnZlciA4MDAwCiMg5omT5byAIGh0dHA6Ly9sb2NhbGhvc3Q6ODAwMC8KYGBgCgrnm7TmjqXlj4zlh7sgYGluZGV4Lmh0bWxgIOS5n+iDveeUqO+8jOS9humDqOWIhua1j+iniOWZqOS8mumZkOWItuacrOWcsOaWh+S7tuWKoOi9ve+8m+aOqOiNkOeUqOacrOWcsCBIVFRQIOacjeWKoeOAggoKIyMg6YeN5bu65Yi36aKY56uZCgpgcXVpei94aS5odG1sYCDlkowgYHF1aXovbWFvLmh0bWxgIOaYr+aKiiBgc3JjL2Ag5Lit55qEIENTU+OAgemimOW6k+WSjOW8leaTjuWGheiBlOWQjueahOWNleaWh+S7tueJiOacrOOAguS/ruaUuea6kOeggeWQjuaJp+ihjO+8mgoKYGBgYmFzaApweXRob24zIHNjcmlwdHMvYnVpbGRfcXVpei5weQpgYGAKCiMjIOmakOengQoK5peg5pyN5Yqh5Zmo44CB5peg55m75b2V44CB5peg6L+b5bqm5LiK5Lyg44CC5YGa6aKY6K6w5b2V5Y+q5a2Y5Zyo5b2T5YmN5rWP6KeI5Zmo77yb5o2i5rWP6KeI5Zmo5oiW5riF6Zmk57yT5a2Y5Lya5Lii5aSx44CC6aaW6aG15YyF5ZCr5Yy/5ZCN6K6/6Zeu57uf6K6h6ISa5pys77yM5LiN5pS26ZuG6aKY55uu562U5qGI5oiW5Liq5Lq65L+h5oGv44CCCgojIyDlh4bnoa7mgKfovrnnlYwKCi0g5pWw5a2X55S15a2Q5oqA5pyv44CB5pWw5o2u57uT5p6E77ya5Y236Z2i57uT5p6E6LS06L+R5pys5qCh6L+R5bm055yf6aKY44CCCi0g5qaC546H6K6677ya5oyJIDIwMjEg5bm06KGl6ICD5Y235aSN5Y6f77yM5YiG5YC85Li65aSN5Y6f5YC844CCCi0g6K6h566X5py657uE5oiQ5Y6f55CG77ya5L6d5o2uIDIwMTgg5bm05Zue5b+G54mI77yM5YiG5YC85Li65aSN5Y6f5YC844CCCi0g5Lmg5qaC77ya5rKh5pyJ5Y+v55So55yf6aKY57uT5p6E77yM5Y236Z2i5Li66K6+5a6a5YC844CCCi0g5q+b5qaC77ya5Y236Z2i5Y+W6Ieq55yf5a6eIEEg5Y2377yM5YaF5a655oyJIDIwMjMg54mI5pWZ5p2Q6YeN5YaZ44CCCgrpopjnm67nlKjkuo7lpI3kuaDvvIzkuI3mm7/ku6PmlZnmnZDjgIHmlZnluIjorrLop6PmiJbmraPlvI/ogIPor5XopoHmsYLjgIIKCiMjIOiuuOWPrwoKLSDku6PnoIHvvIhgLmpzYOOAgWAuY3NzYOOAgWAucHlg44CB5p6E5bu66ISa5pys77yJ77yaTUlU77yM6KeBIFtMSUNFTlNFXShMSUNFTlNFKeOAggotIFBERiDkuI7popjnm64v6Kej5p6Q5YaF5a6577yaQ0MgQlktTkMtU0EgNC4w77yM6KeBIFtDT05URU5ULUxJQ0VOU0UubWRdKENPTlRFTlQtTElDRU5TRS5tZCnjgIIKCuS4jeWMheWQq+S4quS6uuaWh+aho+OAgeaKpemUgOadkOaWmeaIluWOn+Wni+engeWvhueslOiusOOAggo=' | base64 -d > README.md
+          printf %s 'TUlUIExpY2Vuc2UKCkNvcHlyaWdodCAoYykgMjAyNiBmaW5hbC1yZXZpZXctaHViIGNvbnRyaWJ1dG9ycwoKUGVybWlzc2lvbiBpcyBoZXJlYnkgZ3JhbnRlZCwgZnJlZSBvZiBjaGFyZ2UsIHRvIGFueSBwZXJzb24gb2J0YWluaW5nIGEgY29weQpvZiB0aGlzIHNvZnR3YXJlIGFuZCBhc3NvY2lhdGVkIGRvY3VtZW50YXRpb24gZmlsZXMgKHRoZSAiU29mdHdhcmUiKSwgdG8gZGVhbAppbiB0aGUgU29mdHdhcmUgd2l0aG91dCByZXN0cmljdGlvbiwgaW5jbHVkaW5nIHdpdGhvdXQgbGltaXRhdGlvbiB0aGUgcmlnaHRzCnRvIHVzZSwgY29weSwgbW9kaWZ5LCBtZXJnZSwgcHVibGlzaCwgZGlzdHJpYnV0ZSwgc3VibGljZW5zZSwgYW5kL29yIHNlbGwKY29waWVzIG9mIHRoZSBTb2Z0d2FyZSwgYW5kIHRvIHBlcm1pdCBwZXJzb25zIHRvIHdob20gdGhlIFNvZnR3YXJlIGlzCmZ1cm5pc2hlZCB0byBkbyBzbywgc3ViamVjdCB0byB0aGUgZm9sbG93aW5nIGNvbmRpdGlvbnM6CgpUaGUgYWJvdmUgY29weXJpZ2h0IG5vdGljZSBhbmQgdGhpcyBwZXJtaXNzaW9uIG5vdGljZSBzaGFsbCBiZSBpbmNsdWRlZCBpbiBhbGwKY29waWVzIG9yIHN1YnN0YW50aWFsIHBvcnRpb25zIG9mIHRoZSBTb2Z0d2FyZS4KClRIRSBTT0ZUV0FSRSBJUyBQUk9WSURFRCAiQVMgSVMiLCBXSVRIT1VUIFdBUlJBTlRZIE9GIEFOWSBLSU5ELCBFWFBSRVNTIE9SCklNUExJRUQsIElOQ0xVRElORyBCVVQgTk9UIExJTUlURUQgVE8gVEhFIFdBUlJBTlRJRVMgT0YgTUVSQ0hBTlRBQklMSVRZLApGSVRORVNTIEZPUiBBIFBBUlRJQ1VMQVIgUFVSUE9TRSBBTkQgTk9OSU5GUklOR0VNRU5ULiBJTiBOTyBFVkVOVCBTSEFMTCBUSEUKQVVUSE9SUyBPUiBDT1BZUklHSFQgSE9MREVSUyBCRSBMSUFCTEUgRk9SIEFOWSBDTEFJTSwgREFNQUdFUyBPUiBPVEhFUgpMSUFCSUxJVFksIFdIRVRIRVIgSU4gQU4gQUNUSU9OIE9GIENPTlRSQUNULCBUT1JUIE9SIE9USEVSV0lTRSwgQVJJU0lORyBGUk9NLApPVVQgT0YgT1IgSU4gQ09OTkVDVElPTiBXSVRIIFRIRSBTT0ZUV0FSRSBPUiBUSEUgVVNFIE9SIE9USEVSIERFQUxJTkdTIElOIFRIRQpTT0ZUV0FSRS4K' | base64 -d > LICENSE
+          printf %s 'IyDlhoXlrrnorrjlj68KCmBmaWxlcy9gIOS4i+eahCBQREbjgIFgcXVpei9gIOS4jiBgc3JjL2Ag5Lit55qE6aKY55uu44CB562U5qGI44CB6Kej5p6Q44CB5Y+j6K+A44CB6K6y5LmJ5paH5pys77yM6YeH55SoICoqQ0MgQlktTkMtU0EgNC4wKirjgIIKCi0g5YWB6K6477ya5Zyo6Z2e5ZWG5Lia5p2h5Lu25LiL5YiG5Lqr44CB5L+u5pS544CB5a2m5Lmg5L2/55So44CCCi0g6KaB5rGC77ya572y5ZCN5Y6f5L2c6ICFL+mhueebruadpea6kO+8m+a0vueUn+WGheWuueS9v+eUqOebuOWQjOiuuOWPr+OAggotIOemgeatou+8muWVhuS4muS9v+eUqOOAggoK5a6M5pW05rOV5b6L5paH5pys77yaaHR0cHM6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL2xpY2Vuc2VzL2J5LW5jLXNhLzQuMC9sZWdhbGNvZGUKCuS7o+eggeaWh+S7tuS7jeaMieS7k+W6k+agueebruW9lSBgTElDRU5TRWDvvIhNSVTvvInmjojmnYPjgILoi6XlhoXlrrnkuI7ku6PnoIHpmr7ku6XljLrliIbvvIzku6Xmlofku7bmiYDlnKjnm67lvZXkuLrlh4bvvJpgZmlsZXMvYCDkuI7popjlupPmlbDmja7mjIkgQ0MgQlktTkMtU0EgNC4w77yM5byV5pOO5ZKM5p6E5bu66ISa5pys5oyJIE1JVOOAggo=' | base64 -d > CONTENT-LICENSE.md
+          touch .nojekyll
+
+      - name: Commit imported files
+        shell: bash
+        run: |
+          git config user.name "NSIETeam"
+          git config user.email "NSIETeam@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Import review PDFs and standalone quiz sites"
+            git push
+          fi
