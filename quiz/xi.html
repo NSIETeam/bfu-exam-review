@@ -1,0 +1,1531 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>习概 · 刷题</title>
+<meta name="description" content="习近平新时代中国特色社会主义思想概论 期末刷题：口诀记忆 + 分章练习 + 错题相似题追问">
+<style>
+/* 习概刷题站 —— 黑白极简：只有黑线、黑字、白底 */
+:root{
+  --ink:#111;
+  --paper:#fff;
+  --hair:#d9d9d9;
+  --mid:#6b6b6b;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,serif;
+  --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:none;cursor:pointer}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+
+/* ---------- 顶栏 ---------- */
+.top{border-bottom:1px solid var(--ink);position:sticky;top:0;background:var(--paper);z-index:20}
+.topin{display:flex;align-items:baseline;justify-content:space-between;height:60px}
+.brand{font-family:var(--serif);font-size:19px;letter-spacing:.16em}
+.brand span{color:var(--mid);margin-left:.5em;font-size:13px;letter-spacing:.1em}
+.tabs{display:flex;gap:22px;font-size:14px;letter-spacing:.05em}
+.tabs a{padding:4px 0;border-bottom:1px solid transparent;color:var(--mid)}
+.tabs a.on{color:var(--ink);border-bottom-color:var(--ink)}
+
+/* ---------- 通用 ---------- */
+.page{padding:52px 0 96px;animation:fade .22s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mid)}
+h1{font-family:var(--serif);font-size:32px;line-height:1.32;font-weight:600;letter-spacing:.02em;margin:10px 0 14px}
+h2{font-family:var(--serif);font-size:20px;font-weight:600;letter-spacing:.04em;margin:44px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--ink)}
+h3{font-family:var(--serif);font-size:17px;font-weight:600;margin:0 0 8px}
+p{margin:0 0 12px}
+.lede{color:var(--mid);font-size:15px}
+.small{font-size:13px;color:var(--mid)}
+.rule{height:1px;background:var(--ink);margin:28px 0}
+hr.hair{border:0;border-top:1px solid var(--hair);margin:20px 0}
+
+/* ---------- 首页 ---------- */
+.hero{border-bottom:1px solid var(--ink);padding-bottom:26px;margin-bottom:6px}
+.hero .num{font-family:var(--mono);font-size:12px;letter-spacing:.18em;color:var(--mid)}
+.stats{display:flex;gap:0;border:1px solid var(--ink);margin:26px 0 42px}
+.stats div{flex:1;padding:16px 18px;border-right:1px solid var(--ink)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-family:var(--mono);font-size:24px;font-weight:500;line-height:1.2}
+.stats span{font-size:12px;color:var(--mid);letter-spacing:.08em}
+
+.list{border-top:1px solid var(--ink)}
+.row{display:flex;align-items:center;gap:16px;padding:15px 2px;border-bottom:1px solid var(--hair);transition:background .15s}
+.row:hover{background:#fafafa}
+.row .idx{font-family:var(--mono);font-size:12px;color:var(--mid);width:26px;flex:none}
+.row .tt{flex:1;min-width:0}
+.row .tt b{display:block;font-family:var(--serif);font-size:16.5px;font-weight:600;letter-spacing:.02em}
+.row .tt em{display:block;font-style:normal;font-size:12.5px;color:var(--mid);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .pg{font-family:var(--mono);font-size:12px;color:var(--mid);flex:none;letter-spacing:.04em}
+.bar{width:56px;height:4px;border:1px solid var(--ink);flex:none;position:relative;background:var(--paper)}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--ink);display:block}
+
+/* ---------- 章节速记 ---------- */
+.trick{border:1px solid var(--ink);padding:22px 24px;margin:0 0 18px}
+.trick .mouth{font-family:var(--serif);font-size:26px;letter-spacing:.16em;line-height:1.5;margin-bottom:4px}
+.trick .gloss{font-size:14px;color:var(--mid);margin-bottom:14px;letter-spacing:.02em}
+.trick ol,.trick ul{margin:0 0 0 18px;font-size:15px}
+.trick li{margin:5px 0}
+.trick li b{font-weight:600}
+.note{border-left:2px solid var(--ink);padding:2px 0 2px 14px;font-size:14px;color:#333;margin-top:14px}
+.note em{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--mid);display:block;margin-bottom:3px}
+
+/* ---------- 题目 ---------- */
+.qhead{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;color:var(--mid);padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.qhead .prog i{font-style:normal;color:var(--ink)}
+.qhead .back:hover{text-decoration:underline}
+.stem{font-family:var(--serif);font-size:20px;line-height:1.72;margin:26px 0 22px;letter-spacing:.01em}
+.stem .tag{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--mid);margin-right:8px;vertical-align:2px}
+.opt{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--ink);padding:13px 16px;margin-bottom:10px;background:var(--paper);transition:background .12s,color .12s}
+.opt:hover{background:#f6f6f6}
+.opt .k{font-family:var(--mono);font-size:12px;width:18px;flex:none;text-align:center;line-height:1.7;border:1px solid var(--ink);height:20px;display:inline-flex;align-items:center;justify-content:center;margin-top:3px}
+.opt .v{flex:1;font-size:15.5px;line-height:1.7}
+.opt.pick{border-width:2px}
+.opt.right{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.opt.right .k{border-color:var(--paper);color:var(--paper)}
+.opt.wrong{background:var(--paper);color:var(--ink);border-style:dashed}
+.opt.wrong .v{text-decoration:line-through;text-decoration-thickness:1px}
+.opt.wrong .k{border-style:dashed}
+.opt[disabled]{cursor:default}
+.opt[disabled]:hover{background:var(--paper)}
+.opt.right[disabled]:hover{background:var(--ink)}
+
+.mark{font-family:var(--mono);font-size:12px;letter-spacing:.16em;margin-right:6px;flex:none;line-height:1.9}
+
+.verdict{display:flex;align-items:center;gap:12px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:10px 0;margin:22px 0 0;font-family:var(--mono);font-size:12px;letter-spacing:.16em}
+.verdict b{font-family:var(--serif);font-size:17px;letter-spacing:.06em;font-weight:600}
+.exp{border-left:1px solid var(--ink);padding:6px 0 6px 16px;margin:20px 0 0;font-size:14.5px;line-height:1.85;color:#222}
+.exp em{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--mid);display:block;margin-bottom:6px}
+
+/* 相似题推荐 */
+.sim{margin-top:26px;border:1px solid var(--ink);padding:18px 20px}
+.sim h4{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--mid);font-weight:400;margin-bottom:12px}
+.sim .sq{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--hair);font-size:14px;line-height:1.6;width:100%;text-align:left}
+.sim .sq:first-of-type{border-top:0}
+.sim .sq:hover{background:#fafafa}
+.sim .sq .n{font-family:var(--mono);font-size:11px;color:var(--mid);flex:none;line-height:2}
+.sim .sq span{flex:1}
+.sim .sq .meta{font-style:normal;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--mid);flex:none;white-space:nowrap}
+
+/* ---------- 按钮 ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--ink);padding:11px 22px;font-size:14px;letter-spacing:.06em;background:var(--paper);color:var(--ink);transition:background .14s,color .14s}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:var(--paper);color:var(--ink)}
+.btn.ghost{border-color:var(--hair);color:var(--mid)}
+.btn.ghost:hover{background:var(--paper);color:var(--ink);border-color:var(--ink)}
+.btn.sm{padding:6px 12px;font-size:12.5px;letter-spacing:.04em}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;align-items:center}
+.acts .sp{flex:1}
+
+/* ---------- 结果 ---------- */
+.score{display:flex;align-items:flex-end;gap:14px;margin:8px 0 4px}
+.score b{font-family:var(--mono);font-size:64px;line-height:.9;font-weight:400;letter-spacing:-.02em}
+.score span{font-size:13px;color:var(--mid);padding-bottom:6px;letter-spacing:.08em}
+.wlist{border-top:1px solid var(--ink);margin-top:16px}
+.witem{padding:14px 0;border-bottom:1px solid var(--hair);font-size:14.5px}
+.witem .q{font-family:var(--serif);font-size:15.5px;line-height:1.65}
+.witem .a{font-size:13px;color:var(--mid);margin-top:6px;font-family:var(--mono);letter-spacing:.02em}
+
+.empty{border:1px dashed var(--hair);padding:40px 24px;text-align:center;color:var(--mid);font-size:14px;margin-top:20px}
+.foot{border-top:1px solid var(--ink);margin-top:60px;padding:18px 0 40px;font-size:11.5px;color:var(--mid);font-family:var(--mono);letter-spacing:.08em;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* ---------- v2：权重与多题型 ---------- */
+.mixbar{margin:0 0 16px;padding-bottom:22px;border-bottom:1px solid var(--hair)}
+.typeline{display:flex;flex-wrap:wrap;gap:8px 18px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--mid);margin:14px 0 4px}
+.typeline span,.typeline a{border-bottom:1px solid var(--hair);padding-bottom:2px}
+.typeline a:hover{color:var(--ink);border-bottom-color:var(--ink)}
+.chapter-types{margin-top:18px}
+.priority{font-family:var(--mono);font-size:10px;letter-spacing:.08em;border:1px solid var(--hair);padding:1px 6px;white-space:nowrap;color:var(--mid)}
+.priority.p4,.priority.p5{border-color:var(--ink);color:var(--ink)}
+.material{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:18px 0;margin:24px 0 4px;font-size:15px;line-height:1.9;color:#333}
+.material em,.model em{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--mid);font-style:normal;margin-bottom:8px}
+.fillbox{border:1px solid var(--ink);padding:18px 20px;margin-bottom:14px}
+.fillhint{font-size:12px;color:var(--mid);margin-bottom:12px}
+.blankrow{display:flex;align-items:center;gap:12px;border-top:1px solid var(--hair);padding:10px 0}
+.blankrow>span{font-family:var(--mono);font-size:11px;color:var(--mid)}
+.blank{width:100%;border:0;border-bottom:1px solid var(--ink);background:var(--paper);color:var(--ink);font:inherit;padding:7px 2px;outline:none;border-radius:0}
+.blank:focus{border-bottom-width:2px}
+.seqchosen{min-height:64px;border:1px solid var(--ink);padding:14px 18px;margin-bottom:12px}
+.seqchosen ol{margin-left:20px}.seqchosen li{padding:5px 0;font-size:14.5px}
+.seqpool{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.seqitem{border:1px solid var(--hair);text-align:left;padding:11px 14px;background:var(--paper);font-size:14.5px;line-height:1.6}
+.seqitem:hover{border-color:var(--ink)}.seqitem:disabled{opacity:.28;text-decoration:line-through;cursor:default}
+.matchbox{border-top:1px solid var(--ink)}
+.matchrow{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;padding:14px 0;border-bottom:1px solid var(--hair);font-size:14.5px}
+.matchsel{width:100%;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font:inherit;font-size:13px;padding:9px;border-radius:0}
+.recalltext{width:100%;resize:vertical;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font:inherit;font-size:15px;line-height:1.8;padding:15px 16px;border-radius:0;outline:none}
+.recalltext:focus{border-width:2px}
+.answerline{font-size:14.5px;border-left:2px solid var(--ink);padding:6px 0 6px 14px;margin-top:16px;line-height:1.8}
+.model{border:1px solid var(--ink);padding:20px 22px;margin-top:22px;font-size:15px;line-height:1.9}
+.points{margin:18px 0 10px}.points>b{font-family:var(--mono);font-size:12px;font-weight:400;display:block;margin-bottom:8px}
+.points div{display:flex;flex-wrap:wrap;gap:7px}.points span{font-size:12px;border:1px dashed var(--hair);padding:4px 8px;color:var(--mid)}.points span.hit{border-style:solid;border-color:var(--ink);color:var(--ink)}
+.requeue{margin-top:14px}.minitype,.sqtype{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--mid);margin-right:8px;font-weight:400}
+
+/* ---------- 移动端 ---------- */
+@media(max-width:640px){
+  .wrap{padding:0 18px}
+  h1{font-size:26px}
+  .stem{font-size:18px}
+  .trick .mouth{font-size:22px;letter-spacing:.1em}
+  .stats b{font-size:19px}
+  .stats div{padding:12px 12px}
+  .score b{font-size:48px}
+  .topin{height:54px}
+  .tabs{gap:16px;font-size:13px}
+  .brand{font-size:17px}
+  .row .tt em{display:none}
+  .row{gap:10px}.row .pg{font-size:10px}.priority{display:none}.bar{width:34px}
+  .matchrow{grid-template-columns:1fr;gap:8px}
+  .stats span{font-size:10px}.stats{flex-wrap:wrap}.stats div{min-width:50%;border-bottom:1px solid var(--ink)}.stats div:nth-child(2){border-right:0}.stats div:nth-child(3),.stats div:nth-child(4){border-bottom:0}
+  .typeline{gap:7px 12px}
+}
+
+.home-link{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-decoration:none;color:var(--mid);border:1px solid var(--line);padding:5px 9px;margin-right:16px;white-space:nowrap}.home-link:hover{color:var(--ink);border-color:var(--ink)}@media(max-width:560px){.home-link{font-size:10px;margin-right:8px;padding:4px 6px}}
+
+</style>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap topin">
+    <a class="home-link" href="../index.html">资料下载</a><a class="brand" href="#/">习概<span>刷题</span></a>
+    <nav class="tabs">
+      <a href="#/" data-tab="ch">章节</a>
+      <a href="#/wrong" data-tab="wrong">错题</a>
+      <a href="#/stats" data-tab="stats">统计</a>
+    </nav>
+  </div>
+</header>
+
+<main id="app" class="wrap"></main>
+
+<footer class="wrap foot">
+  <span id="footcount">习概 · 记忆术 + 多题型</span>
+  <span>进度存在本机浏览器</span>
+</footer>
+
+<script>
+/* 章节元数据：一句主线 + 记忆卡 + 考点索引（kps 用于错题相似题匹配） */
+window.SITE = {
+  key:"xigai", legacy:"xigai.v1", name:"习概", short:"习概", edition:"2023 年版教材",
+  /* 5=核心，4=高频，3=重点，2=常规，1=基础；同时决定混合练习抽题权重 */
+  weights:{1:3,2:5,3:4,4:3,5:3,6:5,7:3,8:4,9:4,10:5,11:2,12:3,13:3,14:2,15:3,16:4,17:4}
+};
+window.CH = [
+
+{n:1,t:"新时代坚持和发展中国特色社会主义",s:"历史方位 · 主要矛盾 · 四个自信 · 两大布局",
+ core:"主线：中国特色社会主义进入新时代——*变的是主要矛盾，不变的是初级阶段*。",
+ kps:[["a","新时代的内涵与依据"],["b","社会主要矛盾"],["c","五位一体与四个全面"],["d","四个自信"],["e","一以贯之"]],
+ tricks:[
+  {m:"矛 · 任 · 外",g:"进入新时代的三条依据，只要这三个字",
+   list:["社会主要矛盾发生新变化（*基本依据*）","党的主要任务发生新变化","中国和世界关系发生新变化"],
+   note:"问「基本依据」只答主要矛盾变化。答「经济总量跃居世界第二」「全面建成小康社会」都是错项。"},
+  {m:"历实人 · 民世",g:"新时代内涵的五个「性」：过去 → 当下 → 人民 → 民族 → 世界",
+   list:["历史性——承前启后、继往开来，继续夺取中国特色社会主义伟大胜利","实践性——决胜全面建成小康社会、进而全面建设社会主义现代化强国","人民性——团结奋斗、创造美好生活、逐步实现共同富裕","民族性——全体中华儿女勠力同心，实现中华民族伟大复兴中国梦","世界性——日益走近世界舞台中央、不断为人类作出更大贡献"],
+   note:"五个「性」各配一句原文，题干给哪句就选哪个「性」，几乎不用理解，用关键词对号入座即可。"},
+  {m:"美好 vs 两不",g:"主要矛盾＝要什么 撞上 缺什么",
+   list:["要：人民日益增长的*美好生活需要*","缺：*不平衡不充分*的发展"],
+   note:"旧表述「人民日益增长的物质文化需要同落后的社会生产之间的矛盾」是 1981 年十一届六中全会的，只在做对比时出现。写成它就是错。"},
+  {m:"经政文社生",g:"五位一体，五个字管一辈子",
+   list:["经济建设","政治建设","文化建设","社会建设","生态文明建设"],
+   note:"生态文明建设是党的十八大首次纳入总体布局（此前是四位一体）。"},
+  {m:"一目标、三举措",g:"四个全面怎么拆",
+   list:["战略目标：*全面建设社会主义现代化国家*","战略举措：全面深化改革、全面依法治国、全面从严治党"],
+   note:"2020 年之前的旧表述是「全面建成小康社会」，现在写它就是错。"},
+  {m:"道理制文，文最深厚",g:"四个自信",
+   list:["道路自信","理论自信","制度自信","文化自信"],
+   note:"四者并列、不分主次；但「更基础、更广泛、更深厚」和「说到底是要坚定」都只指向文化自信。"},
+  {m:"两个没有变",g:"主要矛盾变了，这两句一个字都不能少",
+   list:["我国仍处于并将长期处于社会主义初级阶段的基本国情没有变","我国是世界最大发展中国家的国际地位没有变"],
+   note:"简答、辨析必写。漏一句，分值直接砍半。"}
+ ]},
+
+{n:2,t:"以中国式现代化全面推进中华民族伟大复兴",s:"中国梦 · 五个特色 · 九条本质要求 · 五个重大原则",
+ core:"主线：*定性先行*——中国式现代化是中国共产党领导的社会主义现代化。",
+ kps:[["a","中国梦与五个必由之路"],["b","五个中国特色"],["c","九条本质要求"],["d","五个重大原则"],["e","两步走与意义"]],
+ tricks:[
+  {m:"富 · 兴 · 福",g:"中国梦的本质，三个字",
+   list:["国家富强","民族振兴","人民幸福"],
+   note:"顺序是国家—民族—人民，从集体到个人，不能倒。"},
+  {m:"领 · 路 · 斗 · 念 · 严",g:"五个必由之路",
+   list:["坚持党的全面领导——坚持和发展中国特色社会主义的必由之路","中国特色社会主义——实现中华民族伟大复兴的必由之路","团结奋斗——中国人民创造历史伟业的必由之路","贯彻新发展理念——新时代我国发展壮大的必由之路","全面从严治党——党永葆生机活力、走好新的赶考之路的必由之路"],
+   note:"五条是「规律性认识」，不是「重大原则」。两套并列出现时别混答。"},
+  {m:"大 · 共 · 双 · 和 · 平",g:"中国式现代化五个中国特色（每个后面挂一个定位词）",
+   list:["人口规模巨大——*显著特征*","全体人民共同富裕——*本质特征*（区别于西方现代化的显著标志）","物质文明和精神文明相协调——*崇高追求*","人与自然和谐共生——*鲜明特点*","走和平发展道路——*突出特征*"],
+   note:"「哪一个是本质特征」「哪一个区别于西方」都指向共同富裕。这套定位词是选择题的提款机。"},
+  {m:"领道高民，精富和命新",g:"九条本质要求，九个字串起来",
+   list:["坚持中国共产党领导","坚持中国特色社会主义","实现高质量发展","发展全过程人民民主","丰富人民精神世界","实现全体人民共同富裕","促进人与自然和谐共生","推动构建人类命运共同体","创造人类文明新形态"],
+   note:"结构：前两条＝领导＋道路；中间五条＝经济、政治、文化、社会、生态；后两条＝世界＋文明。丢一条通常扣 1 分。"},
+  {m:"领 · 路 · 民 · 改 · 斗",g:"五个重大原则（括号里是判分点）",
+   list:["坚持和加强党的全面领导（领导力量）","坚持中国特色社会主义道路（旗帜方向）","坚持以人民为中心的发展思想（价值立场）","坚持深化改革开放（根本动力）","坚持发扬斗争精神（精神状态）"],
+   note:"简答题写上括号里的定位，比只写标题多拿分。"},
+  {m:"2035 基本，中叶强国",g:"两步走",
+   list:["2020 → 2035：基本实现社会主义现代化","2035 → 本世纪中叶：建成*富强民主文明和谐美丽*的社会主义现代化强国"],
+   note:"五个形容词对应五位一体，少一个就不是全称。"}
+ ]},
+
+{n:3,t:"坚持党的全面领导",s:"三个「最」 · 党的领导制度体系 · 集中统一领导",
+ core:"主线：中国特色社会主义最本质的特征、制度的最大优势、最高政治领导力量——*三个「最」全部指向党的领导*。",
+ kps:[["a","三个最"],["b","党的领导的全面系统整体"],["c","党中央集中统一领导"],["d","党的领导制度体系"]],
+ tricks:[
+  {m:"本质 · 优势 · 力量",g:"三个「最」打包记",
+   list:["中国特色社会主义*最本质的特征*是中国共产党领导","中国特色社会主义制度的*最大优势*是中国共产党领导","中国共产党是*最高政治领导力量*"],
+   note:"考「最大优势」别选「根本保证」；考「最本质特征」别选「共同富裕」。这是本科目最高频的两个错项。"},
+  {m:"基 · 高 · 主 · 值 · 实 · 保",g:"党的领导制度六项内涵（每项挂一个定位）",
+   list:["不忘初心、牢记使命的制度——坚实基础","维护党中央权威和集中统一领导的各项制度——最高原则","党的全面领导制度——主体内容","为人民执政、靠人民执政各项制度——价值追求","提高党的执政能力和领导水平制度——实践要求","全面从严治党制度——坚强保证"],
+   note:"命题人最爱把「最高原则」和「坚实基础」互换位置。按「基础—原则—主体—价值—实践—保证」的顺序记。"},
+  {m:"民主集中制",g:"党的根本组织原则和领导制度",
+   list:["四个服从：个人服从组织、少数服从多数、下级服从上级、全党服从中央"],
+   note:"「党中央集中统一领导是党的领导的最高原则」与上一张卡的「最高原则」是同一件事，不是两个知识点。"},
+  {m:"全面 ≠ 包办",g:"党的领导是全面的、系统的、整体的",
+   list:["全面：覆盖各领域、各方面、各环节","系统：成体系地管，不是零散地管","整体：全党全国一盘棋"],
+   note:"辨析题常设「党管一切就是党包办一切」——错。党的领导主要是政治、思想、组织领导，不代替国家机关履职。"}
+ ]},
+
+{n:4,t:"坚持以人民为中心",s:"人民立场 · 江山与人民 · 群众路线 · 共同富裕",
+ core:"主线：*江山就是人民，人民就是江山*——打江山、守江山，守的是人民的心。",
+ kps:[["a","人民立场与人民至上"],["b","江山与人民"],["c","群众路线"],["d","共同富裕"]],
+ tricks:[
+  {m:"立场看人民，宗旨为人民",g:"两个「人民」别混",
+   list:["*根本政治立场*：人民立场","*根本宗旨*：全心全意为人民服务","*奋斗目标*：人民对美好生活的向往"],
+   note:"问「根本政治立场」只选人民立场；「根本宗旨」才是全心全意为人民服务。"},
+  {m:"为了谁 · 依靠谁 · 我是谁",g:"群众路线三问",
+   list:["一切为了群众，一切依靠群众","从群众中来，到群众中去","把党的正确主张变为群众的自觉行动"],
+   note:"群众路线是党的*生命线和根本工作路线*。别答成「根本组织原则」（那是民主集中制）。"},
+  {m:"全体 · 全面 · 渐进",g:"共同富裕的三个限定",
+   list:["全体人民——不是少数人富裕","全面——不只物质，还包括精神生活","逐步实现——不是同步富裕、不是杀富济贫"],
+   note:"「共同富裕是社会主义的本质要求，是中国式现代化的重要特征」。出现「同步富裕」「均贫富」「同等富裕」一律错。"},
+  {m:"尽力而为、量力而行",g:"民生建设的度",
+   list:["尽力而为：该保的必须保","量力而行：不吊高胃口、不开空头支票"],
+   note:"八个字一起考，只答一半要扣分。"}
+ ]},
+
+{n:5,t:"全面深化改革开放",s:"总目标 · 三个进一步解放 · 制度型开放",
+ core:"主线：改革是*动力*，发展是*目的*，稳定是*前提*。",
+ kps:[["a","总目标"],["b","三个进一步解放"],["c","改革方法论"],["d","高水平对外开放"],["e","社会主义市场经济"]],
+ tricks:[
+  {m:"制度 + 治理，两句话一句不能少",g:"全面深化改革总目标",
+   list:["完善和发展中国特色社会主义制度","推进国家治理体系和治理能力现代化"],
+   note:"只写后半句是最高频失分点。前半句管「制度」，后半句管「能力」。"},
+  {m:"思想 · 生产力 · 活力",g:"三个进一步解放",
+   list:["进一步解放思想","进一步解放和发展社会生产力","进一步解放和增强社会活力"],
+   note:"顺序固定，简答题按序写三条。"},
+  {m:"改是动力、发是目的、稳是前提",g:"改革发展稳定",
+   list:["改革是动力","发展是目的","稳定是前提"],
+   note:"九个字能撑起一整道简答，先写这句再展开。"},
+  {m:"制度型开放",g:"新时代开放的升级方向",
+   list:["从商品和要素流动型开放，转向规则、规制、管理、标准等*制度型开放*","共建「一带一路」是重要平台","稳步扩大规则、规制、管理、标准等制度型开放"],
+   note:"问「新时代对外开放的特点」优先选「制度型开放」。"},
+  {m:"有效市场 + 有为政府",g:"社会主义市场经济体制",
+   list:["使市场在资源配置中起*决定性作用*","更好发挥政府作用"],
+   note:"「决定性作用」不能写成「基础性作用」——那是十八届三中全会以前的旧表述。"}
+ ]},
+
+{n:6,t:"推动高质量发展",s:"首要任务 · 新发展理念 · 新质生产力 · 三次分配",
+ core:"主线：高质量发展是全面建设社会主义现代化国家的*首要任务*。",
+ kps:[["a","首要任务与新质生产力"],["b","新发展理念"],["c","新发展格局"],["d","供给侧结构性改革"],["e","两个毫不动摇与分配"]],
+ tricks:[
+  {m:"四个「第一」别串",g:"这是本科目最容易被偷换的一组",
+   list:["发展是党执政兴国的*第一要务*","创新是引领发展的*第一动力*","科技是*第一生产力*","人才是*第一资源*"],
+   note:"题干里出现「第一」先数清楚问的是哪一个。高质量发展是「首要任务」，不是「第一要务」。"},
+  {m:"创协绿开共",g:"新发展理念五个字，各配一个功能",
+   list:["创新——第一动力","协调——解决发展不平衡","绿色——人与自然和谐","开放——内外联动","共享——社会公平正义"],
+   note:"考「解决发展不平衡问题靠什么」只选协调。"},
+  {m:"内为主、双循环",g:"新发展格局",
+   list:["以国内大循环为主体","国内国际双循环相互促进"],
+   note:"不是闭关锁国，也不是只搞内需。答题必须带上「相互促进」。"},
+  {m:"主线是供给侧",g:"供给侧结构性改革",
+   list:["以供给侧结构性改革为主线","巩固「三去一降一补」成果，在「巩固、增强、提升、畅通」上下功夫"],
+   note:"主线是供给侧，不是需求侧；需求侧对应的是扩大内需。"},
+  {m:"三高一新",g:"新质生产力四句话",
+   list:["由技术革命性突破、生产要素创新性配置、产业深度转型升级而催生","以劳动者、劳动资料、劳动对象及其优化组合的跃升为基本内涵","以全要素生产率大幅提升为核心标志","*特点是创新，关键在质优，本质是先进生产力*"],
+   note:"最后那句三连最常考，一字不改地背。"},
+  {m:"两个毫不动摇",g:"公有制与非公有制",
+   list:["毫不动摇巩固和发展公有制经济","毫不动摇鼓励、支持、引导非公有制经济发展"],
+   note:"「民营经济是我国经济制度的内在要素」——不是「补充成分」。"},
+  {m:"初、再、三",g:"三次分配，三个主体",
+   list:["初次分配——市场，按要素贡献、讲效率","再分配——政府，税收、社保、转移支付","第三次分配——社会，自愿公益慈善"],
+   note:"分配格局＝*橄榄型*（中间大两头小），「金字塔型」是错项。"}
+ ]},
+
+{n:7,t:"社会主义现代化建设的教育、科技、人才战略",s:"三个第一 · 立德树人 · 自立自强 · 举国体制",
+ core:"主线：教育、科技、人才是全面建设社会主义现代化国家的*基础性、战略性支撑*，三者一体部署。",
+ kps:[["a","三个第一"],["b","教育强国与立德树人"],["c","科技自立自强"],["d","人才强国"],["e","新型举国体制"]],
+ tricks:[
+  {m:"科技—生产力，人才—资源，创新—动力",g:"三个「第一」的对应关系",
+   list:["科技是第一生产力","人才是第一资源","创新是第一动力"],
+   note:"三者对应关系错一个即错，单选题常把「人才是第一动力」当干扰项。"},
+  {m:"国之大计、党之大计",g:"教育的定位与根本任务",
+   list:["教育是*国之大计、党之大计*","*立德树人*是教育的根本任务","教育的根本问题是培养什么人、怎样培养人、为谁培养人"],
+   note:"「根本任务」＝立德树人；「根本问题」是三问。两者经常互换出题。"},
+  {m:"自立自强",g:"科技的战略支撑",
+   list:["实现*高水平科技自立自强*","打赢关键核心技术攻坚战","强化国家战略科技力量"],
+   note:"「高水平科技自立自强」是完整表述，不能省「高水平」。"},
+  {m:"聚天下英才而用之",g:"人才强国",
+   list:["深入实施人才强国战略","加快建设*世界重要人才中心和创新高地*"],
+   note:"「人才中心和创新高地」是固定搭配，别写成「人才高地」单独出现。"},
+  {m:"新型举国体制 = 政府 + 市场",g:"怎么集中力量办大事",
+   list:["健全关键核心技术攻关的*新型举国体制*","发挥国家作为重大科技创新组织者的作用","同时使市场在资源配置中起决定性作用"],
+   note:"新型举国体制不是纯计划经济。辨析题常设「举国体制就是政府包办」——错。"}
+ ]},
+
+{n:8,t:"发展全过程人民民主",s:"三个「全」 · 根本政治制度 · 协商民主 · 统一战线",
+ core:"主线：全过程人民民主是社会主义民主政治的本质属性，是*最广泛、最真实、最管用*的民主。",
+ kps:[["a","全过程人民民主"],["b","人民代表大会制度"],["c","基本政治制度"],["d","协商民主"],["e","统一战线"]],
+ tricks:[
+  {m:"全链条 · 全方位 · 全覆盖",g:"三个「全」各管一段",
+   list:["全链条：民主选举、民主协商、民主决策、民主管理、民主监督","全方位：贯通国家政治生活和社会生活各环节","全覆盖：覆盖全体人民"],
+   note:"「最广泛、最真实、最管用」是它的三个特点，与三个「全」不是一回事，别混答。"},
+  {m:"一根本 + 三基本",g:"政治制度体系一眼看清",
+   list:["*根本政治制度*：人民代表大会制度","基本政治制度：中国共产党领导的多党合作和政治协商制度、民族区域自治制度、基层群众自治制度"],
+   note:"考「根本政治制度」只选人大制度；考「根本制度」是社会主义制度。一字之差。"},
+  {m:"特有形式、独特优势",g:"协商民主",
+   list:["有事好商量，众人的事情由众人商量","协商民主是社会主义民主政治的*特有形式和独特优势*","是实践全过程人民民主的重要形式"],
+   note:"「特有形式、独特优势」这两个词专属于协商民主，不给人大的选举民主。"},
+  {m:"重要法宝",g:"统一战线",
+   list:["统一战线是凝聚人心、汇聚力量的*强大法宝*","坚持大团结大联合","铸牢中华民族共同体意识"],
+   note:"「铸牢中华民族共同体意识」是民族工作的主线，别和统战混答。"},
+  {m:"民主不是装饰品",g:"判断民主成色的两句原话",
+   list:["要看人民有没有投票权，更要看人民有没有广泛参与权","要看人民在选举过程中得到什么口头许诺，更要看选举后这些承诺实现了多少"],
+   note:"材料题可直接引用，这是原话，比自编更安全。"}
+ ]},
+
+{n:9,t:"全面依法治国",s:"总目标 · 五个体系 · 新十六字 · 依宪治国",
+ core:"主线：建设中国特色社会主义法治体系、建设社会主义法治国家——*两个「首先」都指向宪法*。",
+ kps:[["a","总目标"],["b","五个体系"],["c","新十六字方针"],["d","依宪治国"],["e","法治与德治"]],
+ tricks:[
+  {m:"体系 + 国家",g:"总目标两句话",
+   list:["建设中国特色社会主义法治体系","建设社会主义法治国家"],
+   note:"结构与改革总目标一致：先「体系」，再「国家」。两个总目标常一起考。"},
+  {m:"规范、实施、监督、保障、党内法规",g:"五个体系，定语一起背",
+   list:["*完备的*法律规范体系","*高效的*法治实施体系","*严密的*法治监督体系","*有力的*法治保障体系","*完善的*党内法规体系"],
+   note:"选择题最爱拿定语做干扰（如「健全的法治保障体系」）。定语错，选项就错。"},
+  {m:"科学立法、严格执法、公正司法、全民守法",g:"新十六字方针",
+   list:["科学立法","严格执法","公正司法","全民守法"],
+   note:"旧十六字「有法可依、有法必依、执法必严、违法必究」是 1978 年的。问「新时代」只能答新的。"},
+  {m:"两个「首先」",g:"宪法的地位",
+   list:["依法治国*首先*是依宪治国","依法执政*首先*是依宪执政","宪法是国家的根本法，具有最高的法律效力"],
+   note:"「首先是」不能写成「主要是」。"},
+  {m:"法安天下，德润人心",g:"法治与德治",
+   list:["坚持依法治国和以德治国相结合","法律是成文的道德，道德是内心的法律"],
+   note:"是「相结合」，不是「相等同」，也不是「以德代法」。"}
+ ]},
+
+{n:10,t:"建设社会主义文化强国",s:"两个结合 · 六个必须坚持 · 核心价值观 · 文明五特性",
+ core:"主线：*两个结合*是必由之路，「第二个结合」是又一次思想解放。",
+ kps:[["a","两个结合"],["b","六个必须坚持"],["c","核心价值观"],["d","文化自信"],["e","中华文明五特性"],["f","意识形态"]],
+ tricks:[
+  {m:"同实际、同传统",g:"两个结合",
+   list:["马克思主义基本原理同中国具体实际相结合","同中华优秀传统文化相结合"],
+   note:"「第二个结合」是又一次思想解放，是「必由之路」。这两句是固定搭配。"},
+  {m:"人民、自信、守正、问题、系统、天下",g:"六个必须坚持",
+   list:["必须坚持人民至上","必须坚持自信自立","必须坚持守正创新","必须坚持问题导向","必须坚持系统观念","必须坚持胸怀天下"],
+   note:"六条是「立场观点方法」层面的，不是具体工作举措。别答成「六个方面成就」。"},
+  {m:"国家 · 社会 · 个人",g:"核心价值观 24 字三层",
+   list:["国家：富强、民主、文明、和谐","社会：自由、平等、公正、法治","个人：爱国、敬业、诚信、友善"],
+   note:"「民主」在国家层面，「平等」在社会层面——这两个最容易被移层。"},
+  {m:"基础广泛深厚 / 基本深沉持久",g:"文化自信的两组词",
+   list:["文化自信是更*基础*、更*广泛*、更*深厚*的自信","是更*基本*、更*深沉*、更*持久*的力量"],
+   note:"自信用「基础/广泛/深厚」，力量用「基本/深沉/持久」。串了就错。"},
+  {m:"连 · 创 · 统 · 包 · 和",g:"中华文明五个突出特性",
+   list:["连续性","创新性","统一性","包容性","和平性"],
+   note:"「统一性」决定了国土不可分、国家不可乱、民族不可散、文明不可断。"},
+  {m:"极端重要",g:"意识形态工作",
+   list:["意识形态工作是为国家立心、为民族立魂的工作","意识形态工作是党的一项*极端重要*的工作","牢牢掌握意识形态工作领导权"],
+   note:"「极端重要」不能弱化成「比较重要」「十分重要」。"}
+ ]},
+
+{n:11,t:"以保障和改善民生为重点加强社会建设",s:"尽力而为量力而行 · 橄榄型 · 社保四句 · 共建共治共享",
+ core:"主线：民生建设要坚持*尽力而为、量力而行*，社会建设要坚持*共建共治共享*。",
+ kps:[["a","民生方针"],["b","收入分配"],["c","社会保障"],["d","就业"],["e","社会治理"]],
+ tricks:[
+  {m:"尽力而为、量力而行",g:"民生建设的度",
+   list:["坚守底线、突出重点、完善制度、引导预期","尽力而为、量力而行"],
+   note:"这两组是本章最常考的两句原话，八字＋十六字。"},
+  {m:"提低、扩中、调高",g:"收入分配三招",
+   list:["提高低收入者收入","扩大中等收入群体","调节过高收入、取缔非法收入","形成中间大、两头小的*橄榄型*分配结构"],
+   note:"问「分配格局的形状」＝橄榄型；「金字塔型」是错项。"},
+  {m:"覆盖全民、统筹城乡、公平统一、可持续",g:"社会保障体系四句话",
+   list:["覆盖全民","统筹城乡","公平统一","可持续"],
+   note:"四句是社保体系的定语，多写少写都扣分。"},
+  {m:"就业是最基本的民生",g:"就业的定位",
+   list:["就业是*最基本的民生*","实施就业优先战略","促进高质量充分就业"],
+   note:"原文就是「最基本的民生」，别改成「最大的民生」。"},
+  {m:"三「共」是格局，三「人」是共同体",g:"社会治理",
+   list:["打造*共建共治共享*的社会治理格局","建设*人人有责、人人尽责、人人享有*的社会治理共同体","坚持和发展新时代「枫桥经验」"],
+   note:"两句话别拼成一句；「枫桥经验」的关键词是「矛盾不上交、就地解决」。"}
+ ]},
+
+{n:12,t:"建设社会主义生态文明",s:"两山理念 · 双碳 · 三大保卫战 · 生命共同体",
+ core:"主线：*绿水青山就是金山银山*，人与自然和谐共生是中国式现代化的鲜明特点。",
+ kps:[["a","两山理念"],["b","双碳目标"],["c","三大保卫战"],["d","制度体系"],["e","全球生态"]],
+ tricks:[
+  {m:"换、要、就是",g:"两山理念三个阶段",
+   list:["用绿水青山去换金山银山（只求温饱）","既要金山银山，也要绿水青山（开始算生态账）","*绿水青山本身就是金山银山*（最高境界）"],
+   note:"问「最高境界」答第三个。"},
+  {m:"30 达峰、60 中和",g:"双碳时间表",
+   list:["2030 年前碳达峰","2060 年前碳中和"],
+   note:"数字别写反：30 在前、60 在后。"},
+  {m:"蓝天、碧水、净土",g:"三大保卫战",
+   list:["蓝天保卫战","碧水保卫战","净土保卫战"],
+   note:"顺序按气、水、土。简答题按此排列更得分。"},
+  {m:"最严格制度、最严密法治",g:"生态文明制度保障",
+   list:["实行最严格的生态环境保护制度","全面建立资源高效利用制度","严明生态环境保护责任制度"],
+   note:"两个「最」是原话，弱化就丢分。"},
+  {m:"山水林田湖草沙",g:"生命共同体，七个字不能少",
+   list:["山水林田湖草沙是一个生命共同体","坚持一体化保护和系统治理"],
+   note:"漏掉「沙」是最常见的失分。"}
+ ]},
+
+{n:13,t:"维护和塑造国家安全",s:"总体国家安全观 · 统筹 · 新安全格局",
+ core:"主线：以*新安全格局*保障*新发展格局*——注意是「塑造」，不只是「维护」。",
+ kps:[["a","总体国家安全观"],["b","统筹发展和安全"],["c","新安全格局"],["d","国家安全教育"]],
+ tricks:[
+  {m:"宗旨 · 根本 · 基础 · 保障 · 依托",g:"总体国家安全观五句话",
+   list:["以*人民安全*为宗旨","以*政治安全*为根本","以*经济安全*为基础","以军事、科技、文化、社会安全为保障","以促进国际安全为依托"],
+   note:"「宗旨」是人民安全，「根本」是政治安全——这两个一换就是错项。"},
+  {m:"发展安全两手抓",g:"三个统筹",
+   list:["统筹发展和安全","统筹传统安全和非传统安全","统筹自身安全和共同安全"],
+   note:"「安全是发展的前提，发展是安全的保障」——互为前提，不要写成单向。"},
+  {m:"根基、前提",g:"两句定位别错配",
+   list:["国家安全是民族复兴的*根基*","社会稳定是国家强盛的*前提*"],
+   note:"「根基」配民族复兴，「前提」配国家强盛。"},
+  {m:"新格局保障新格局",g:"主动塑造",
+   list:["以新安全格局保障新发展格局","坚持底线思维、极限思维"],
+   note:"这一章标题里有「塑造」二字，答题只写「维护」只得一半。"},
+  {m:"4 · 15",g:"全民国家安全教育日",
+   list:["每年 4 月 15 日","国家安全一切为了人民、一切依靠人民"],
+   note:"时间点常考填空。"}
+ ]},
+
+{n:14,t:"建设巩固国防和强大人民军队",s:"强军目标 · 军委主席负责制 · 五个强军 · 三步走",
+ core:"主线：党对军队绝对领导是人民军队的*建军之本、强军之魂*。",
+ kps:[["a","强军目标"],["b","军委主席负责制"],["c","五个强军"],["d","三步走"],["e","军民融合"]],
+ tricks:[
+  {m:"听党指挥 · 能打胜仗 · 作风优良",g:"强军目标三句",
+   list:["建设一支听党指挥、能打胜仗、作风优良的人民军队","把人民军队建设成为世界一流军队"],
+   note:"顺序：政治—能力—作风，不能换序；「听党指挥」是灵魂。"},
+  {m:"军委主席负责制",g:"党对军队绝对领导的根本制度",
+   list:["党对军队绝对领导是*建军之本、强军之魂*","*军委主席负责制*是坚持党对军队绝对领导的根本制度和根本实现形式"],
+   note:"「根本制度」这四个字后面必须跟「军委主席负责制」。"},
+  {m:"政治 · 改革 · 科技 · 人才 · 依法治军",g:"五个强军",
+   list:["政治建军","改革强军","科技强军","人才强军","依法治军"],
+   note:"政治建军排第一，因为它是「建军之本」的落点。"},
+  {m:"2027 · 2035 · 中叶",g:"国防和军队现代化三步走",
+   list:["2027 年实现建军一百年奋斗目标","2035 年基本实现国防和军队现代化","本世纪中叶把人民军队全面建成世界一流军队"],
+   note:"2027 是建军百年，最容易和 2035 混。"},
+  {m:"军地一盘棋",g:"军民融合",
+   list:["军民融合发展上升为国家战略","构建*一体化国家战略体系和能力*"],
+   note:"「一体化国家战略体系和能力」是固定搭配。"}
+ ]},
+
+{n:15,t:"坚持「一国两制」和推进祖国完全统一",s:"一国是本 · 爱国者治港 · 九二共识 · 总体方略",
+ core:"主线：*「一国」是根、是本*，是「两制」的前提和基础。",
+ kps:[["a","一国两制"],["b","爱国者治港"],["c","中央全面管治权"],["d","一个中国与九二共识"],["e","总体方略"]],
+ tricks:[
+  {m:"一国是根、是本",g:"「一国」与「两制」的关系",
+   list:["「一国」是根本，是「两制」的前提和基础","「两制」从属和派生于「一国」，统一于「一国」之内"],
+   note:"考「前提和基础」只选「一国」。"},
+  {m:"爱国者治港",g:"新时代治港治澳的原则",
+   list:["爱国者治港","爱国者治澳","完善选举制度，落实特别行政区维护国家安全的法律制度和执行机制"],
+   note:"「港人治港」是原有表述，新时代强调的是「爱国者治港」。"},
+  {m:"全面管治权 ≠ 取消高度自治",g:"权力来源",
+   list:["特别行政区的高度自治权由*中央授予*","中央对特别行政区拥有*全面管治权*"],
+   note:"两者是统一关系，不是替代关系。高度自治不是完全自治。"},
+  {m:"一中、九二",g:"两岸关系的政治基础",
+   list:["坚持*一个中国原则*和「九二共识」","「和平统一、一国两制」是基本方针","不承诺放弃使用武力，保留采取一切必要措施的选项"],
+   note:"「九二共识」的核心是「海峡两岸同属一个中国，共同努力谋求国家统一」。"},
+  {m:"总体方略",g:"新时代党解决台湾问题的总体方略",
+   list:["坚持党中央对台工作的集中统一领导","坚持「和平统一、一国两制」基本方针","坚持推动两岸关系和平发展、推进祖国和平统一进程","坚决反对「台独」分裂和外部势力干涉"],
+   note:"「总体方略」是十九届六中全会提出的，答题要写全称，不能简写成「对台方略」。"}
+ ]},
+
+{n:16,t:"中国特色大国外交和推动构建人类命运共同体",s:"独立自主 · 五个世界 · 三大倡议 · 五通",
+ core:"主线：*独立自主的和平外交政策*是底色，*人类命运共同体*是目标。",
+ kps:[["a","独立自主和平外交"],["b","人类命运共同体"],["c","三大全球倡议"],["d","全人类共同价值"],["e","一带一路"],["f","新型国际关系"]],
+ tricks:[
+  {m:"五项原则",g:"和平共处五项原则",
+   list:["互相尊重主权和领土完整","互不侵犯","互不干涉内政","平等互利","和平共处"],
+   note:"永远不称霸、永远不搞扩张——这是政策承诺，常作判断题。"},
+  {m:"五个世界",g:"人类命运共同体的内涵",
+   list:["持久和平（政治）","普遍安全（安全）","共同繁荣（发展）","开放包容（文明）","清洁美丽（生态）"],
+   note:"五个词按政治、安全、发展、文明、生态排序，顺序固定。"},
+  {m:"发展 · 安全 · 文明",g:"三大全球倡议",
+   list:["全球发展倡议（2021）","全球安全倡议（2022）","全球文明倡议（2023）"],
+   note:"名称与年份要一一对上，这是最容易出的连线题。"},
+  {m:"和平发展、公平正义、民主自由",g:"全人类共同价值",
+   list:["和平与发展是我们的共同事业","公平正义是我们的共同理想","民主自由是我们的共同追求"],
+   note:"「全人类共同价值」不是「普世价值」。考试里这两个词是对立的。"},
+  {m:"政策 · 设施 · 贸易 · 资金 · 民心",g:"「一带一路」五通",
+   list:["政策沟通","设施联通","贸易畅通","资金融通","民心相通"],
+   note:"五通顺序固定；「共商共建共享」是原则，不是五通之一。"},
+  {m:"相互尊重、公平正义、合作共赢",g:"新型国际关系",
+   list:["相互尊重","公平正义","合作共赢"],
+   note:"这三个词是「新型国际关系」的内涵，别答到「人类命运共同体」上去。"}
+ ]},
+
+{n:17,t:"全面从严治党",s:"自我革命 · 政治建设为统领 · 三不腐 · 三个务必",
+ core:"主线：*自我革命*是跳出治乱兴衰历史周期率的第二个答案。",
+ kps:[["a","自我革命"],["b","政治建设为统领"],["c","三不腐"],["d","三个务必"],["e","党的建设总要求"]],
+ tricks:[
+  {m:"第一个答案、第二个答案",g:"跳出历史周期率",
+   list:["第一个答案：毛泽东提出的「让人民来监督政府」","第二个答案：*自我革命*"],
+   note:"问「第二个答案」答自我革命，两个答案不能互串。"},
+  {m:"统领是政治，根基是信念",g:"新时代党的建设总要求",
+   list:["以党的*政治建设*为统领","以坚定*理想信念宗旨*为根基","以调动全党积极性、主动性、创造性为着力点"],
+   note:"「统领」配政治建设，「根基」配理想信念宗旨。"},
+  {m:"不敢 · 不能 · 不想",g:"三不腐一体推进",
+   list:["不敢腐——惩治震慑","不能腐——制度约束","不想腐——提高觉悟"],
+   note:"三者是「一体推进」，不是分三步走。"},
+  {m:"三个务必",g:"二十大提出的三句话",
+   list:["务必不忘初心、牢记使命","务必谦虚谨慎、艰苦奋斗","务必敢于斗争、善于斗争"],
+   note:"「三个务必」是二十大提出的；七届二中全会是「两个务必」（谦虚谨慎、不骄不躁；艰苦奋斗）。"},{m:"政治三力",g:"政治判断力、政治领悟力、政治执行力",
+   list:["政治判断力","政治领悟力","政治执行力"],
+   note:"三力前必须带「政治」二字，顺序固定。"}
+ ]}
+];
+
+</script>
+<script>
+window.QB = window.QB || [];
+QB.push(
+{i:"1-01",c:1,k:"a",t:"single",q:"中国特色社会主义进入新时代的基本依据是（　　）",o:["我国经济总量跃居世界第二","我国社会主要矛盾发生新变化","全面建成小康社会","我国国际地位显著提高"],a:1,e:"三条依据里，主要矛盾的变化是*基本依据*。经济总量、小康、国际地位都是表现或结果，不构成「基本依据」。",g:["新时代","依据","主要矛盾"]},
+{i:"1-02",c:1,k:"a",t:"multi",q:"中国特色社会主义进入新时代的依据包括（　　）",o:["我国社会主要矛盾发生新变化","党的主要任务发生新变化","中国和世界关系发生新变化","我国社会主义所处历史阶段发生根本变化"],a:[0,1,2],e:"依据是「矛盾—任务—中外关系」三变。D 错在「历史阶段发生根本变化」，我国仍处于社会主义初级阶段。",g:["新时代","依据"]},
+{i:"1-03",c:1,k:"a",t:"single",q:"经过长期努力，中国特色社会主义进入新时代，这是我国发展新的（　　）",o:["历史地位","历史时期","历史阶段","历史方位"],a:3,e:"原文是「新的*历史方位*」。方位＝位置＋方向，是唯物史观的概念，能涵盖时间进程与空间分布，不是「阶段」「地位」。",g:["新时代","历史方位"]},
+{i:"1-04",c:1,k:"a",t:"tf",q:"新时代是我国发展新的历史方位，标志着中国特色社会主义事业进入了新的发展阶段。",o:["正确","错误"],a:0,e:"这正是教材对「新的历史方位」的解释，前后两句可以并列使用。",g:["新时代","历史方位"]},
+{i:"1-05",c:1,k:"a",t:"single",q:"新时代内涵中，「承前启后、继往开来，在新的历史条件下继续夺取中国特色社会主义伟大胜利」体现的是（　　）",o:["历史性","实践性","人民性","世界性"],a:0,e:"「承前启后、继往开来」＝接续历史，对应*历史性*。五个「性」按过去—当下—人民—民族—世界排列。",g:["新时代","内涵"]},
+{i:"1-06",c:1,k:"a",t:"single",q:"「决胜全面建成小康社会、进而全面建设社会主义现代化强国」体现的是新时代内涵的（　　）",o:["历史性","实践性","人民性","民族性"],a:1,e:"讲的是当下正在干的实践任务，对应*实践性*。",g:["新时代","内涵"]},
+{i:"1-07",c:1,k:"a",t:"single",q:"「全国各族人民团结奋斗、不断创造美好生活、逐步实现全体人民共同富裕」体现的是（　　）",o:["人民性","民族性","世界性","实践性"],a:0,e:"主体是「各族人民」，落点是「美好生活、共同富裕」，对应*人民性*。若换成「全体中华儿女勠力同心、实现中国梦」才是民族性。",g:["新时代","内涵"]},
+{i:"1-08",c:1,k:"a",t:"single",q:"「全体中华儿女勠力同心，奋力实现中华民族伟大复兴中国梦」体现的是（　　）",o:["人民性","民族性","世界性","历史性"],a:1,e:"关键词「中华儿女」「民族复兴」直接对应*民族性*。",g:["新时代","内涵"]},
+{i:"1-09",c:1,k:"a",t:"single",q:"「我国日益走近世界舞台中央、不断为人类作出更大贡献」体现的是（　　）",o:["历史性","实践性","民族性","世界性"],a:3,e:"「世界舞台中央」「为人类作贡献」对应*世界性*，是新时代内涵的最后一条。",g:["新时代","内涵"]},
+{i:"1-10",c:1,k:"b",t:"single",q:"新时代我国社会主要矛盾是（　　）",o:["人民日益增长的物质文化需要同落后的社会生产之间的矛盾","人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾","无产阶级同资产阶级之间的矛盾","人民日益增长的美好生活需要同落后的社会生产之间的矛盾"],a:1,e:"要「美好生活需要」，缺「不平衡不充分的发展」。D 是故意拼接的，前半新后半旧，最常见。",g:["主要矛盾"]},
+{i:"1-11",c:1,k:"b",t:"single",q:"1981 年党的十一届六中全会通过的《关于建国以来党的若干历史问题的决议》，对我国社会主要矛盾的表述是（　　）",o:["人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾","人民日益增长的物质文化需要同落后的社会生产之间的矛盾","先进的社会制度同落后的社会生产力之间的矛盾","人民对于经济文化迅速发展的需要同当前经济文化不能满足人民需要的状况之间的矛盾"],a:1,e:"1981 年的表述是「物质文化需要同落后的社会生产」。D 是 1956 年党的八大的表述，比 1981 年更早，是高频干扰项。",g:["主要矛盾","历史"]},
+{i:"1-12",c:1,k:"b",t:"single",q:"作出「我国社会主要矛盾已经转化为人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾」这一重大判断的是（　　）",o:["党的十八大","党的十九大","党的十九届四中全会","党的二十大"],a:1,e:"2017 年*党的十九大*作出这一判断。十八大是「进入新时代」的历史起点，两者常被混。",g:["主要矛盾","十九大"]},
+{i:"1-13",c:1,k:"b",t:"tf",q:"社会主要矛盾的变化意味着我国已经不再处于社会主义初级阶段。",o:["正确","错误"],a:1,e:"错。主要矛盾变化没有改变历史阶段的判断：基本国情没有变、最大发展中国家的国际地位没有变，这就是「两个没有变」。",g:["主要矛盾","两个没有变"]},
+{i:"1-14",c:1,k:"b",t:"multi",q:"关于新时代我国社会主要矛盾的变化，下列说法正确的有（　　）",o:["是关系全局的历史性变化","没有改变我国仍处于并将长期处于社会主义初级阶段的基本国情","没有改变我国是世界最大发展中国家的国际地位","意味着社会主义初级阶段已经结束"],a:[0,1,2],e:"ABC 是教材原句。D 是典型的「过头判断」，凡是把「变化」推成「阶段结束」的选项都错。",g:["主要矛盾","两个没有变"]},
+{i:"1-15",c:1,k:"b",t:"single",q:"「两个没有变」指的是（　　）",o:["基本国情没有变、国际地位没有变","社会性质没有变、主要矛盾没有变","基本路线没有变、根本任务没有变","社会主义制度没有变、党的领导没有变"],a:0,e:"基本国情（初级阶段）没有变 + 国际地位（最大发展中国家）没有变。B 中「主要矛盾没有变」明显与事实相反。",g:["两个没有变"]},
+{i:"1-16",c:1,k:"c",t:"single",q:"中国特色社会主义事业「五位一体」总体布局是指（　　）",o:["经济建设、政治建设、文化建设、社会建设、生态文明建设","经济建设、政治建设、文化建设、社会建设、党的建设","经济建设、政治建设、法治建设、社会建设、生态文明建设","经济建设、政治建设、文化建设、国防建设、党的建设"],a:0,e:"五个建设＝经政文社生。党建不属于总体布局；「法治建设」不是独立的一「位」，它在政治建设里。",g:["五位一体"]},
+{i:"1-17",c:1,k:"c",t:"multi",q:"下列属于「四个全面」战略布局的是（　　）",o:["全面建成小康社会","全面深化改革","全面依法治国","全面从严治党"],a:[1,2,3],e:"现行表述的第一个「全面」是*全面建设社会主义现代化国家*。「全面建成小康社会」是 2020 年前的旧表述，已不属现行战略布局。",g:["四个全面"]},
+{i:"1-18",c:1,k:"c",t:"single",q:"在「四个全面」战略布局中，居于战略目标地位的是（　　）",o:["全面深化改革","全面依法治国","全面建设社会主义现代化国家","全面从严治党"],a:2,e:"一目标三举措：现代化国家是目标，改革、法治、治党是三大举措。",g:["四个全面"]},
+{i:"1-19",c:1,k:"c",t:"single",q:"统筹推进「五位一体」总体布局、协调推进「四个全面」战略布局，必须紧紧扭住的三个战略举措是（　　）",o:["全面深化改革、全面依法治国、全面从严治党","全面建成小康社会、全面深化改革、全面依法治国","全面深化改革、全面对外开放、全面从严治党","全面依法治国、全面从严治党、全面建成小康社会"],a:0,e:"三个举措＝改革、法治、治党。凡出现「全面建成小康社会」的选项都是旧表述。",g:["四个全面","五位一体"]},
+{i:"1-20",c:1,k:"d",t:"single",q:"「四个自信」是指（　　）",o:["道路自信、理论自信、制度自信、文化自信","道路自信、理论自信、制度自信、能力自信","理论自信、制度自信、文化自信、历史自信","政治自信、理论自信、制度自信、文化自信"],a:0,e:"道、理、制、文。没有「能力自信」「政治自信」「历史自信」这些搭配。",g:["四个自信"]},
+{i:"1-21",c:1,k:"d",t:"single",q:"文化自信是（　　）的自信。",o:["更根本、更长远、更深刻","更基础、更广泛、更深厚","更基本、更深沉、更持久","更本质、更全面、更牢固"],a:1,e:"文化自信用「基础、广泛、深厚」；「基本、深沉、持久」修饰的是「力量」。B 与 C 是成对出现的两组词，别串。",g:["四个自信","文化自信"]},
+{i:"1-22",c:1,k:"d",t:"tf",q:"「四个自信」中道路自信最重要，其余三个从属于道路自信。",o:["正确","错误"],a:1,e:"错。四者是并列关系，官方不排序、不分主次。只有「更基础更广泛更深厚」这类修饰语指向文化自信。",g:["四个自信"]},
+{i:"1-23",c:1,k:"d",t:"single",q:"坚定中国特色社会主义道路自信、理论自信、制度自信，说到底是要坚定（　　）",o:["历史自信","文化自信","政党自信","民族自信"],a:1,e:"原话「说到底是要坚定文化自信」。文化自信是更基础、更广泛、更深厚的自信，是其他三个自信的根基。",g:["四个自信","文化自信"]},
+{i:"1-24",c:1,k:"e",t:"single",q:"「坚持和发展中国特色社会主义是一篇大文章」，新时代强调「一以贯之」，其含义是（　　）",o:["另起炉灶，重新设计一套制度","接续奋斗、毫不动摇地坚持下去","只抓经济、暂缓其他建设","照搬别国模式加快转型"],a:1,e:"「一以贯之」＝不换旗、不改道，一代接一代把这篇大文章写下去。A、D 都是「改旗易帜」的错误方向。",g:["一以贯之"]},
+{i:"1-25",c:1,k:"e",t:"single",q:"党在社会主义初级阶段的基本路线的核心内容是（　　）",o:["一个中心、两个基本点","两个文明一起抓","三步走战略","四个全面"],a:0,e:"「一个中心」＝以经济建设为中心；「两个基本点」＝坚持四项基本原则、坚持改革开放。",g:["基本路线","一以贯之"]},
+{i:"1-26",c:1,k:"e",t:"single",q:"坚持四项基本原则，核心是坚持（　　）",o:["社会主义道路","人民民主专政","中国共产党的领导","马克思列宁主义毛泽东思想"],a:2,e:"四项基本原则的核心是*党的领导*。四项分别对应道路、国体、领导、指导思想，其中领导是核心。",g:["基本路线","党的领导"]},
+{i:"1-27",c:1,k:"c",t:"single",q:"中国特色社会主义事业总体布局是（　　）",o:["四位一体","五位一体","四个全面","六个统筹"],a:1,e:"总体布局＝五位一体；战略布局＝四个全面。这两个名词的对应关系是必考项。",g:["五位一体","四个全面"]},
+{i:"1-28",c:1,k:"b",t:"single",q:"社会主要矛盾变化后，我国仍处于社会主义初级阶段的根本原因是（　　）",o:["我国社会制度还没有确立","我国社会生产力水平总体上还不够高，发展不平衡不充分","我国还没有实现共同富裕","我国还没有建成小康社会"],a:1,e:"初级阶段讲的是生产力水平与发展质量，A、C、D 都不是「根本原因」层级的表述。",g:["主要矛盾","初级阶段"]},
+{i:"1-29",c:1,k:"a",t:"multi",q:"关于中国特色社会主义新时代，下列说法正确的有（　　）",o:["是承前启后、继往开来的时代","是决胜全面建成小康社会、进而全面建设社会主义现代化强国的时代","是全国各族人民团结奋斗、不断创造美好生活、逐步实现全体人民共同富裕的时代","是我国已经建成社会主义现代化强国的时代"],a:[0,1,2],e:"ABC 对应历史性、实践性、人民性。D 把「建成强国」提前了——那是本世纪中叶的目标。",g:["新时代","内涵"]},
+{i:"1-30",c:1,k:"c",t:"tf",q:"生态文明建设是党的十八大首次纳入中国特色社会主义事业总体布局的。",o:["正确","错误"],a:0,e:"对。十八大由「四位一体」扩展为「五位一体」，新增的正是生态文明建设。",g:["五位一体","十八大"]}
+);
+
+</script>
+<script>
+window.QB = window.QB || [];
+QB.push(
+{i:"2-01",c:2,k:"a",t:"single",q:"中国梦的本质是（　　）",o:["国家富强、民族振兴、人民幸福","国家富强、民族复兴、社会和谐","经济发展、政治民主、文化繁荣","富强民主文明和谐美丽"],a:0,e:"三词按国家—民族—人民排列。B 把「民族振兴」写成「民族复兴」、还把第三项换掉，是典型偷换。D 是社会主义现代化强国的定语。",g:["中国梦"]},
+{i:"2-02",c:2,k:"a",t:"single",q:"2012 年 11 月 29 日，习近平率中央政治局常委和中央书记处的同志来到国家博物馆参观的展览是（　　）",o:["《奋斗之路》","《振兴之路》","《复兴之路》","《大国之路》"],a:2,e:"参观《复兴之路》展览时提出实现中华民族伟大复兴的中国梦。「复兴」二字是关键词。",g:["中国梦","历史"]},
+{i:"2-03",c:2,k:"a",t:"single",q:"提出到 2020 年全面建成小康社会奋斗目标的是（　　）",o:["党的十六大","党的十七大","党的十八大","党的十九大"],a:2,e:"*党的十八大*提出到 2020 年全面建成小康社会。十六大是「全面建设小康社会」，十七大是「实现全面建设小康社会奋斗目标新要求」，一字之差。",g:["中国梦","小康社会","历史"]},
+{i:"2-04",c:2,k:"a",t:"multi",q:"「五个必由之路」包括（　　）",o:["坚持党的全面领导","中国特色社会主义","团结奋斗","全面从严治党"],a:[0,1,2,3],e:"五项：党的领导、中特、团结奋斗、新发展理念、全面从严治党。前四项＋第五条都在选项里，全选。注意「贯彻新发展理念」也是其中之一。",g:["五个必由之路"]},
+{i:"2-05",c:2,k:"a",t:"single",q:"「五个必由之路」中，被称为「中国人民创造历史伟业的必由之路」的是（　　）",o:["坚持党的全面领导","中国特色社会主义","团结奋斗","贯彻新发展理念"],a:2,e:"五个必由之路各配一句：党的领导—中特、中特—民族复兴、团结奋斗—创造历史伟业、新发展理念—发展壮大、从严治党—永葆生机。",g:["五个必由之路"]},
+{i:"2-06",c:2,k:"a",t:"tf",q:"「五个必由之路」是对新时代实践经验的规律性认识，属于重大原则层面的表述。",o:["正确","错误"],a:1,e:"错。五个必由之路是*规律性认识*；「五个重大原则」才是推进中国式现代化必须牢牢把握的原则。两套体系别混。",g:["五个必由之路","五个重大原则"]},
+{i:"2-07",c:2,k:"b",t:"multi",q:"中国式现代化的中国特色包括（　　）",o:["人口规模巨大的现代化","全体人民共同富裕的现代化","物质文明和精神文明相协调的现代化","人与自然和谐共生、走和平发展道路的现代化"],a:[0,1,2,3],e:"五条特色：人口规模巨大、共同富裕、双文明协调、人与自然和谐共生、走和平发展道路。D 把后两条并在一起，仍然正确。",g:["五个特色"]},
+{i:"2-08",c:2,k:"b",t:"single",q:"中国式现代化是人口规模巨大的现代化，这是中国式现代化的（　　）",o:["显著特征","本质特征","崇高追求","鲜明特点"],a:0,e:"定位词配对：人口规模巨大—显著特征；共同富裕—本质特征；双文明—崇高追求；和谐共生—鲜明特点；和平发展—突出特征。",g:["五个特色"]},
+{i:"2-09",c:2,k:"b",t:"single",q:"中国式现代化的本质特征是（　　）",o:["人口规模巨大","全体人民共同富裕","物质文明和精神文明相协调","走和平发展道路"],a:1,e:"共同富裕既是*本质特征*，又是*区别于西方现代化的显著标志*。这一条几乎每套卷都考。",g:["五个特色","共同富裕"]},
+{i:"2-10",c:2,k:"b",t:"single",q:"中国式现代化区别于西方现代化的显著标志是（　　）",o:["人口规模巨大","全体人民共同富裕","人与自然和谐共生","走和平发展道路"],a:1,e:"同上一题的另一问法。西方现代化是少数人富裕、两极分化，我们强调全体人民共同富裕。",g:["五个特色","共同富裕"]},
+{i:"2-11",c:2,k:"b",t:"single",q:"「既要物质富足、也要精神富有」，体现中国式现代化是（　　）",o:["人口规模巨大的现代化","全体人民共同富裕的现代化","物质文明和精神文明相协调的现代化","人与自然和谐共生的现代化"],a:2,e:"物质富足、精神富有是社会主义现代化的根本要求，也是中国式现代化的崇高追求。",g:["五个特色"]},
+{i:"2-12",c:2,k:"b",t:"single",q:"「尊重自然、顺应自然、保护自然，促进人与自然和谐共生」，这是中国式现代化的（　　）",o:["显著特征","本质特征","鲜明特点","突出特征"],a:2,e:"和谐共生对应「鲜明特点」；和平发展对应「突出特征」。两个词只差一个字，要盯住题干的关键词。",g:["五个特色"]},
+{i:"2-13",c:2,k:"b",t:"single",q:"坚持和平发展，在维护世界和平与发展中谋求自身发展，又以自身发展更好维护世界和平与发展，这是中国式现代化的（　　）",o:["显著特征","本质特征","鲜明特点","突出特征"],a:3,e:"走和平发展道路＝突出特征。对应「推动构建人类命运共同体」。",g:["五个特色"]},
+{i:"2-14",c:2,k:"c",t:"single",q:"中国式现代化的本质要求共有（　　）条。",o:["七","八","九","十"],a:2,e:"九条。前两条是领导＋道路，中间五条对应五位一体，后两条是世界＋文明。数错就说明结构没记牢。",g:["本质要求"]},
+{i:"2-15",c:2,k:"c",t:"single",q:"下列不属于中国式现代化本质要求的是（　　）",o:["实现高质量发展","发展全过程人民民主","坚持社会主义市场经济改革方向","创造人类文明新形态"],a:2,e:"九条里没有「坚持社会主义市场经济改革方向」。这一条属于全面深化改革的内容，被借来当干扰项。",g:["本质要求"]},
+{i:"2-16",c:2,k:"c",t:"single",q:"九条本质要求中，排在最后一条的是（　　）",o:["推动构建人类命运共同体","创造人类文明新形态","促进人与自然和谐共生","实现全体人民共同富裕"],a:1,e:"末条是「创造人类文明新形态」，倒数第二条是「推动构建人类命运共同体」。答题漏末条很常见。",g:["本质要求"]},
+{i:"2-17",c:2,k:"c",t:"multi",q:"中国式现代化本质要求包括（　　）",o:["坚持中国共产党领导","实现高质量发展","丰富人民精神世界","促进人与自然和谐共生"],a:[0,1,2,3],e:"四个选项全部在九条之内。九条＝领导、中特、高质量发展、全过程人民民主、精神世界、共同富裕、和谐共生、命运共同体、文明新形态。",g:["本质要求"]},
+{i:"2-18",c:2,k:"d",t:"multi",q:"推进中国式现代化必须牢牢把握的重大原则有（　　）",o:["坚持和加强党的全面领导","坚持中国特色社会主义道路","坚持以人民为中心的发展思想","坚持深化改革开放、坚持发扬斗争精神"],a:[0,1,2,3],e:"五个原则：党的领导、中特道路、人民中心、改革开放、斗争精神。D 把后两条合并，仍正确。",g:["五个重大原则"]},
+{i:"2-19",c:2,k:"d",t:"single",q:"五个重大原则中，对应「根本动力」的是（　　）",o:["坚持和加强党的全面领导","坚持中国特色社会主义道路","坚持以人民为中心的发展思想","坚持深化改革开放"],a:3,e:"定位：领导力量—党的领导；旗帜方向—中特道路；价值立场—人民中心；根本动力—改革开放；精神状态—斗争精神。",g:["五个重大原则"]},
+{i:"2-20",c:2,k:"d",t:"single",q:"五个重大原则中，对应「精神状态」的是（　　）",o:["坚持发扬斗争精神","坚持深化改革开放","坚持以人民为中心","坚持党的全面领导"],a:0,e:"斗争精神＝精神状态。这一条最容易被漏掉，也最容易被问。",g:["五个重大原则"]},
+{i:"2-21",c:2,k:"e",t:"single",q:"「两步走」战略安排中，到 2035 年的目标是（　　）",o:["全面建成小康社会","基本实现社会主义现代化","建成富强民主文明和谐美丽的社会主义现代化强国","实现全体人民共同富裕"],a:1,e:"2035＝基本实现现代化；本世纪中叶＝建成强国。A 是 2020 年的目标，已实现。",g:["两步走"]},
+{i:"2-22",c:2,k:"e",t:"single",q:"社会主义现代化强国的定语是（　　）",o:["富强民主文明和谐","富强民主文明和谐美丽","富强民主文明","民主文明和谐美丽"],a:1,e:"五个词对应五位一体，多了「美丽」（生态文明）。少一个就不是全称。",g:["两步走","五位一体"]},
+{i:"2-23",c:2,k:"e",t:"single",q:"中国式现代化是中国共产党领导的（　　）现代化。",o:["社会主义","中国特色","发展中国家","新型"],a:0,e:"定性句：中国式现代化是中国共产党领导的*社会主义*现代化。这句定性是「管总、管根本」的，所有论述题都从它起步。",g:["定性","中国式现代化"]},
+{i:"2-24",c:2,k:"e",t:"single",q:"中国式现代化「打破了『现代化＝西方化』的迷思」，这说明（　　）",o:["现代化只有一条道路","现代化没有共同特征","现代化道路具有多样性，各国可以自主选择","西方现代化模式已经完全失败"],a:2,e:"中国式现代化提供了一种全新的现代化模式，证明现代化不等于西方化。A、B、D 都是绝对化表述。",g:["意义","中国式现代化"]},
+{i:"2-25",c:2,k:"e",t:"tf",q:"中国式现代化既有各国现代化的共同特征，更有基于自己国情的中国特色。",o:["正确","错误"],a:0,e:"这是教材原句。「共同特征」与「中国特色」并存，不能只讲一面。",g:["意义","五个特色"]},
+{i:"2-26",c:2,k:"e",t:"multi",q:"中国式现代化的意义包括（　　）",o:["深深植根于中华优秀传统文化，是一种全新的人类文明形态","提供了一种全新的现代化模式，打破了「现代化＝西方化」的迷思","是对西方式现代化理论和实践的重大超越","为广大发展中国家独立自主迈向现代化提供了全新选择"],a:[0,1,2,3],e:"四条都出自教材对「中国式现代化意义」的概括，全部正确。",g:["意义"]},
+{i:"2-27",c:2,k:"a",t:"single",q:"实现中华民族伟大复兴中国梦，必须（　　）",o:["走封闭僵化的老路","走改旗易帜的邪路","坚持中国道路、弘扬中国精神、凝聚中国力量","照搬西方政治制度"],a:2,e:"「中国道路、中国精神、中国力量」是实现中国梦的三条基本遵循。A、B 是教材明确反对的两条错误道路。",g:["中国梦"]},
+{i:"2-28",c:2,k:"a",t:"single",q:"「小康」这一概念最早出自（　　）",o:["《论语》","《礼记》","《孟子》","《大学》"],a:1,e:"出自《礼记·礼运》，与「大同」相对。邓小平 1979 年用「小康」描述中国式现代化的发展目标。",g:["中国梦","小康社会"]},
+{i:"2-29",c:2,k:"c",t:"tf",q:"中国式现代化的本质要求明确了领导力量、发展道路和根本方向、总体布局和战略要求。",o:["正确","错误"],a:0,e:"这正是九条本质要求的总结句：它阐明了内在规定性，明确领导力量、道路方向、总体布局和战略要求。",g:["本质要求"]},
+{i:"2-30",c:2,k:"d",t:"single",q:"坚持发扬斗争精神，是因为（　　）",o:["斗争是目的本身","推进中国式现代化面临的风险挑战前所未有，必须准备付出更为艰巨的努力","斗争可以替代发展","斗争只针对外部势力"],a:1,e:"斗争精神是应对风险挑战的精神状态，不是目的、不能替代发展，也不只对外。B 是唯一合乎教材逻辑的表述。",g:["五个重大原则","斗争精神"]}
+);
+
+</script>
+<script>
+window.QB = window.QB || [];
+QB.push(
+{i:"3-01",c:3,k:"a",t:"single",q:"中国特色社会主义最本质的特征是（　　）",o:["共同富裕","不断解放和发展生产力","消灭剥削、消除两极分化","中国共产党领导"],a:3,e:"三个「最」全指向党的领导。A、B、C 都是社会主义本质的内容（解放和发展生产力、消灭剥削、消除两极分化、最终达到共同富裕），被拿来当干扰。",g:["三个最","党的领导"]},
+{i:"3-02",c:3,k:"a",t:"single",q:"中国特色社会主义制度的最大优势是（　　）",o:["中国共产党领导","集中力量办大事","公有制为主体","人民代表大会制度"],a:0,e:"最大优势＝党的领导。「集中力量办大事」是优势的表现，不是「最大优势」这一表述本身。",g:["三个最","党的领导"]},
+{i:"3-03",c:3,k:"a",t:"single",q:"中国共产党是（　　）",o:["最高政治领导力量","最高国家权力机关","最高行政机关","最高司法机关"],a:0,e:"党是*最高政治领导力量*。最高国家权力机关是全国人民代表大会，最高行政机关是国务院——两者是机关，党不是国家机关。",g:["三个最"]},
+{i:"3-04",c:3,k:"a",t:"single",q:"中国最大的国情是（　　）",o:["我国仍处于社会主义初级阶段","中国共产党的领导","人口多、底子薄","发展不平衡不充分"],a:1,e:"教材原话：「中国最大的国情就是中国共产党的领导。」初级阶段是「基本国情」，两个「国情」表述不同，注意区分。",g:["三个最","最大国情"]},
+{i:"3-05",c:3,k:"a",t:"multi",q:"关于党的领导，下列说法正确的有（　　）",o:["党的领导是中国特色社会主义最本质的特征","党的领导是中国特色社会主义制度的最大优势","党是最高政治领导力量","党的领导是党和国家的根本所在、命脉所在"],a:[0,1,2,3],e:"四项都是教材原句。第四条后面还常接「是全国各族人民的利益所系、命运所系」。",g:["三个最"]},
+{i:"3-06",c:3,k:"b",t:"single",q:"党的领导是（　　）",o:["全面的、系统的、整体的","局部的、分散的、具体的","经济的、政治的、文化的","直接的、具体的、微观的"],a:0,e:"「全面的、系统的、整体的」是固定三连。它在各领域各方面各环节都要体现。",g:["领导的全面性"]},
+{i:"3-07",c:3,k:"b",t:"tf",q:"坚持党对一切工作的领导，意味着党要直接包办国家机关和社会组织的具体事务。",o:["正确","错误"],a:1,e:"错。党的领导主要是政治、思想、组织领导，通过法定程序使党的主张成为国家意志，不代替国家机关依法履职。这是经典辨析题。",g:["领导的全面性","辨析"]},
+{i:"3-08",c:3,k:"b",t:"single",q:"「党政军民学，东西南北中，党是领导一切的」，这句话强调的是（　　）",o:["党要包办一切事务","党的领导必须是全面的、系统的、整体的","党只领导党政机关","党只领导经济工作"],a:1,e:"这句话讲的是领导范围的全面性，不是包办。B 是唯一正确解读。",g:["领导的全面性"]},
+{i:"3-09",c:3,k:"b",t:"single",q:"党的领导核心作用能够充分彰显，最重要的原因是（　　）",o:["党拥有庞大的组织体系","党始终坚持真理、修正错误，具有自我革命的勇气","党掌握全部国家权力","党人数最多"],a:1,e:"自我革命是党最鲜明的品格和最大优势。A 是条件不是原因，C 与事实不符。",g:["领导的全面性","自我革命"]},
+{i:"3-10",c:3,k:"c",t:"single",q:"党的领导的最高原则是（　　）",o:["党中央集中统一领导","民主集中制","集体领导","请示报告制度"],a:0,e:"党中央集中统一领导＝*最高原则*；民主集中制＝根本组织原则和领导制度。两个「原则」不是一回事，是本章最容易混的一对。",g:["集中统一领导","最高原则"]},
+{i:"3-11",c:3,k:"c",t:"single",q:"党的根本组织原则和领导制度是（　　）",o:["党中央集中统一领导","民主集中制","集体领导和个人分工负责相结合","请示报告制度"],a:1,e:"民主集中制是*根本组织原则和领导制度*。A 是最高原则，两者不能互换。",g:["民主集中制"]},
+{i:"3-12",c:3,k:"c",t:"multi",q:"「四个服从」包括（　　）",o:["个人服从组织","少数服从多数","下级服从上级","全党服从中央"],a:[0,1,2,3],e:"四个服从是民主集中制的基本要求，四项全对。其中「全党服从中央」是最高要求。",g:["民主集中制","四个服从"]},
+{i:"3-13",c:3,k:"c",t:"single",q:"维护党中央权威和集中统一领导，最关键的是（　　）",o:["坚决维护习近平总书记党中央的核心、全党的核心地位","完善党内法规体系","加强基层党组织建设","扩大党内民主"],a:0,e:"「最关键的是坚决维护习近平总书记党中央的核心、全党的核心地位」，这是「两个维护」的第一条内容。",g:["集中统一领导","两个维护"]},
+{i:"3-14",c:3,k:"c",t:"single",q:"加强和维护（　　）是全党共同的政治责任，是党和国家事业发展的必然要求。",o:["平等自愿","党中央权威和集中统一领导","党中央权威和共同领导","少数服从多数"],a:1,e:"原句是「党中央权威和集中统一领导」。C 把「集中统一」偷换成「共同」，是常见错项。",g:["集中统一领导"]},
+{i:"3-15",c:3,k:"c",t:"tf",q:"党中央集中统一领导是党的领导的最高原则，是一个成熟的马克思主义执政党的重大建党原则。",o:["正确","错误"],a:0,e:"对。「最高原则」与「重大建党原则」两个定位都出自教材，可以并列出现。",g:["集中统一领导","最高原则"]},
+{i:"3-16",c:3,k:"d",t:"single",q:"党的领导制度中，被称为「坚实基础」的是（　　）",o:["不忘初心、牢记使命的制度","维护党中央权威和集中统一领导的各项制度","党的全面领导制度","全面从严治党制度"],a:0,e:"六项定位：不忘初心（基础）、维护权威（最高原则）、全面领导（主体）、为民执政（价值）、执政能力（实践）、从严治党（保证）。",g:["领导制度体系"]},
+{i:"3-17",c:3,k:"d",t:"single",q:"党的领导制度中，被称为「主体内容」的是（　　）",o:["不忘初心、牢记使命的制度","党的全面领导制度","为人民执政、靠人民执政各项制度","提高党的执政能力和领导水平制度"],a:1,e:"党的全面领导制度＝主体内容。因为「全面领导」本身是制度体系的主干。",g:["领导制度体系"]},
+{i:"3-18",c:3,k:"d",t:"single",q:"党的领导制度中，体现「价值追求」的是（　　）",o:["健全为人民执政、靠人民执政各项制度","健全提高党的执政能力和领导水平制度","完善全面从严治党制度","建立不忘初心、牢记使命的制度"],a:0,e:"为人民执政、靠人民执政＝价值追求。价值追求永远和「人民」绑定。",g:["领导制度体系","人民立场"]},
+{i:"3-19",c:3,k:"d",t:"single",q:"党的领导制度中，体现「实践要求」的是（　　）",o:["不忘初心、牢记使命的制度","维护党中央权威和集中统一领导的各项制度","健全提高党的执政能力和领导水平制度","完善全面从严治党制度"],a:2,e:"执政能力和领导水平＝实践要求；全面从严治党＝坚强保证。",g:["领导制度体系"]},
+{i:"3-20",c:3,k:"d",t:"single",q:"党的领导制度中，作为「坚强保证」的是（　　）",o:["完善全面从严治党制度","党的全面领导制度","不忘初心、牢记使命的制度","为人民执政、靠人民执政各项制度"],a:0,e:"全面从严治党＝坚强保证。这一条和第十七章的「全面从严治党」是同一个知识点，两章会重复考。",g:["领导制度体系","全面从严治党"]},
+{i:"3-21",c:3,k:"d",t:"multi",q:"党的领导制度体系的主要内涵包括（　　）",o:["不忘初心、牢记使命的制度","维护党中央权威和集中统一领导的各项制度","党的全面领导制度","全面从严治党制度"],a:[0,1,2,3],e:"六项内涵中的四项，全对。另两项是为人民执政靠人民执政、提高执政能力和领导水平。",g:["领导制度体系"]},
+{i:"3-22",c:3,k:"d",t:"single",q:"坚持和完善党的领导制度体系，其中「最高原则」对应的是（　　）",o:["建立不忘初心、牢记使命的制度","完善坚定维护党中央权威和集中统一领导的各项制度","健全党的全面领导制度","健全提高党的执政能力和领导水平制度"],a:1,e:"最高原则＝维护党中央权威和集中统一领导。凡是看到「最高原则」，直接锁定这一项。",g:["领导制度体系","集中统一领导"]},
+{i:"3-23",c:3,k:"a",t:"single",q:"中国特色社会主义之所以是社会主义，究其根本在于（　　）",o:["生产力水平不断提高","坚持科学社会主义基本原则，坚持中国共产党的领导","实行社会主义市场经济","实现了共同富裕"],a:1,e:"教材原句：「究其根本就在于坚持科学社会主义基本原则，在于坚持中国共产党的领导。」两句缺一不可。",g:["三个最","党的领导"]},
+{i:"3-24",c:3,k:"a",t:"single",q:"党的领导是党和国家的根本所在、命脉所在，是（　　）",o:["全国各族人民的利益所系、命运所系","社会主义的本质要求","中国式现代化的唯一标志","经济发展的前提条件"],a:0,e:"「利益所系、命运所系」是固定搭配。这句话常作简答题的收尾句。",g:["三个最"]},
+{i:"3-25",c:3,k:"b",t:"single",q:"坚持和加强党的全面领导，为推进新时代中国特色社会主义事业提供了（　　）",o:["物质保证","政治保证","法律保证","组织保证"],a:1,e:"「提供了政治保证，使党成为风雨来袭时中国人民最可靠的主心骨」。党的领导首先是政治领导，所以是政治保证。",g:["领导的全面性"]},
+{i:"3-26",c:3,k:"b",t:"single",q:"坚持和加强党的全面领导，使党的（　　）显著增强。",o:["政治领导力、思想引领力、群众组织力、社会号召力","经济调控力、市场监管力、社会管理力、公共服务力","组织力、执行力、监督力、凝聚力","创新力、协调力、绿色力、开放力"],a:0,e:"四力是固定表述：政治领导力、思想引领力、群众组织力、社会号召力。B 是政府职能的说法，被借来做干扰。",g:["领导的全面性"]},
+{i:"3-27",c:3,k:"c",t:"multi",q:"「两个维护」是指（　　）",o:["坚决维护习近平总书记党中央的核心、全党的核心地位","坚决维护党中央权威和集中统一领导","坚决维护中国特色社会主义制度","坚决维护国家主权和领土完整"],a:[0,1],e:"两个维护只有两条：维护核心地位、维护党中央权威和集中统一领导。C、D 是「两个维护」之类的混搭，不存在。",g:["两个维护"]},
+{i:"3-28",c:3,k:"c",t:"multi",q:"「四个意识」是指（　　）",o:["政治意识","大局意识","核心意识","看齐意识"],a:[0,1,2,3],e:"政治、大局、核心、看齐——四项全对。四个意识＋四个自信＋两个维护常在同一道题里连着考。",g:["四个意识"]},
+{i:"3-29",c:3,k:"d",t:"single",q:"健全党的领导制度体系，根本目的是（　　）",o:["扩大党的组织规模","把党的领导落实到国家治理各领域各方面各环节","减少政府对经济的干预","提高党的国际影响力"],a:1,e:"制度建设的目的，是让党的领导有制度依托、可落地、可执行，而不是靠运动式推动。",g:["领导制度体系"]},
+{i:"3-30",c:3,k:"a",t:"tf",q:"党的领导是中国特色社会主义最本质的特征，这一论断是在党的十八大以后逐步形成的。",o:["正确","错误"],a:0,e:"对。2013 年以后逐步明确，2018 年写入宪法。它是新时代对社会主义本质认识的深化。",g:["三个最","历史"]}
+);
+
+</script>
+<script>
+window.QB = window.QB || [];
+QB.push(
+{i:"4-01",c:4,k:"a",t:"single",q:"中国共产党的根本政治立场是（　　）",o:["人民立场","阶级立场","民族立场","国家立场"],a:0,e:"人民立场是*根本政治立场*。容易混的是「根本宗旨」＝全心全意为人民服务，两个概念一是立场一是宗旨。",g:["人民立场"]},
+{i:"4-02",c:4,k:"a",t:"single",q:"中国共产党的根本宗旨是（　　）",o:["人民立场","全心全意为人民服务","实现共产主义","解放和发展生产力"],a:1,e:"宗旨＝全心全意为人民服务。C 是最高理想，D 是社会主义本质内容。",g:["人民立场","根本宗旨"]},
+{i:"4-03",c:4,k:"a",t:"single",q:"党的奋斗目标是（　　）",o:["人民对美好生活的向往","实现全体人民共同富裕","建成社会主义现代化强国","实现中华民族伟大复兴"],a:0,e:"「人民对美好生活的向往，就是我们的奋斗目标」是原话。B、C、D 都是更大的战略目标，不是「奋斗目标」的固定表述。",g:["人民立场"]},
+{i:"4-04",c:4,k:"a",t:"multi",q:"以人民为中心的发展思想，其核心要义包括（　　）",o:["发展为了人民","发展依靠人民","发展成果由人民共享","发展速度优先于一切"],a:[0,1,2],e:"三句话：为了人民、依靠人民、成果由人民共享。D 与以人民为中心相悖。",g:["发展思想"]},
+{i:"4-05",c:4,k:"a",t:"tf",q:"以人民为中心，意味着要牺牲效率来换取公平。",o:["正确","错误"],a:1,e:"错。以人民为中心不是不要效率，而是在高质量发展中实现效率与公平的统一。这类「二选一」式表述都是错的。",g:["发展思想","辨析"]},
+{i:"4-06",c:4,k:"b",t:"single",q:"「江山就是人民，人民就是江山」，这句话强调的是（　　）",o:["政权依靠武力维持","打江山、守江山，守的是人民的心","地理疆域的重要性","经济发展的重要性"],a:1,e:"后半句是「打江山、守江山，守的是人民的心」，考点在这一句，别只写前半句。",g:["江山与人民"]},
+{i:"4-07",c:4,k:"b",t:"tf",q:"中国共产党领导人民打江山、守江山，守的是人民的心。",o:["正确","错误"],a:0,e:"对。这是 2021 年建党百年讲话中的原话，常作判断或简答的开头句。",g:["江山与人民"]},
+{i:"4-08",c:4,k:"b",t:"single",q:"「我将无我，不负人民」体现的是（　　）",o:["党的宗旨和人民至上的价值追求","个人英雄主义","对传统文化的推崇","对国际社会的承诺"],a:0,e:"这八个字是人民至上价值追求的人格化表达，可用于材料题的点题句。",g:["江山与人民","人民至上"]},
+{i:"4-09",c:4,k:"b",t:"single",q:"人民至上中的「至上」，根本上是指（　　）",o:["人民地位最高、人民利益最高","人民人数最多","人民意见永远正确","人民不需要领导"],a:0,e:"「至上」讲的是地位与利益排序，不是人数、不是意见永远正确、更不是不要领导。",g:["人民至上"]},
+{i:"4-10",c:4,k:"c",t:"single",q:"党的群众路线的基本内容是（　　）",o:["一切为了群众，一切依靠群众，从群众中来，到群众中去","为人民服务，对人民负责","相信群众，依靠群众，教育群众","从群众中来，到群众中去，接受群众监督"],a:0,e:"四句完整表述。C、D 只截取一半，考试中属于典型的不完整选项。",g:["群众路线"]},
+{i:"4-11",c:4,k:"c",t:"single",q:"群众路线是党的（　　）",o:["根本组织原则","生命线和根本工作路线","根本政治制度","最高领导原则"],a:1,e:"群众路线＝生命线和根本工作路线；根本组织原则＝民主集中制。这两个高频混点必须分清。",g:["群众路线"]},
+{i:"4-12",c:4,k:"c",t:"single",q:"「从群众中来，到群众中去」说的是（　　）",o:["党的领导方法和工作方法","党的组织原则","党的纪律要求","党的监督机制"],a:0,e:"它讲的是决策与执行的方法：把群众分散的意见集中起来，再到群众中坚持下去。",g:["群众路线"]},
+{i:"4-13",c:4,k:"c",t:"tf",q:"群众路线只适用于革命战争年代，在社会主义现代化建设时期已经不再适用。",o:["正确","错误"],a:1,e:"错。群众路线是贯穿始终的根本工作路线，新时代仍然要坚持并发展。",g:["群众路线"]},
+{i:"4-14",c:4,k:"d",t:"single",q:"共同富裕是（　　）",o:["社会主义的本质要求，也是中国式现代化的重要特征","平均主义的分配方式","同步富裕、同时富裕","少数人先富起来的口号"],a:0,e:"两句定位要一起背。B、C、D 都是对共同富裕的误读，命题人常用它们做错项。",g:["共同富裕"]},
+{i:"4-15",c:4,k:"d",t:"single",q:"共同富裕中的「共同」，指的是（　　）",o:["全体人民","全体劳动者","城乡全体居民","先富群体"],a:0,e:"「全体人民」是完整表述。B、C 缩小了范围，是把「人民」偷换成特定群体。",g:["共同富裕"]},
+{i:"4-16",c:4,k:"d",t:"multi",q:"关于共同富裕，下列说法正确的有（　　）",o:["是全体人民的富裕","是人民群众物质生活和精神生活都富裕","是逐步实现的，不是同步富裕","可以通过杀富济贫、均贫富的方式实现"],a:[0,1,2],e:"D 明显错误。共同富裕讲「全体」「全面」「渐进」三个限定。",g:["共同富裕"]},
+{i:"4-17",c:4,k:"d",t:"single",q:"新时代促进共同富裕，要取得（　　）",o:["更为明显的实质性进展","全面彻底的实现","与发达国家同步的成果","阶段性的平均分配"],a:0,e:"「取得更为明显的实质性进展」是二十大报告的表述，注意「实质性」三个字。",g:["共同富裕"]},
+{i:"4-18",c:4,k:"a",t:"single",q:"「人民是历史的创造者」这一观点属于（　　）",o:["历史唯物主义","历史唯心主义","英雄史观","宿命论"],a:0,e:"人民群众是历史的主体和创造者，这是唯物史观的基本观点，也是以人民为中心的理论依据。",g:["人民立场","唯物史观"]},
+{i:"4-19",c:4,k:"a",t:"single",q:"党的一切工作必须以（　　）为最高标准。",o:["最广大人民根本利益","经济发展的速度","上级的满意度","国际社会的评价"],a:0,e:"「以最广大人民根本利益为最高标准」是原话，「最广大」「根本」两个限定都不能省。",g:["人民立场"]},
+{i:"4-20",c:4,k:"b",t:"single",q:"「民生无小事，枝叶总关情」体现的是（　　）",o:["对群众具体利益的重视","对经济指标的重视","对传统文化的继承","对基层干部的要求"],a:0,e:"这句话的落点是「具体利益」——群众的操心事、烦心事、揪心事。",g:["江山与人民","民生"]},
+{i:"4-21",c:4,k:"c",t:"single",q:"贯彻群众路线，把党的正确主张变为群众的自觉行动，关键靠（　　）",o:["行政命令","宣传教育和示范引导","经济处罚","法律强制"],a:1,e:"群众路线反对命令主义，靠的是说服、示范和利益引导。A、C、D 都是命令主义的表现。",g:["群众路线"]},
+{i:"4-22",c:4,k:"a",t:"single",q:"「不忘初心」，中国共产党的初心和使命是（　　）",o:["为中国人民谋幸福，为中华民族谋复兴","为世界谋大同","为人类谋进步","为共产主义奋斗"],a:0,e:"「为中国人民谋幸福，为中华民族谋复兴」是标准表述。B、C 是外交话语，D 是最高理想。",g:["人民立场","初心使命"]},
+{i:"4-23",c:4,k:"a",t:"tf",q:"坚持以人民为中心，就要把人民拥护不拥护、赞成不赞成、高兴不高兴、答应不答应作为衡量一切工作得失的根本标准。",o:["正确","错误"],a:0,e:"对。四个「不」是衡量标准的经典表述，顺序固定。",g:["人民立场"]},
+{i:"4-24",c:4,k:"d",t:"single",q:"共同富裕的「全面」，除了物质生活富裕，还包括（　　）",o:["精神生活富裕","政治地位提高","国际影响扩大","军事实力增强"],a:0,e:"「全面」＝物质＋精神。教材原话是「人民群众物质生活和精神生活都富裕」。",g:["共同富裕"]},
+{i:"4-25",c:4,k:"b",t:"single",q:"坚持人民至上，在疫情防控、脱贫攻坚等实践中体现为（　　）",o:["人民生命安全和身体健康放在第一位","经济增速放在第一位","国际形象放在第一位","地方财政平衡放在第一位"],a:0,e:"「人民至上、生命至上」是这类材料题的固定落点。",g:["人民至上"]}
+);
+
+</script>
+<script>
+window.QB = window.QB || [];
+QB.push(
+{i:"5-01",c:5,k:"a",t:"single",q:"全面深化改革的总目标是（　　）",o:["完善和发展中国特色社会主义制度，推进国家治理体系和治理能力现代化","建设中国特色社会主义法治体系，建设社会主义法治国家","全面建成小康社会","实现全体人民共同富裕"],a:0,e:"两句缺一不可。B 是全面依法治国的总目标，两个总目标结构相似，最容易张冠李戴。",g:["总目标"]},
+{i:"5-02",c:5,k:"a",t:"single",q:"全面深化改革总目标的前一句是（　　）",o:["推进国家治理体系和治理能力现代化","完善和发展中国特色社会主义制度","坚持和完善社会主义基本经济制度","建设现代化经济体系"],a:1,e:"前一句管制度，后一句管能力。只答后一句是本章最高频的失分点。",g:["总目标"]},
+{i:"5-03",c:5,k:"a",t:"tf",q:"国家治理体系和治理能力是一个国家的制度和制度执行能力的集中体现。",o:["正确","错误"],a:0,e:"对。体系讲「制度」、能力讲「执行」，两者相辅相成，缺一不可。",g:["总目标","治理"]},
+{i:"5-04",c:5,k:"a",t:"single",q:"全面深化改革的总目标中，「治理体系」指的是（　　）",o:["一整套紧密相连、相互协调的国家制度","各级干部的执政本领","市场经济体制","法律法规的数量"],a:0,e:"治理体系＝制度体系；治理能力＝运用制度管理国家事务的能力。两者一是硬件一是软件。",g:["总目标","治理"]},
+{i:"5-05",c:5,k:"b",t:"multi",q:"「三个进一步解放」是指进一步（　　）",o:["解放思想","解放和发展社会生产力","解放和增强社会活力","解放和扩大对外开放"],a:[0,1,2],e:"三条：思想、生产力、社会活力。D 是硬凑的，不在这组表述里。",g:["三个进一步解放"]},
+{i:"5-06",c:5,k:"b",t:"single",q:"全面深化改革要以（　　）为出发点。",o:["促进社会公平正义、增进人民福祉","提高经济增速","扩大出口规模","增加财政收入"],a:0,e:"原话：「以促进社会公平正义、增进人民福祉为出发点和落脚点。」两个落点一起记。",g:["三个进一步解放","人民立场"]},
+{i:"5-07",c:5,k:"b",t:"single",q:"改革的性质是（　　）",o:["社会主义制度的自我完善和发展","对社会主义制度的否定","一场政治革命","对原有体制的彻底推翻"],a:0,e:"改革不是改向，是制度的自我完善和发展。这是辨析题的必答句。",g:["三个进一步解放","改革性质"]},
+{i:"5-08",c:5,k:"c",t:"single",q:"改革、发展、稳定三者的关系中（　　）",o:["改革是动力，发展是目的，稳定是前提","改革是目的，发展是动力，稳定是前提","改革是前提，发展是动力，稳定是目的","改革是动力，发展是前提，稳定是目的"],a:0,e:"九字对应：动力—目的—前提。B、C、D 都是把三个词两两错配。",g:["改革发展稳定"]},
+{i:"5-09",c:5,k:"c",t:"single",q:"全面深化改革要注重改革的（　　）",o:["系统性、整体性、协同性","单一性、局部性、独立性","阶段性、区域性、临时性","经济性、效率性、竞争性"],a:0,e:"三性是固定表述。改革进入深水区，单兵突进不行，必须系统集成。",g:["改革方法论"]},
+{i:"5-10",c:5,k:"c",t:"single",q:"全面深化改革要坚持（　　）的方法论。",o:["摸着石头过河与顶层设计相结合","只靠顶层设计","只靠基层探索","照搬国外经验"],a:0,e:"两者结合：顶层设计把握方向，基层探索提供经验。这是改革方法论的核心句。",g:["改革方法论"]},
+{i:"5-11",c:5,k:"c",t:"single",q:"「胆子要大、步子要稳」讲的是（　　）",o:["改革的节奏把握","改革的方向选择","改革的领导体制","改革的评价标准"],a:0,e:"胆子要大＝敢于突破；步子要稳＝不犯颠覆性错误。B、C、D 都不是这句话要解决的问题。",g:["改革方法论"]},
+{i:"5-12",c:5,k:"c",t:"single",q:"改革要处理好（　　）的关系，把改革的力度、发展的速度和社会可承受的程度统一起来。",o:["改革发展稳定","中央与地方","城市与农村","国内与国际"],a:0,e:"三个「度」统一起来，是改革发展稳定关系的具体化，简答题可直接引用。",g:["改革发展稳定"]},
+{i:"5-13",c:5,k:"d",t:"single",q:"新时代我国对外开放的重大转变是（　　）",o:["从商品和要素流动型开放转向制度型开放","从沿海开放转向内陆开放","从多边开放转向双边开放","从引进来转向走出去"],a:0,e:"*制度型开放*＝规则、规制、管理、标准等领域的开放，是新时代开放的最显著特征。",g:["制度型开放","对外开放"]},
+{i:"5-14",c:5,k:"d",t:"single",q:"稳步扩大制度型开放，重点是扩大（　　）等制度型开放。",o:["规则、规制、管理、标准","关税、配额、许可证、补贴","货币、信贷、利率、汇率","土地、劳动力、资本、技术"],a:0,e:"四项固定：规则、规制、管理、标准。B 是传统贸易壁垒手段，C 是金融政策工具。",g:["制度型开放"]},
+{i:"5-15",c:5,k:"d",t:"single",q:"共建「一带一路」遵循的原则是（　　）",o:["共商共建共享","互利共赢、共同发展","独立自主、自力更生","引进来与走出去并重"],a:0,e:"「共商共建共享」是全球治理观，也是「一带一路」的原则。B 是目标层面的表述。",g:["一带一路","对外开放"]},
+{i:"5-16",c:5,k:"d",t:"multi",q:"关于新时代对外开放，下列说法正确的有（　　）",o:["中国开放的大门不会关闭，只会越开越大","推动由商品和要素流动型开放向制度型开放转变","共建「一带一路」成为深受欢迎的国际公共产品","对外开放要以牺牲国内产业为代价"],a:[0,1,2],e:"D 是错误判断。开放是双向的，强调互利共赢，不是单向让利。",g:["对外开放"]},
+{i:"5-17",c:5,k:"e",t:"single",q:"社会主义市场经济体制中，市场在资源配置中起（　　）",o:["基础性作用","决定性作用","辅助性作用","主导性作用"],a:1,e:"十八届三中全会起改为「*决定性作用*」，同时「更好发挥政府作用」。写成「基础性作用」是旧表述。",g:["市场经济","有效市场"]},
+{i:"5-18",c:5,k:"e",t:"single",q:"社会主义市场经济体制的核心问题是处理好（　　）的关系。",o:["政府和市场","中央和地方","城市和农村","国有和民营"],a:0,e:"政府与市场的关系是经济体制改革的核心问题，答案固定。",g:["市场经济","有效市场"]},
+{i:"5-19",c:5,k:"e",t:"single",q:"「使市场在资源配置中起决定性作用，更好发挥政府作用」，其中政府的作用主要是（　　）",o:["保持宏观经济稳定、加强公共服务、保障公平竞争、推动可持续发展","直接配置资源、决定价格","代替企业做经营决策","全面管制市场准入"],a:0,e:"政府的职责是「守夜」＋宏观调控＋公共服务，不是替代市场。B、C、D 都是越位。",g:["市场经济","有为政府"]},
+{i:"5-20",c:5,k:"e",t:"single",q:"产权制度是社会主义市场经济的（　　）",o:["基石","补充","例外","结果"],a:0,e:"「产权制度是社会主义市场经济的基石」是固定表述，常考填空。",g:["市场经济","产权"]},
+{i:"5-21",c:5,k:"e",t:"single",q:"建设高标准市场体系，要（　　）",o:["构建全国统一大市场，破除地方保护和市场分割","限制要素自由流动","扩大行政审批范围","提高市场准入门槛"],a:0,e:"全国统一大市场是近年重点，核心是破除地方保护、市场分割和「内卷式」竞争。",g:["市场经济","统一大市场"]},
+{i:"5-22",c:5,k:"a",t:"single",q:"全面深化改革必须坚持的正确方向是（　　）",o:["中国特色社会主义","西方市场经济模式","民主社会主义","新自由主义"],a:0,e:"改革的方向是中国特色社会主义，既不走封闭僵化的老路，也不走改旗易帜的邪路。",g:["总目标","改革性质"]},
+{i:"5-23",c:5,k:"c",t:"single",q:"改革的评价标准是（　　）",o:["是否促进经济社会发展、是否给人民群众带来实实在在的获得感","是否提高了GDP增速","是否减少了政府机构","是否扩大了对外开放"],a:0,e:"「两个是否」是改革成效的评价标准，第二个落点在人民获得感。",g:["改革方法论"]},
+{i:"5-24",c:5,k:"d",t:"tf",q:"制度型开放意味着中国要照搬国际规则。",o:["正确","错误"],a:1,e:"错。制度型开放是对标高标准国际经贸规则，同时参与规则制定，不是照搬。",g:["制度型开放","辨析"]},
+{i:"5-25",c:5,k:"a",t:"tf",q:"全面深化改革的总目标与全面依法治国的总目标都包含「体系」和「国家」两个落点。",o:["正确","错误"],a:0,e:"对。改革是「制度＋治理」，法治是「法治体系＋法治国家」。结构一致，内容不同。",g:["总目标","依法治国"]}
+);
+
+</script>
+<script>
+window.QB = window.QB || [];
+QB.push(
+{i:"6-01",c:6,k:"a",t:"single",q:"全面建设社会主义现代化国家的首要任务是（　　）",o:["高质量发展","全面深化改革","扩大对外开放","科技自立自强"],a:0,e:"首要任务＝*高质量发展*。注意与「发展是党执政兴国的第一要务」区分，一个是「首要任务」，一个是「第一要务」。",g:["首要任务"]},
+{i:"6-02",c:6,k:"a",t:"single",q:"发展是党执政兴国的（　　）",o:["第一要务","首要任务","中心工作","根本目的"],a:0,e:"发展＝第一要务；高质量发展＝首要任务。这两个表述常被互换出题。",g:["首要任务"]},
+{i:"6-03",c:6,k:"a",t:"single",q:"新质生产力的核心标志是（　　）",o:["全要素生产率大幅提升","劳动人口数量增长","资本投入规模扩大","出口总额增加"],a:0,e:"「以全要素生产率大幅提升为核心标志」是原话。B、C、D 都还是传统增长方式的要素投入逻辑。",g:["新质生产力"]},
+{i:"6-04",c:6,k:"a",t:"single",q:"新质生产力的特点是（　　）",o:["创新","速度","规模","成本"],a:0,e:"三句话：*特点是创新，关键在质优，本质是先进生产力*。这是该考点最常考的一组搭配。",g:["新质生产力"]},
+{i:"6-05",c:6,k:"a",t:"single",q:"新质生产力的本质是（　　）",o:["先进生产力","高质量发展","科技创新","产业升级"],a:0,e:"本质＝先进生产力；关键＝质优；特点＝创新。三者不能互换。",g:["新质生产力"]},
+{i:"6-06",c:6,k:"a",t:"single",q:"发展新质生产力是推动高质量发展的（　　）",o:["内在要求和重要着力点","唯一途径","最终目标","外部条件"],a:0,e:"「内在要求和重要着力点」是标准表述。B、C、D 都是绝对化或降格的表达。",g:["新质生产力","首要任务"]},
+{i:"6-07",c:6,k:"b",t:"single",q:"新发展理念的内容是（　　）",o:["创新、协调、绿色、开放、共享","创新、协调、绿色、开放、共赢","改革、创新、协调、绿色、共享","创新、平衡、绿色、开放、共享"],a:0,e:"创协绿开共。B 把「共享」换成「共赢」，D 把「协调」换成「平衡」，都是高频错项。",g:["新发展理念"]},
+{i:"6-08",c:6,k:"b",t:"single",q:"创新是引领发展的（　　）",o:["第一动力","第一要务","第一资源","第一生产力"],a:0,e:"四个「第一」：创新—第一动力、发展—第一要务、科技—第一生产力、人才—第一资源。",g:["新发展理念","三个第一"]},
+{i:"6-09",c:6,k:"b",t:"single",q:"协调发展重在解决（　　）问题。",o:["发展不平衡","发展动力","社会公平","内外联动"],a:0,e:"协调对应不平衡，绿色对应人与自然，开放对应内外联动，共享对应社会公平。五个理念各有一个靶子。",g:["新发展理念"]},
+{i:"6-10",c:6,k:"b",t:"single",q:"共享发展注重的是解决（　　）问题。",o:["社会公平正义","发展动力","发展不平衡","人与自然和谐"],a:0,e:"共享＝社会公平正义，讲的是发展成果由谁享有。",g:["新发展理念"]},
+{i:"6-11",c:6,k:"b",t:"multi",q:"关于新发展理念，下列说法正确的有（　　）",o:["创新是引领发展的第一动力","协调是持续健康发展的内在要求","绿色是永续发展的必要条件","开放是国家繁荣发展的必由之路"],a:[0,1,2,3],e:"四项都是教材对新发展理念各要素的定位，全对。第五条是「共享是中国特色社会主义的本质要求」。",g:["新发展理念"]},
+{i:"6-12",c:6,k:"c",t:"single",q:"构建新发展格局，是以（　　）为主体。",o:["国内大循环","国际循环","出口导向","投资拉动"],a:0,e:"「以国内大循环为主体、国内国际双循环相互促进」。只答前半句会丢「相互促进」的分。",g:["新发展格局"]},
+{i:"6-13",c:6,k:"c",t:"single",q:"构建新发展格局最本质的特征是（　　）",o:["实现高水平的自立自强","扩大出口规模","提高投资比重","增加外汇储备"],a:0,e:"原话是「构建新发展格局最本质的特征是实现高水平的自立自强」。这一句近年反复出现，比「战略抉择」更常考。",g:["新发展格局"]},
+{i:"6-14",c:6,k:"c",t:"tf",q:"以国内大循环为主体，意味着中国要关起门来搞建设。",o:["正确","错误"],a:1,e:"错。国内大循环为主体不是封闭运行，而是以我为主、内外联动，双循环相互促进。",g:["新发展格局","辨析"]},
+{i:"6-15",c:6,k:"c",t:"single",q:"构建新发展格局的关键在于（　　）",o:["经济循环的畅通无阻","扩大出口","限制进口","增加外汇储备"],a:0,e:"畅通是关键词：打通生产、分配、流通、消费各环节的堵点。",g:["新发展格局"]},
+{i:"6-16",c:6,k:"d",t:"single",q:"深化供给侧结构性改革是（　　）",o:["主线","主题","根本动力","根本目的"],a:0,e:"主线＝供给侧结构性改革；主题＝高质量发展。这两个词一换就错。",g:["供给侧改革"]},
+{i:"6-17",c:6,k:"d",t:"single",q:"供给侧结构性改革的根本，是（　　）",o:["使我国供给能力更好满足广大人民日益增长的美好生活需要","压缩低端产能","扩大政府投资","提高关税壁垒"],a:0,e:"根本目的是满足需求，不是单纯「去产能」。B 只是手段之一。",g:["供给侧改革"]},
+{i:"6-18",c:6,k:"d",t:"multi",q:"「三去一降一补」包括（　　）",o:["去产能","去库存","去杠杆","降成本、补短板"],a:[0,1,2,3],e:"三去＝产能、库存、杠杆；一降＝成本；一补＝短板。四项全对。",g:["供给侧改革"]},
+{i:"6-19",c:6,k:"e",t:"single",q:"「两个毫不动摇」是指（　　）",o:["毫不动摇巩固和发展公有制经济，毫不动摇鼓励、支持、引导非公有制经济发展","毫不动摇坚持党的领导，毫不动摇坚持改革开放","毫不动摇发展实体经济，毫不动摇发展数字经济","毫不动摇扩大内需，毫不动摇扩大出口"],a:0,e:"两条都针对所有制。答题必须写全「巩固和发展」「鼓励、支持、引导」两个动词组。",g:["两个毫不动摇"]},
+{i:"6-20",c:6,k:"e",t:"single",q:"民营经济是我国经济制度的（　　）",o:["内在要素","必要补充","附属部分","过渡形态"],a:0,e:"「内在要素」是 2018 年民营企业座谈会的表述，不是「补充」。这一处最容易考旧观念。",g:["两个毫不动摇","民营经济"]},
+{i:"6-21",c:6,k:"e",t:"single",q:"第三次分配的主体是（　　）",o:["社会（自愿公益慈善）","政府","市场","企业"],a:0,e:"三次分配：初次—市场，再分配—政府，第三次—社会自愿。主体对应是必考点。",g:["三次分配"]},
+{i:"6-22",c:6,k:"e",t:"single",q:"再分配主要通过（　　）实现。",o:["税收、社会保障、转移支付","市场竞争","公益捐赠","企业分红"],a:0,e:"再分配是政府主导的调节手段，三项工具要一起写。C 是第三次分配，B 是初次分配。",g:["三次分配"]},
+{i:"6-23",c:6,k:"e",t:"single",q:"合理的收入分配格局应当是（　　）",o:["橄榄型","金字塔型","哑铃型","倒金字塔型"],a:0,e:"橄榄型＝中间大、两头小。金字塔型意味着低收入者占多数，是我们要改变的结构。",g:["三次分配","橄榄型"]},
+{i:"6-24",c:6,k:"a",t:"tf",q:"高质量发展就是经济增速越高越好。",o:["正确","错误"],a:1,e:"错。高质量发展强调质量第一、效益优先，不是唯速度论，也不等于低速度。",g:["首要任务","辨析"]},
+{i:"6-25",c:6,k:"a",t:"multi",q:"推动高质量发展，需要（　　）",o:["建设现代化经济体系","构建新发展格局","深化供给侧结构性改革","加快实现高水平科技自立自强"],a:[0,1,2,3],e:"四项都是高质量发展的抓手，全部正确。",g:["首要任务"]}
+);
+
+</script>
+<script>
+window.QB = window.QB || [];
+QB.push(
+{i:"7-01",c:7,k:"a",t:"single",q:"教育、科技、人才是全面建设社会主义现代化国家的（　　）",o:["基础性、战略性支撑","根本性、决定性力量","前提性、保障性条件","辅助性、服务性因素"],a:0,e:"「基础性、战略性支撑」是二十大报告的定位。B 的「决定性」过重，C、D 又太轻。",g:["三个第一","定位"]},
+{i:"7-02",c:7,k:"a",t:"single",q:"科技是（　　）",o:["第一生产力","第一资源","第一动力","第一要务"],a:0,e:"科技—生产力，人才—资源，创新—动力，发展—要务。四个「第一」各归其位。",g:["三个第一"]},
+{i:"7-03",c:7,k:"a",t:"single",q:"人才是（　　）",o:["第一资源","第一生产力","第一动力","第一要务"],a:0,e:"人才＝第一资源。这一条在选择题中常被写成「人才是第一动力」，属于错项。",g:["三个第一"]},
+{i:"7-04",c:7,k:"a",t:"single",q:"创新是（　　）",o:["第一动力","第一资源","第一生产力","第一要务"],a:0,e:"创新＝引领发展的第一动力。它与「科技是第一生产力」是两个不同层次的判断。",g:["三个第一"]},
+{i:"7-05",c:7,k:"a",t:"multi",q:"关于教育、科技、人才的关系，下列说法正确的有（　　）",o:["三者是全面建设社会主义现代化国家的基础性、战略性支撑","三者一体部署、一体推进","教育是基础，科技是关键，人才是根本","三者相互独立，可以分开推进"],a:[0,1,2],e:"三者一体部署，不能拆开。D 与「三位一体」的定位直接冲突。",g:["三个第一","定位"]},
+{i:"7-06",c:7,k:"b",t:"single",q:"教育是（　　）",o:["国之大计、党之大计","民生之首、发展之基","第一生产力","根本动力"],a:0,e:"「国之大计、党之大计」是教育的政治定位，两个字都不能改。",g:["教育强国"]},
+{i:"7-07",c:7,k:"b",t:"single",q:"教育的根本任务是（　　）",o:["立德树人","传授知识","培养技能","提高升学率"],a:0,e:"根本任务＝立德树人。它回答的是「培养什么人」这个根本问题。",g:["教育强国","立德树人"]},
+{i:"7-08",c:7,k:"b",t:"single",q:"教育的根本问题是（　　）",o:["培养什么人、怎样培养人、为谁培养人","教育公平问题","教育投入问题","教师待遇问题"],a:0,e:"三问是「根本问题」，立德树人是「根本任务」。任务与问题，一字之差。",g:["教育强国"]},
+{i:"7-09",c:7,k:"b",t:"single",q:"社会主义教育要培养的是（　　）",o:["德智体美劳全面发展的社会主义建设者和接班人","高分考生","专业技术人才","出国留学人员"],a:0,e:"「德智体美劳全面发展」是完整表述，五育并举，少了「劳」就不对。",g:["教育强国"]},
+{i:"7-10",c:7,k:"b",t:"single",q:"建设教育强国是全面建成社会主义现代化强国的（　　）",o:["战略先导","最终目标","唯一标志","次要任务"],a:0,e:"「战略先导」是 2024 年全国教育大会的定位，教育要先行。",g:["教育强国"]},
+{i:"7-11",c:7,k:"b",t:"single",q:"办好人民满意的教育，要坚持以（　　）为中心。",o:["人民","学生","教师","质量"],a:0,e:"教材表述是「坚持以人民为中心发展教育」。B 是常见误选，属于把手段当中心。",g:["教育强国"]},
+{i:"7-12",c:7,k:"c",t:"single",q:"实现高水平科技自立自强，必须（　　）",o:["打赢关键核心技术攻坚战","全面引进国外技术","放弃基础研究","只发展应用技术"],a:0,e:"关键核心技术是要不来、买不来、讨不来的，必须靠自己攻。B、C、D 都与自立自强相反。",g:["科技自立自强"]},
+{i:"7-13",c:7,k:"c",t:"single",q:"强化国家战略科技力量，要（　　）",o:["建设国家实验室、国家重点实验室等高水平研究机构","扩大高校招生规模","增加科研论文数量","减少基础研究投入"],a:0,e:"国家战略科技力量的主体是国家实验室、科研院所、高水平研究型大学和科技领军企业。",g:["科技自立自强"]},
+{i:"7-14",c:7,k:"c",t:"single",q:"基础研究是整个科学体系的（　　）",o:["源头","末端","补充","外围"],a:0,e:"「基础研究是整个科学体系的源头」，是所有技术问题的总机关。",g:["科技自立自强","基础研究"]},
+{i:"7-15",c:7,k:"c",t:"tf",q:"科技自立自强意味着所有技术都要自己研发，不与人合作。",o:["正确","错误"],a:1,e:"错。自立自强是「自主可控」＋「开放合作」，不是闭门造车。",g:["科技自立自强","辨析"]},
+{i:"7-16",c:7,k:"d",t:"single",q:"深入实施人才强国战略，要加快建设（　　）",o:["世界重要人才中心和创新高地","世界制造中心","世界金融中心","世界贸易中心"],a:0,e:"「人才中心和创新高地」是固定搭配。2021 年中央人才工作会议提出。",g:["人才强国"]},
+{i:"7-17",c:7,k:"d",t:"single",q:"人才工作的方针是（　　）",o:["聚天下英才而用之","唯学历、唯职称","重引进、轻培养","以用为本、以德为先"],a:0,e:"「聚天下英才而用之」是总要求。「以用为本」是其中的理念，不是全部方针。",g:["人才强国"]},
+{i:"7-18",c:7,k:"d",t:"single",q:"坚持党管人才，要（　　）",o:["加强对人才工作的全面领导，健全人才工作领导体制","由党组织直接决定每个人的岗位","取消人才市场","限制人才流动"],a:0,e:"党管人才是管方向、管政策、管服务，不是包办个人选择。",g:["人才强国"]},
+{i:"7-19",c:7,k:"d",t:"multi",q:"我国人才工作要坚持（　　）",o:["面向世界科技前沿","面向经济主战场","面向国家重大需求","面向人民生命健康"],a:[0,1,2,3],e:"「四个面向」是科技和人才工作的方向，四项全对。",g:["人才强国","科技自立自强"]},
+{i:"7-20",c:7,k:"e",t:"single",q:"新型举国体制的关键是（　　）",o:["政府与市场相结合，发挥国家作为重大科技创新组织者的作用","政府包办全部科研活动","完全依靠市场自发调节","取消国家科技计划"],a:0,e:"「新型」二字就在政府与市场的结合上。B、C、D 分别是旧体制和放任主义，都不对。",g:["新型举国体制"]},
+{i:"7-21",c:7,k:"e",t:"single",q:"健全新型举国体制，要（　　）",o:["集中力量攻克关键核心技术","平均分配科研经费","取消企业创新主体地位","减少科研人员自主权"],a:0,e:"举国体制的优势是「集中力量办大事」，落点在关键核心技术攻关。",g:["新型举国体制"]},
+{i:"7-22",c:7,k:"e",t:"tf",q:"新型举国体制就是回到计划经济时期的国家包办科研模式。",o:["正确","错误"],a:1,e:"错。「新型」意味着在市场经济条件下、以国家战略需求为导向、政府市场协同发力。",g:["新型举国体制","辨析"]},
+{i:"7-23",c:7,k:"a",t:"single",q:"教育强国、科技强国、人才强国三者中，具有基础性地位的是（　　）",o:["教育强国","科技强国","人才强国","三者并列无基础"],a:0,e:"教育是基础，科技是关键，人才是根本。这是三者内部的分工。",g:["三个第一","定位"]},
+{i:"7-24",c:7,k:"b",t:"single",q:"加强师德师风建设，要把（　　）作为评价教师队伍素质的第一标准。",o:["师德师风","学历层次","科研成果","教学年限"],a:0,e:"师德师风是第一标准，这是近年教育领域的明确要求。",g:["教育强国","教师"]},
+{i:"7-25",c:7,k:"c",t:"single",q:"推动科技创新，要把（　　）作为国家发展的战略支撑。",o:["科技自立自强","扩大技术引进","增加科研论文数量","提高研发经费占比"],a:0,e:"十九届五中全会提出「把科技自立自强作为国家发展的战略支撑」。这一句是科技战略的总纲。",g:["科技自立自强","战略支撑"]}
+);
+
+</script>
+<script>
+window.QB = window.QB || [];
+QB.push(
+{i:"8-01",c:8,k:"a",t:"single",q:"全过程人民民主是社会主义民主政治的（　　）",o:["本质属性","外在形式","补充形式","发展目标"],a:0,e:"「本质属性」是二十大报告定位。它不是形式，而是社会主义民主政治的内在规定。",g:["全过程人民民主"]},
+{i:"8-02",c:8,k:"a",t:"single",q:"全过程人民民主是（　　）的民主。",o:["最广泛、最真实、最管用","最直接、最简便、最省钱","最古老、最成熟、最稳定","最自由、最平等、最彻底"],a:0,e:"三「最」是固定表述。A 与「全链条、全方位、全覆盖」是两套说法，别混答。",g:["全过程人民民主"]},
+{i:"8-03",c:8,k:"a",t:"multi",q:"全过程人民民主的「全过程」体现在（　　）",o:["全链条：民主选举、民主协商、民主决策、民主管理、民主监督","全方位：贯通国家政治生活和社会生活各环节","全覆盖：覆盖全体人民","全封闭：只在人代会期间运行"],a:[0,1,2],e:"三个「全」：链条、方位、覆盖。D 是把「全过程」误读成「只在选举时」。",g:["全过程人民民主","三个全"]},
+{i:"8-04",c:8,k:"a",t:"single",q:"「全过程人民民主」这一重大理念首次提出于（　　）",o:["2019 年 11 月上海虹桥街道基层立法联系点考察","2017 年党的十九大","2012 年党的十八大","2022 年党的二十大"],a:0,e:"2019 年 11 月，习近平在上海虹桥街道古北市民中心考察时首次提出。",g:["全过程人民民主","历史"]},
+{i:"8-05",c:8,k:"a",t:"tf",q:"全过程人民民主意味着民主只体现在选举环节。",o:["正确","错误"],a:1,e:"错。全过程的关键正是「不止于选举」，把选举、协商、决策、管理、监督连成链条。",g:["全过程人民民主","辨析"]},
+{i:"8-06",c:8,k:"b",t:"single",q:"我国的根本政治制度是（　　）",o:["人民代表大会制度","中国共产党领导的多党合作和政治协商制度","民族区域自治制度","基层群众自治制度"],a:0,e:"根本政治制度只有一个：人民代表大会制度。后三项是基本政治制度。",g:["人大制度"]},
+{i:"8-07",c:8,k:"b",t:"single",q:"我国的根本制度是（　　）",o:["社会主义制度","人民代表大会制度","民主集中制","公有制为主体"],a:0,e:"根本制度＝社会主义制度；根本政治制度＝人大制度。这一对是政治章最高频的混点。",g:["人大制度"]},
+{i:"8-08",c:8,k:"b",t:"multi",q:"我国的基本政治制度包括（　　）",o:["中国共产党领导的多党合作和政治协商制度","民族区域自治制度","基层群众自治制度","人民代表大会制度"],a:[0,1,2],e:"三项基本政治制度。D 是根本政治制度，不属于「基本」这一层。",g:["基本政治制度"]},
+{i:"8-09",c:8,k:"b",t:"single",q:"人民代表大会制度是坚持党的领导、人民当家作主、依法治国有机统一的（　　）",o:["根本政治制度安排","具体实现形式","重要补充","过渡性安排"],a:0,e:"「有机统一的根本政治制度安排」是标准表述，三个要素缺一不可。",g:["人大制度"]},
+{i:"8-10",c:8,k:"b",t:"single",q:"人民代表大会制度的组织活动原则是（　　）",o:["民主集中制","三权分立","议行分立","联邦制"],a:0,e:"民主集中制既是党的根本组织原则，也是人大制度的组织活动原则。",g:["人大制度","民主集中制"]},
+{i:"8-11",c:8,k:"b",t:"tf",q:"我国的人民代表大会制度与西方议会制在本质上是相同的。",o:["正确","错误"],a:1,e:"错。人大制度是人民当家作主的制度载体，与三权分立的议会制在性质、原则、运行方式上都不同。",g:["人大制度","辨析"]},
+{i:"8-12",c:8,k:"c",t:"single",q:"基层民主是全过程人民民主的（　　）",o:["重要体现","最高形式","唯一渠道","外围环节"],a:0,e:"基层民主是全过程人民民主的重要体现，也是最广泛最生动的实践。",g:["基层民主"]},
+{i:"8-13",c:8,k:"c",t:"single",q:"我国基层群众自治的形式包括（　　）",o:["农村村民委员会、城市居民委员会、企业职工代表大会","人民代表大会、政治协商会议","人民法院、人民检察院","工会、共青团、妇联"],a:0,e:"村委会、居委会、职工代表大会是基层群众自治的三大载体。",g:["基本政治制度","基层民主"]},
+{i:"8-14",c:8,k:"c",t:"single",q:"民族区域自治制度的核心是（　　）",o:["保障少数民族当家作主、管理本民族本地方事务的权利","民族同化","民族分立","取消民族差异"],a:0,e:"核心是自治权，前提是国家的集中统一领导。",g:["基本政治制度"]},
+{i:"8-15",c:8,k:"c",t:"single",q:"我国民族工作的主线是（　　）",o:["铸牢中华民族共同体意识","发展民族地区经济","保护民族文化","培养民族干部"],a:0,e:"「铸牢中华民族共同体意识」是新时代民族工作的主线，其余三项都是具体工作。",g:["基本政治制度","民族"]},
+{i:"8-16",c:8,k:"d",t:"single",q:"协商民主是社会主义民主政治的（　　）",o:["特有形式和独特优势","根本制度","基本方式","最终目标"],a:0,e:"「特有形式和独特优势」两个词专属于协商民主，考题几乎原样照搬。",g:["协商民主"]},
+{i:"8-17",c:8,k:"d",t:"single",q:"协商民主的重要渠道和专门协商机构是（　　）",o:["人民政协","人民代表大会","国务院","基层社区"],a:0,e:"人民政协是社会主义协商民主的重要渠道和专门协商机构。",g:["协商民主","政协"]},
+{i:"8-18",c:8,k:"d",t:"single",q:"「有事好商量，众人的事情由众人商量」体现的是（　　）",o:["协商民主","选举民主","直接民主","代议民主"],a:0,e:"这句话是协商民主的通俗表达，也是人民民主的真谛。",g:["协商民主"]},
+{i:"8-19",c:8,k:"d",t:"tf",q:"协商民主与选举民主是相互对立、只能二选一的两种民主形式。",o:["正确","错误"],a:1,e:"错。两者相互补充、相得益彰，共同构成社会主义民主的两种重要形式。",g:["协商民主","辨析"]},
+{i:"8-20",c:8,k:"e",t:"single",q:"统一战线是凝聚人心、汇聚力量的（　　）",o:["强大法宝","根本制度","基本国策","中心工作"],a:0,e:"「强大法宝」是统战的定位。「重要法宝」的另一种说法也指党的建设，要看题干主体。",g:["统一战线"]},
+{i:"8-21",c:8,k:"e",t:"single",q:"统一战线的本质要求是（　　）",o:["大团结大联合","求同存异","肝胆相照","长期共存"],a:0,e:"「大团结大联合」是统一战线的本质要求；「长期共存、互相监督、肝胆相照、荣辱与共」是多党合作方针。",g:["统一战线"]},
+{i:"8-22",c:8,k:"e",t:"multi",q:"关于统一战线，下列说法正确的有（　　）",o:["是凝聚人心、汇聚力量的强大法宝","本质要求是大团结大联合","要铸牢中华民族共同体意识","只做党外知识分子的工作"],a:[0,1,2],e:"统战对象包括民主党派、无党派人士、党外知识分子、民族宗教界、新的社会阶层、港澳台海外同胞等，D 明显过窄。",g:["统一战线"]},
+{i:"8-23",c:8,k:"a",t:"single",q:"「民主不是装饰品，不是用来做摆设的」，这句话强调的是（　　）",o:["民主必须解决人民需要解决的问题","民主形式越复杂越好","民主只需要选举程序","民主可以脱离国情"],a:0,e:"后一句是「而是要用来解决人民需要解决的问题的」。判断民主成色要看实效。",g:["全过程人民民主","民主标准"]},
+{i:"8-24",c:8,k:"a",t:"single",q:"评价一个国家政治制度是不是民主的、有效的，主要看（　　）",o:["人民能否广泛参与、能否有效监督、能否享有发展成果","选举投票率是否最高","议会辩论是否激烈","政党轮替是否频繁"],a:0,e:"教材给出「八个能否」的标准，核心是参与、监督、成果。B、C、D 都是形式指标。",g:["全过程人民民主","民主标准"]},
+{i:"8-25",c:8,k:"a",t:"single",q:"发展全过程人民民主，必须坚持（　　）有机统一。",o:["党的领导、人民当家作主、依法治国","民主、法治、自由","选举、协商、监督","国家、社会、个人"],a:0,e:"三者有机统一是中国特色社会主义政治发展道路的核心。",g:["全过程人民民主","三者统一"]}
+);
+
+</script>
+<script>
+window.QB = window.QB || [];
+QB.push(
+{i:"9-01",c:9,k:"a",t:"single",q:"全面依法治国的总目标是（　　）",o:["建设中国特色社会主义法治体系，建设社会主义法治国家","完善和发展中国特色社会主义制度，推进国家治理体系和治理能力现代化","建设法治政府，建设法治社会","实现科学立法、严格执法、公正司法、全民守法"],a:0,e:"两句结构：法治体系＋法治国家。B 是改革总目标，C、D 是子目标或方针。",g:["总目标"]},
+{i:"9-02",c:9,k:"a",t:"single",q:"全面依法治国是国家治理的一场（　　）",o:["深刻革命","技术调整","局部改良","程序优化"],a:0,e:"「深刻革命」是定性表述，强调它触及体制机制和利益格局，不是技术层面的修补。",g:["总目标"]},
+{i:"9-03",c:9,k:"a",t:"single",q:"中国特色社会主义法治道路的核心要义是（　　）",o:["坚持党的领导，坚持中国特色社会主义制度，贯彻中国特色社会主义法治理论","坚持三权分立","坚持司法独立于党的领导","坚持西方模式"],a:0,e:"「三个坚持」是法治道路的核心要义，第一条就是党的领导。",g:["总目标","法治道路"]},
+{i:"9-04",c:9,k:"b",t:"single",q:"中国特色社会主义法治体系包括（　　）个体系。",o:["三","四","五","六"],a:2,e:"五个体系：法律规范、法治实施、法治监督、法治保障、党内法规。",g:["五个体系"]},
+{i:"9-05",c:9,k:"b",t:"single",q:"「完备的」这一修饰语对应的是（　　）",o:["法律规范体系","法治实施体系","法治监督体系","法治保障体系"],a:0,e:"五组定语：完备—规范、高效—实施、严密—监督、有力—保障、完善—党内法规。定语错则选项错。",g:["五个体系"]},
+{i:"9-06",c:9,k:"b",t:"single",q:"「高效的」这一修饰语对应的是（　　）",o:["法律规范体系","法治实施体系","法治监督体系","党内法规体系"],a:1,e:"实施讲效率，所以是「高效」。",g:["五个体系"]},
+{i:"9-07",c:9,k:"b",t:"single",q:"「严密的」这一修饰语对应的是（　　）",o:["法治监督体系","法治实施体系","法治保障体系","法律规范体系"],a:0,e:"监督要「严密」，不留缝隙；保障要「有力」。",g:["五个体系"]},
+{i:"9-08",c:9,k:"b",t:"single",q:"「有力的」这一修饰语对应的是（　　）",o:["法治保障体系","法治监督体系","法律规范体系","党内法规体系"],a:0,e:"保障＝人力、物力、制度支撑，所以是「有力」。",g:["五个体系"]},
+{i:"9-09",c:9,k:"b",t:"single",q:"「完善的」这一修饰语对应的是（　　）",o:["党内法规体系","法律规范体系","法治实施体系","法治监督体系"],a:0,e:"党内法规体系对应「完善」。五个体系中唯一带「党内」的一项，也最容易被漏。",g:["五个体系"]},
+{i:"9-10",c:9,k:"b",t:"multi",q:"中国特色社会主义法治体系包括（　　）",o:["完备的法律规范体系","高效的法治实施体系","严密的法治监督体系","完善的党内法规体系"],a:[0,1,2,3],e:"四个选项都在五个体系之内，全对。剩下一个是「有力的法治保障体系」。",g:["五个体系"]},
+{i:"9-11",c:9,k:"c",t:"single",q:"新时代全面依法治国的「新十六字方针」是（　　）",o:["科学立法、严格执法、公正司法、全民守法","有法可依、有法必依、执法必严、违法必究","有法可依、有法必依、违法必究、执法必严","立法为民、执法为民、司法为民、守法为民"],a:0,e:"B 是 1978 年的旧十六字。问「新时代」只能答新的。",g:["十六字方针"]},
+{i:"9-12",c:9,k:"c",t:"single",q:"「有法可依、有法必依、执法必严、违法必究」是（　　）提出的方针。",o:["1978 年党的十一届三中全会","2012 年党的十八大","2017 年党的十九大","2020 年中央全面依法治国工作会议"],a:0,e:"旧十六字出自 1978 年十一届三中全会，新时代已升级为新十六字。",g:["十六字方针","历史"]},
+{i:"9-13",c:9,k:"c",t:"single",q:"坚持依法治国、依法执政、依法行政共同推进，坚持（　　）一体建设。",o:["法治国家、法治政府、法治社会","法治体系、法治能力、法治文化","科学立法、严格执法、公正司法","党的领导、人民当家作主、依法治国"],a:0,e:"「三个共同推进、三个一体建设」是全面依法治国的工作布局：法治国家是目标，法治政府是重点，法治社会是基础。",g:["十六字方针","法治政府"]},
+{i:"9-14",c:9,k:"c",t:"single",q:"建设法治政府，要做到（　　）",o:["职能科学、权责法定、执法严明、公开公正、智能高效、廉洁诚信、人民满意","机构精简、人员减少、审批简化","权力集中、效率优先","管理严格、处罚从严"],a:0,e:"这是法治政府的标准表述，一串七个短语，简答题写上三四个即可得分。",g:["法治政府"]},
+{i:"9-15",c:9,k:"d",t:"single",q:"依法治国首先是（　　）",o:["依宪治国","依政策治国","依德治国","依规治国"],a:0,e:"两个「首先」：依法治国首先是依宪治国，依法执政首先是依宪执政。",g:["依宪治国"]},
+{i:"9-16",c:9,k:"d",t:"single",q:"宪法是国家的（　　）",o:["根本法","基本法","部门法","程序法"],a:0,e:"宪法是根本法，具有最高的法律地位、法律权威、法律效力。",g:["依宪治国"]},
+{i:"9-17",c:9,k:"d",t:"single",q:"依法执政首先是（　　）",o:["依宪执政","依法执政","依宪行政","依规治党"],a:0,e:"对应上一题。两个「首先」常常同时出现在一道多选题里。",g:["依宪治国"]},
+{i:"9-18",c:9,k:"d",t:"tf",q:"宪法只管国家机关，不管公民个人。",o:["正确","错误"],a:1,e:"错。宪法既规范国家权力，也确认和保障公民基本权利，是公民权利的根本保障书。",g:["依宪治国","辨析"]},
+{i:"9-19",c:9,k:"e",t:"single",q:"坚持依法治国和以德治国（　　）",o:["相结合","相分离","相替代","相等同"],a:0,e:"法治与德治是「相结合」，法律是成文的道德，道德是内心的法律。",g:["德治法治"]},
+{i:"9-20",c:9,k:"e",t:"single",q:"「法律是成文的道德，道德是内心的法律」，这句话说明（　　）",o:["法治与德治相辅相成、相互促进","法律可以代替道德","道德可以代替法律","法律与道德互不相干"],a:0,e:"两者各有边界又相互支撑：法律是底线，道德是基础。B、C、D 都走了极端。",g:["德治法治"]},
+{i:"9-21",c:9,k:"e",t:"single",q:"社会主义法治最根本的保证是（　　）",o:["党的领导","人民当家作主","严格执法","完备的法律体系"],a:0,e:"「党的领导是社会主义法治最根本的保证」是原话，也是「三者有机统一」的落点。",g:["德治法治","党的领导"]},
+{i:"9-22",c:9,k:"a",t:"single",q:"习近平法治思想形成的标志性会议是（　　）",o:["2020 年 11 月中央全面依法治国工作会议","2014 年十八届四中全会","2012 年党的十八大","2017 年党的十九大"],a:0,e:"2020 年中央全面依法治国工作会议确立了习近平法治思想。十八届四中全会是首次以全会形式专题研究法治。",g:["总目标","历史"]},
+{i:"9-23",c:9,k:"a",t:"single",q:"全面依法治国的总抓手是（　　）",o:["建设中国特色社会主义法治体系","建设法治政府","加强普法教育","推进司法改革"],a:0,e:"总目标是「两个建设」，其中「建设中国特色社会主义法治体系」是总抓手。",g:["总目标","五个体系"]},
+{i:"9-24",c:9,k:"c",t:"single",q:"推进严格执法，重点解决（　　）问题。",o:["执法不严格、不规范、不文明、不透明","立法数量不足","司法人员不足","群众不懂法"],a:0,e:"执法领域的突出问题集中在「不严格、不规范、不文明、不透明」四个「不」。",g:["十六字方针","法治政府"]},
+{i:"9-25",c:9,k:"e",t:"single",q:"全民守法的基础是（　　）",o:["全社会法治观念的增强","处罚力度的加大","法律条文的增多","司法程序的简化"],a:0,e:"守法靠认同，不是靠恐吓。法治社会建设的基础是法治观念、法治信仰。",g:["十六字方针","法治社会"]}
+);
+
+</script>
+<script>
+window.QB = window.QB || [];
+QB.push(
+{i:"10-01",c:10,k:"a",t:"single",q:"「两个结合」是指马克思主义基本原理同（　　）相结合。",o:["中国具体实际相结合、同中华优秀传统文化相结合","中国具体实际相结合、同世界先进文明相结合","中国传统文化相结合、同现代科技相结合","中国国情相结合、同市场经济相结合"],a:0,e:"两个结合：同中国具体实际、同中华优秀传统文化。第二个结合是重大理论创新。",g:["两个结合"]},
+{i:"10-02",c:10,k:"a",t:"single",q:"「第二个结合」被称为（　　）",o:["又一次思想解放","又一次历史转折","又一次改革开放","又一次理论移植"],a:0,e:"「第二个结合是又一次的思想解放」是原话，也是本章最常考的一句。",g:["两个结合"]},
+{i:"10-03",c:10,k:"a",t:"single",q:"推进「两个结合」是我们在探索中国特色社会主义道路中得出的（　　）",o:["规律性认识","阶段性结论","临时性判断","局部性经验"],a:0,e:"「规律性认识」是定性词，与「五个必由之路」同属规律性认识。",g:["两个结合"]},
+{i:"10-04",c:10,k:"a",t:"tf",q:"「两个结合」意味着可以用中华传统文化取代马克思主义。",o:["正确","错误"],a:1,e:"错。结合是「以马克思主义为指导」的结合，不是替代。这是典型辨析题。",g:["两个结合","辨析"]},
+{i:"10-05",c:10,k:"b",t:"multi",q:"「六个必须坚持」包括（　　）",o:["必须坚持人民至上","必须坚持自信自立","必须坚持守正创新","必须坚持系统观念"],a:[0,1,2,3],e:"六条：人民至上、自信自立、守正创新、问题导向、系统观念、胸怀天下。四项全对。",g:["六个必须坚持"]},
+{i:"10-06",c:10,k:"b",t:"single",q:"「六个必须坚持」属于（　　）层面的表述。",o:["立场观点方法","具体政策措施","工作部门职责","阶段性任务"],a:0,e:"六条是习近平新时代中国特色社会主义思想的世界观、方法论和贯穿其中的立场观点方法。",g:["六个必须坚持"]},
+{i:"10-07",c:10,k:"b",t:"single",q:"「六个必须坚持」中，强调从中国国情出发、走自己路的是（　　）",o:["自信自立","人民至上","系统观念","胸怀天下"],a:0,e:"自信自立对应「走自己的路」，胸怀天下对应世界眼光。",g:["六个必须坚持"]},
+{i:"10-08",c:10,k:"b",t:"single",q:"「六个必须坚持」中，强调要有世界眼光、人类情怀的是（　　）",o:["胸怀天下","问题导向","守正创新","自信自立"],a:0,e:"胸怀天下＝为解决人类面临的共同问题贡献中国智慧。",g:["六个必须坚持"]},
+{i:"10-09",c:10,k:"c",t:"single",q:"社会主义核心价值观在国家层面的表述是（　　）",o:["富强、民主、文明、和谐","自由、平等、公正、法治","爱国、敬业、诚信、友善","富强、法治、文明、和谐"],a:0,e:"国家—社会—个人三层。国家层面是「富强民主文明和谐」。",g:["核心价值观"]},
+{i:"10-10",c:10,k:"c",t:"single",q:"社会主义核心价值观在社会层面的表述是（　　）",o:["自由、平等、公正、法治","富强、民主、文明、和谐","爱国、敬业、诚信、友善","自由、平等、公平、法治"],a:0,e:"社会层面是「自由平等公正法治」。D 把「公正」写成「公平」，属偷换。",g:["核心价值观"]},
+{i:"10-11",c:10,k:"c",t:"single",q:"「民主」属于社会主义核心价值观的（　　）层面。",o:["国家","社会","个人","家庭"],a:0,e:"民主在国家层面；平等在社会层面。这两个最容易被移层。",g:["核心价值观"]},
+{i:"10-12",c:10,k:"c",t:"single",q:"「平等」属于社会主义核心价值观的（　　）层面。",o:["国家","社会","个人","组织"],a:1,e:"平等在社会层面，与民主（国家层面）成对考察。",g:["核心价值观"]},
+{i:"10-13",c:10,k:"c",t:"multi",q:"社会主义核心价值观个人层面的内容有（　　）",o:["爱国","敬业","诚信","友善"],a:[0,1,2,3],e:"个人层面四个词，全对。这四项也常作为公民道德的基本要求出现。",g:["核心价值观"]},
+{i:"10-14",c:10,k:"d",t:"single",q:"文化自信是更基础、更广泛、更深厚的自信，是（　　）的力量。",o:["更基本、更深沉、更持久","更根本、更长远、更深刻","更本质、更全面、更牢固","更直接、更具体、更实际"],a:0,e:"两组六个词：自信—基础广泛深厚；力量—基本深沉持久。串了就错。",g:["文化自信"]},
+{i:"10-15",c:10,k:"d",t:"single",q:"坚定文化自信，最根本的是（　　）",o:["坚定对中华优秀传统文化、革命文化和社会主义先进文化的自信","拒绝一切外来文化","恢复传统礼制","扩大文化产业规模"],a:0,e:"三种文化并列：优秀传统文化、革命文化、社会主义先进文化。少一种就不完整。",g:["文化自信"]},
+{i:"10-16",c:10,k:"d",t:"tf",q:"文化自信就是要排斥外来文化，只讲自己的文化。",o:["正确","错误"],a:1,e:"错。文化自信是开放包容的自信，强调交流互鉴，不是文化自闭。",g:["文化自信","辨析"]},
+{i:"10-17",c:10,k:"e",t:"single",q:"中华文明的五个突出特性是（　　）",o:["连续性、创新性、统一性、包容性、和平性","连续性、独立性、统一性、开放性、和平性","历史性、创新性、整体性、包容性、斗争性","连续性、实践性、人民性、民族性、世界性"],a:0,e:"连创统包和。D 是「新时代内涵的五个性」，两套「五个性」最容易混。",g:["文明五特性"]},
+{i:"10-18",c:10,k:"e",t:"single",q:"决定了国土不可分、国家不可乱、民族不可散、文明不可断的是中华文明的（　　）",o:["统一性","连续性","包容性","和平性"],a:0,e:"四个「不可」对应统一性。这是中华文明五特性里最常单考的一条。",g:["文明五特性"]},
+{i:"10-19",c:10,k:"e",t:"single",q:"中华文明「连续性」的最好例证是（　　）",o:["中华文明是世界上唯一没有中断的文明","四大发明","丝绸之路","科举制度"],a:0,e:"连续性讲的是「不曾中断」，这是与其他古老文明最本质的差别。",g:["文明五特性"]},
+{i:"10-20",c:10,k:"f",t:"single",q:"意识形态工作是党的一项（　　）的工作。",o:["极端重要","比较重要","十分重要","一般性"],a:0,e:"「极端重要」是固定表述，弱化就丢分。后一句是「为国家立心、为民族立魂」。",g:["意识形态"]},
+{i:"10-21",c:10,k:"f",t:"single",q:"意识形态工作的根本任务是（　　）",o:["巩固马克思主义在意识形态领域的指导地位，巩固全党全国人民团结奋斗的共同思想基础","扩大对外宣传","繁荣文化产业","增加媒体数量"],a:0,e:"「两个巩固」是意识形态工作的根本任务，两个都要写。",g:["意识形态"]},
+{i:"10-22",c:10,k:"f",t:"single",q:"新时代宣传思想文化工作的使命任务是（　　）",o:["举旗帜、聚民心、育新人、兴文化、展形象","抓经济、促改革、保稳定、惠民生","学理论、强党性、转作风、抓落实","讲文明、树新风、促和谐、求发展"],a:0,e:"五个动宾短语，顺序固定。这是本章的背诵重点。",g:["意识形态","文化使命"]},
+{i:"10-23",c:10,k:"a",t:"single",q:"习近平文化思想正式提出的会议是（　　）",o:["2023 年全国宣传思想文化工作会议","2021 年党的十九届六中全会","2017 年党的十九大","2014 年文艺工作座谈会"],a:0,e:"2023 年 10 月全国宣传思想文化工作会议正式提出习近平文化思想。",g:["两个结合","历史"]},
+{i:"10-24",c:10,k:"f",t:"single",q:"建设社会主义文化强国，必须坚持（　　）在意识形态领域的指导地位。",o:["马克思主义","传统文化","西方人文主义","市场需求"],a:0,e:"坚持马克思主义的指导地位，是文化建设的根本，也是「两个巩固」的第一条。",g:["意识形态","文化强国"]},
+{i:"10-25",c:10,k:"f",t:"tf",q:"过不了互联网这一关，就过不了长期执政这一关。",o:["正确","错误"],a:0,e:"对。这句话是教材关于网络意识形态工作的重要论断，强调互联网是意识形态斗争的主阵地。",g:["意识形态","网络"]}
+);
+
+</script>
+<script>
+window.QB = window.QB || [];
+QB.push(
+{i:"11-01",c:11,k:"a",t:"single",q:"保障和改善民生，必须坚持（　　）",o:["尽力而为、量力而行","能保尽保、能高则高","政府包办、全面兜底","先发展、后民生"],a:0,e:"八字方针。前面还有十六字：「坚守底线、突出重点、完善制度、引导预期」。",g:["民生方针"]},
+{i:"11-02",c:11,k:"a",t:"multi",q:"保障和改善民生的基本要求包括（　　）",o:["坚守底线","突出重点","完善制度","引导预期"],a:[0,1,2,3],e:"十六字：坚守底线、突出重点、完善制度、引导预期。四项全对。",g:["民生方针"]},
+{i:"11-03",c:11,k:"a",t:"tf",q:"量力而行意味着政府可以随意压低民生保障标准。",o:["正确","错误"],a:1,e:"错。量力而行是「不吊高胃口、不开空头支票」，同时该保的必须保（尽力而为）。",g:["民生方针","辨析"]},
+{i:"11-04",c:11,k:"a",t:"single",q:"民生建设的根本目的是（　　）",o:["增进人民福祉、促进人的全面发展","扩大财政支出","增加就业岗位数量","提高社会消费水平"],a:0,e:"民生工作的落点是人的福祉和全面发展，不是财政指标。",g:["民生方针"]},
+{i:"11-05",c:11,k:"b",t:"single",q:"调节收入分配的基本取向是（　　）",o:["提低、扩中、调高","限高、扩中、保低","平均分配、缩小差距","效率优先、兼顾公平"],a:0,e:"提低、扩中、调高（调节过高收入）、取缔非法收入。A 是标准四招的前三招。",g:["收入分配"]},
+{i:"11-06",c:11,k:"b",t:"single",q:"合理的收入分配格局是（　　）",o:["橄榄型","金字塔型","哑铃型","倒T型"],a:0,e:"橄榄型＝中间大、两头小，中等收入群体为主体。",g:["收入分配","橄榄型"]},
+{i:"11-07",c:11,k:"b",t:"single",q:"扩大中等收入群体，重点是要（　　）",o:["提高低收入者收入水平，让更多人迈入中等收入行列","限制高收入者","降低个税起征点","减少社会保障支出"],a:0,e:"扩中的路径是「提低」，让低收入者上行，不是靠打压高收入。",g:["收入分配"]},
+{i:"11-08",c:11,k:"b",t:"single",q:"增加居民收入，要坚持（　　）",o:["按劳分配为主体、多种分配方式并存","按需分配","平均分配","按资分配为主"],a:0,e:"分配制度是「按劳分配为主体、多种分配方式并存」，这是社会主义基本经济制度的重要内容。",g:["收入分配","分配制度"]},
+{i:"11-09",c:11,k:"c",t:"single",q:"我国社会保障体系的目标是（　　）",o:["覆盖全民、统筹城乡、公平统一、可持续","高福利、全覆盖、均等化","低水平、广覆盖、多层次","政府包办、单位负责"],a:0,e:"四句定语固定。注意「可持续」，这是针对基金收支平衡的表述。",g:["社会保障"]},
+{i:"11-10",c:11,k:"c",t:"single",q:"社会保障是（　　）",o:["民生保障的安全网和社会运行的稳定器","经济发展的主引擎","财政收入的主要来源","社会治理的唯一手段"],a:0,e:"「安全网」「稳定器」是社保的两个比喻，常作填空题。",g:["社会保障"]},
+{i:"11-11",c:11,k:"c",t:"single",q:"我国社会保障体系建设坚持的方针是（　　）",o:["全覆盖、保基本、多层次、可持续","高福利、高标准、广覆盖","先城市、后农村","先机关、后企业"],a:0,e:"「全覆盖、保基本、多层次、可持续」是社保方针，与目标四句要区分。",g:["社会保障"]},
+{i:"11-12",c:11,k:"c",t:"tf",q:"我国要建立的是高福利、高税收的福利国家模式。",o:["正确","错误"],a:1,e:"错。我国坚持「保基本、多层次、可持续」，不搞福利主义、不养懒汉。",g:["社会保障","辨析"]},
+{i:"11-13",c:11,k:"d",t:"single",q:"就业是（　　）",o:["最基本的民生","最大的民生工程","经济发展的唯一动力","社会保障的全部内容"],a:0,e:"原文是「就业是最基本的民生」。B 是常见误选，属于自己加工的说法。",g:["就业"]},
+{i:"11-14",c:11,k:"d",t:"single",q:"解决就业问题，要实施（　　）",o:["就业优先战略","就业保障战略","就业补贴战略","就业限制战略"],a:0,e:"「就业优先战略」是宏观政策层面的定位，财政、货币、产业政策都要与就业政策协同。",g:["就业"]},
+{i:"11-15",c:11,k:"d",t:"single",q:"新时代就业工作的目标是（　　）",o:["促进高质量充分就业","扩大就业规模","提高就业率统计口径","减少失业登记人数"],a:0,e:"二十大报告提出「促进高质量充分就业」，两个定语：高质量、充分。",g:["就业"]},
+{i:"11-16",c:11,k:"d",t:"single",q:"做好高校毕业生、农民工、退役军人等重点群体就业工作，体现了（　　）",o:["就业优先政策的精准性","平均主义","市场化取向","政府包办"],a:0,e:"重点群体分类施策，是就业优先政策的具体化。",g:["就业"]},
+{i:"11-17",c:11,k:"e",t:"single",q:"我国社会治理的格局是（　　）",o:["共建共治共享","党委领导、政府负责、社会协同、公众参与、法治保障","自治、法治、德治相结合","网格化管理、精细化服务"],a:0,e:"三「共」是格局；B 是治理体制；C 是治理方式。三个层次的表述别混。",g:["社会治理"]},
+{i:"11-18",c:11,k:"e",t:"single",q:"社会治理共同体是（　　）",o:["人人有责、人人尽责、人人享有","党委领导、政府主导、社会参与","统一领导、分级负责、属地管理","自我管理、自我服务、自我教育"],a:0,e:"三「人」是共同体。三「共」是格局，三「人」是共同体，别拼错。",g:["社会治理"]},
+{i:"11-19",c:11,k:"e",t:"single",q:"社会治理的重心必须落到（　　）",o:["城乡社区","省级政府","中央部门","大型企业"],a:0,e:"「社会治理的重心必须落到城乡社区」，社区是基层基础。",g:["社会治理","基层"]},
+{i:"11-20",c:11,k:"e",t:"single",q:"新时代「枫桥经验」的核心是（　　）",o:["矛盾不上交、平安不出事、服务不缺位","严打严控、从重从快","集中整治、突击检查","上访接待、层层上报"],a:0,e:"三句话是新时代枫桥经验的表述，核心是就地化解矛盾。",g:["社会治理","枫桥经验"]},
+{i:"11-21",c:11,k:"e",t:"multi",q:"加强和创新社会治理，要（　　）",o:["完善党委领导、政府负责、社会协同、公众参与、法治保障的社会治理体制","提高社会治理社会化、法治化、智能化、专业化水平","坚持和发展新时代「枫桥经验」","用行政命令代替群众自治"],a:[0,1,2],e:"D 与基层自治相冲突。前三项都是教材明确要求。",g:["社会治理"]},
+{i:"11-22",c:11,k:"a",t:"single",q:"我国脱贫攻坚战取得全面胜利是在（　　）",o:["2020 年","2015 年","2018 年","2022 年"],a:0,e:"2021 年 2 月宣布脱贫攻坚战取得全面胜利：现行标准下 9899 万农村贫困人口全部脱贫、832 个贫困县全部摘帽。",g:["脱贫攻坚","历史"]},
+{i:"11-23",c:11,k:"a",t:"single",q:"脱贫攻坚的伟大实践形成了（　　）精神。",o:["脱贫攻坚精神","抗疫精神","长征精神","载人航天精神"],a:0,e:"脱贫攻坚精神：上下同心、尽锐出战、精准务实、开拓创新、攻坚克难、不负人民。",g:["脱贫攻坚"]},
+{i:"11-24",c:11,k:"c",t:"single",q:"推进健康中国建设，要（　　）",o:["把保障人民健康放在优先发展的战略位置","以治病为中心","以医院扩张为重点","以药品降价为唯一目标"],a:0,e:"从「以治病为中心」转向「以人民健康为中心」，这是健康中国的核心转变。",g:["社会保障","健康中国"]},
+{i:"11-25",c:11,k:"e",t:"tf",q:"社会治理只需政府发力，社会力量和公众不必参与。",o:["正确","错误"],a:1,e:"错。共建共治共享的核心就是多元主体共同参与，政府、社会、公众各负其责。",g:["社会治理","辨析"]}
+);
+
+</script>
+<script>
+window.QB = window.QB || [];
+QB.push(
+{i:"12-01",c:12,k:"a",t:"single",q:"「绿水青山就是金山银山」这一理念最早提出于（　　）",o:["2005 年浙江安吉余村","2012 年党的十八大","2017 年党的十九大","2020 年联合国大会"],a:0,e:"2005 年 8 月，习近平在浙江安吉余村考察时提出。这是「两山」理念的原点。",g:["两山理念","历史"]},
+{i:"12-02",c:12,k:"a",t:"single",q:"「两山」理念的最高境界是（　　）",o:["用绿水青山去换金山银山","既要金山银山，也要绿水青山","绿水青山本身就是金山银山","先污染后治理"],a:2,e:"三个阶段：换（要温饱）—要（要环保）—就是（要生态）。第三阶段是最高境界。",g:["两山理念"]},
+{i:"12-03",c:12,k:"a",t:"single",q:"生态文明建设是关系中华民族永续发展的（　　）",o:["根本大计","重要方面","辅助条件","阶段任务"],a:0,e:"「根本大计」是定性表述，与「千年大计」并用。",g:["两山理念"]},
+{i:"12-04",c:12,k:"a",t:"tf",q:"保护生态环境就是保护生产力，改善生态环境就是发展生产力。",o:["正确","错误"],a:0,e:"对。这是「两山」理念的理论支撑，把生态纳入了生产力范畴。",g:["两山理念"]},
+{i:"12-05",c:12,k:"a",t:"single",q:"人与自然和谐共生是中国式现代化的（　　）",o:["鲜明特点","本质特征","显著特征","突出特征"],a:0,e:"和谐共生＝鲜明特点。五个特色的定位词要背准。",g:["两山理念","五个特色"]},
+{i:"12-06",c:12,k:"b",t:"single",q:"我国碳达峰的目标时间是（　　）",o:["2025 年前","2030 年前","2035 年前","2060 年前"],a:1,e:"2030 年前碳达峰，2060 年前碳中和。30 在前、60 在后。",g:["双碳"]},
+{i:"12-07",c:12,k:"b",t:"single",q:"我国碳中和的目标时间是（　　）",o:["2030 年前","2035 年前","2050 年前","2060 年前"],a:3,e:"碳中和＝2060 年前。两个数字最容易被写反。",g:["双碳"]},
+{i:"12-08",c:12,k:"b",t:"single",q:"实现「双碳」目标，要坚持（　　）",o:["全国统筹、节约优先、双轮驱动、内外畅通、防范风险","先立后破、通盘谋划","政府主导、行政命令","运动式减碳、一刀切"],a:0,e:"五项原则是中央文件表述。「先立后破」是重要原则之一，「运动式减碳」是明确反对的做法。",g:["双碳"]},
+{i:"12-09",c:12,k:"b",t:"tf",q:"实现碳达峰碳中和是一场广泛而深刻的经济社会系统性变革。",o:["正确","错误"],a:0,e:"对。双碳不只是环保问题，涉及能源结构、产业结构和生活方式的全方位变革。",g:["双碳"]},
+{i:"12-10",c:12,k:"c",t:"single",q:"我国污染防治的「三大保卫战」是（　　）",o:["蓝天、碧水、净土","蓝天、绿地、清流","空气、水源、土壤","减排、治污、增绿"],a:0,e:"蓝天、碧水、净土——按气、水、土排列。",g:["三大保卫战"]},
+{i:"12-11",c:12,k:"c",t:"single",q:"深入打好污染防治攻坚战，要坚持（　　）",o:["精准治污、科学治污、依法治污","全面关停、集中整治","先发展、后治理","末端治理为主"],a:0,e:"三个「治污」：精准、科学、依法。顺序固定。",g:["三大保卫战"]},
+{i:"12-12",c:12,k:"c",t:"single",q:"生态文明建设要坚持（　　）一体化保护和系统治理。",o:["山水林田湖草沙","山水林田湖","山江湖草沙","林田湖草"],a:0,e:"七个字一个不能少，漏「沙」是最常见失分。",g:["生命共同体"]},
+{i:"12-13",c:12,k:"c",t:"single",q:"「山水林田湖草沙是一个生命共同体」说明（　　）",o:["生态要素相互依存、不可分割，必须系统治理","各要素可以单独治理","只需治理水污染","生态治理是单项工程"],a:0,e:"生命共同体强调系统性，反对「头痛医头、脚痛医脚」。",g:["生命共同体"]},
+{i:"12-14",c:12,k:"c",t:"single",q:"生态文明建设要守住的三条线是（　　）",o:["生态保护红线、环境质量底线、资源利用上线","耕地红线、人口红线、能耗红线","排放红线、税收红线、产能红线","水源红线、林地红线、草原红线"],a:0,e:"三条线是固定表述，另加「生态环境准入清单」，合称「三线一单」。",g:["制度体系"]},
+{i:"12-15",c:12,k:"d",t:"single",q:"生态文明建设必须实行（　　）的生态环境保护制度。",o:["最严格","较严格","适度","宽松"],a:0,e:"「最严格的生态环境保护制度」＋「最严密的法治」，两个「最」是原话。",g:["制度体系"]},
+{i:"12-16",c:12,k:"d",t:"single",q:"生态文明制度体系的核心是（　　）",o:["产权清晰、多元参与、激励约束并重、系统完整","政府单一监管","行政处罚为主","运动式治理"],a:0,e:"这是生态文明制度体系的目标描述，四项定语固定。",g:["制度体系"]},
+{i:"12-17",c:12,k:"d",t:"single",q:"实行最严格的生态环境保护制度，要建立（　　）",o:["生态环境保护责任追究制度","污染企业名录","环保公益基金","生态补偿试点"],a:0,e:"「终身追究」是重点：对造成生态环境损害的领导干部实行终身责任追究。",g:["制度体系","责任追究"]},
+{i:"12-18",c:12,k:"d",t:"tf",q:"生态文明建设可以先污染后治理，等经济发展起来再解决环境问题。",o:["正确","错误"],a:1,e:"错。这是西方老路，「两山」理念正是要打破这种先后论。",g:["制度体系","辨析"]},
+{i:"12-19",c:12,k:"e",t:"single",q:"全球生态文明建设，中国主张（　　）",o:["共谋全球生态文明建设之路，推动构建人与自然生命共同体","环境问题应由发达国家单独承担","各国各自为政","以邻为壑转移污染"],a:0,e:"「人与自然生命共同体」是中国在全球生态治理中的核心主张。",g:["全球生态"]},
+{i:"12-20",c:12,k:"e",t:"single",q:"中国提出的全球环境治理主张是（　　）",o:["共同但有区别的责任原则","单边主义","环境壁垒","碳关税同盟"],a:0,e:"「共同但有区别的责任」是气候谈判中的基本原则，也是中国立场。",g:["全球生态"]},
+{i:"12-21",c:12,k:"e",t:"single",q:"推动绿色低碳转型，要加快形成（　　）的产业结构、生产方式、生活方式、空间格局。",o:["节约资源和保护环境","高速增长","规模扩张","出口导向"],a:0,e:"四个「方式/结构/格局」都要转向节约资源与保护环境。",g:["全球生态","绿色转型"]},
+{i:"12-22",c:12,k:"a",t:"single",q:"「绿水青山就是金山银山」的哲学依据是（　　）",o:["人与自然辩证统一","人定胜天","生态中心主义","经济决定论"],a:0,e:"马克思主义自然观：人与自然是生命共同体，二者辩证统一。",g:["两山理念","哲学"]},
+{i:"12-23",c:12,k:"a",t:"single",q:"生态文明建设在新发展理念中对应的是（　　）",o:["绿色","协调","共享","开放"],a:0,e:"绿色对应人与自然和谐。协调对应不平衡，共享对应公平。",g:["两山理念","新发展理念"]},
+{i:"12-24",c:12,k:"b",t:"multi",q:"实现「双碳」目标的路径包括（　　）",o:["构建清洁低碳安全高效的能源体系","推进产业结构和能源结构调整","提升生态系统碳汇能力","无条件关停所有高耗能企业"],a:[0,1,2],e:"D 是「运动式减碳」，中央明确反对。减碳要「先立后破」。",g:["双碳"]},
+{i:"12-25",c:12,k:"c",t:"single",q:"生态文明建设的目标是（　　）",o:["建设美丽中国","建设绿色中国","建设生态中国","建设低碳中国"],a:0,e:"「美丽中国」是生态文明建设的目标，也是社会主义现代化强国五个定语中的「美丽」。",g:["三大保卫战","美丽中国"]}
+);
+
+</script>
+<script>
+window.QB = window.QB || [];
+QB.push(
+{i:"13-01",c:13,k:"a",t:"single",q:"总体国家安全观提出于（　　）",o:["2014 年 4 月中央国家安全委员会第一次会议","2012 年党的十八大","2017 年党的十九大","2022 年党的二十大"],a:0,e:"2014 年 4 月 15 日，习近平在中央国家安全委员会第一次会议上首次提出总体国家安全观。",g:["总体国家安全观","历史"]},
+{i:"13-02",c:13,k:"a",t:"single",q:"总体国家安全观以（　　）为宗旨。",o:["人民安全","政治安全","经济安全","国际安全"],a:0,e:"宗旨＝人民安全，根本＝政治安全。这两个最容易被互换。",g:["总体国家安全观"]},
+{i:"13-03",c:13,k:"a",t:"single",q:"总体国家安全观以（　　）为根本。",o:["人民安全","政治安全","经济安全","军事安全"],a:1,e:"根本＝政治安全。政治安全的核心是政权安全和制度安全。",g:["总体国家安全观"]},
+{i:"13-04",c:13,k:"a",t:"single",q:"总体国家安全观以（　　）为基础。",o:["经济安全","军事安全","文化安全","社会安全"],a:0,e:"基础＝经济安全。经济是其他一切安全的前提。",g:["总体国家安全观"]},
+{i:"13-05",c:13,k:"a",t:"single",q:"总体国家安全观以（　　）为依托。",o:["促进国际安全","军事安全","科技安全","网络安全"],a:0,e:"依托＝促进国际安全。五句话：宗旨、根本、基础、保障、依托。",g:["总体国家安全观"]},
+{i:"13-06",c:13,k:"a",t:"multi",q:"总体国家安全观包括（　　）",o:["以人民安全为宗旨","以政治安全为根本","以经济安全为基础","以促进国际安全为依托"],a:[0,1,2,3],e:"四项全对。中间还有一句「以军事、科技、文化、社会安全为保障」。",g:["总体国家安全观"]},
+{i:"13-07",c:13,k:"a",t:"single",q:"总体国家安全观的关键在（　　）",o:["总体","安全","国家","观"],a:0,e:"「总体」二字是灵魂，要求系统、整体、全面地看安全，不能只盯一个领域。",g:["总体国家安全观"]},
+{i:"13-08",c:13,k:"b",t:"single",q:"「安全是发展的前提，发展是安全的保障」说明（　　）",o:["发展和安全互为条件、相互支撑","安全比发展更重要","发展比安全更重要","两者互不相干"],a:0,e:"这是辩证关系，不是谁高谁低。B、C 都违背了「统筹」的逻辑。",g:["统筹发展安全"]},
+{i:"13-09",c:13,k:"b",t:"multi",q:"统筹国家安全，要统筹（　　）",o:["发展和安全","传统安全和非传统安全","自身安全和共同安全","国内安全和国际安全"],a:[0,1,2,3],e:"四个统筹都是教材表述，全对。另有「外部安全和内部安全」也可并列。",g:["统筹发展安全"]},
+{i:"13-10",c:13,k:"b",t:"single",q:"政治安全的核心是（　　）",o:["政权安全和制度安全","领土完整","军事强大","经济独立"],a:0,e:"政治安全的核心是政权安全和制度安全，最根本的是维护党的领导和执政地位。",g:["总体国家安全观","政治安全"]},
+{i:"13-11",c:13,k:"b",t:"tf",q:"非传统安全只包括网络安全和生态安全两类。",o:["正确","错误"],a:1,e:"错。非传统安全涵盖网络、生物、数据、人工智能、粮食、能源、金融、公共卫生等众多领域。",g:["统筹发展安全"]},
+{i:"13-12",c:13,k:"c",t:"single",q:"国家安全是民族复兴的（　　）",o:["根基","前提","保障","条件"],a:0,e:"「根基」配民族复兴；「前提」配国家强盛（社会稳定是国家强盛的前提）。错配即扣分。",g:["新安全格局","定位"]},
+{i:"13-13",c:13,k:"c",t:"single",q:"社会稳定是国家强盛的（　　）",o:["根基","前提","结果","标志"],a:1,e:"社会稳定＝前提。上一题的「根基」是国家安全，两句常同时出现。",g:["新安全格局","定位"]},
+{i:"13-14",c:13,k:"c",t:"single",q:"以（　　）保障新发展格局。",o:["新安全格局","新发展战略","新治理体系","新开放格局"],a:0,e:"「新安全格局保障新发展格局」是二十大表述，注意标题里的「塑造」二字。",g:["新安全格局"]},
+{i:"13-15",c:13,k:"c",t:"single",q:"维护国家安全要坚持（　　）",o:["底线思维、极限思维","乐观主义","渐进主义","回避风险"],a:0,e:"两个思维是近年反复强调的：做最坏打算，争取最好结果。",g:["新安全格局"]},
+{i:"13-16",c:13,k:"c",t:"tf",q:"国家安全工作只需在危机发生后再作应对，不必提前谋划。",o:["正确","错误"],a:1,e:"错。本章标题就是「维护和*塑造*」，强调主动塑造、提前布局。",g:["新安全格局","辨析"]},
+{i:"13-17",c:13,k:"d",t:"single",q:"全民国家安全教育日是每年的（　　）",o:["4 月 15 日","3 月 15 日","5 月 12 日","12 月 4 日"],a:0,e:"4 月 15 日，与 2014 年 4 月 15 日首次提出总体国家安全观同一天。",g:["国家安全教育"]},
+{i:"13-18",c:13,k:"d",t:"single",q:"国家安全一切为了人民、一切依靠人民，这体现了总体国家安全观的（　　）",o:["人民性","政治性","系统性","开放性"],a:0,e:"人民性是总体国家安全观的首要属性，与「以人民安全为宗旨」对应。",g:["国家安全教育","人民性"]},
+{i:"13-19",c:13,k:"d",t:"single",q:"我国国家安全体系涵盖的领域数量是（　　）左右。",o:["10 个","15 个","20 个","30 个"],a:2,e:"总体国家安全观涵盖政治、军事、国土、经济、金融、文化、社会、科技、网络、粮食、生态、资源、核、海外利益、太空、深海、极地、生物、人工智能、数据等 20 个左右领域。",g:["国家安全教育"]},
+{i:"13-20",c:13,k:"d",t:"single",q:"维护国家安全，必须坚持（　　）",o:["中国共产党的绝对领导","市场自发调节","国际组织主导","地方自主决定"],a:0,e:"党对国家安全工作的绝对领导是根本原则，中央国家安全委员会统一领导。",g:["新安全格局","党的领导"]},
+{i:"13-21",c:13,k:"a",t:"single",q:"总体国家安全观被写入党章是在（　　）",o:["党的十八大","党的十九大","党的二十大","十九届四中全会"],a:1,e:"2017 年党的十九大将「坚持总体国家安全观」纳入新时代坚持和发展中国特色社会主义的基本方略，并把总体国家安全观写入党章。",g:["总体国家安全观","历史"]},
+{i:"13-22",c:13,k:"a",t:"single",q:"总体国家安全观强调（　　）",o:["大安全理念，构建大安全格局","单一领域安全","军事安全优先","经济安全压倒一切"],a:0,e:"「大安全」是总体国家安全观的形象说法，强调各领域安全联动。",g:["总体国家安全观"]},
+{i:"13-23",c:13,k:"b",t:"single",q:"下列属于传统安全范畴的是（　　）",o:["军事安全、国土安全、政治安全","网络安全、生物安全","数据安全、人工智能安全","生态安全、资源安全"],a:0,e:"传统安全指军事、政治、国土等领域；网络、生物、数据、生态等属于非传统安全。",g:["统筹发展安全"]},
+{i:"13-24",c:13,k:"c",t:"single",q:"构建新安全格局，要（　　）",o:["完善国家安全法治体系、战略体系、政策体系、风险监测预警体系","扩大军事同盟","退出国际安全合作","收缩安全防线"],a:0,e:"四个体系＋一个能力，是国家安全体系和能力现代化的抓手。",g:["新安全格局"]},
+{i:"13-25",c:13,k:"d",t:"single",q:"加强国家安全教育，要增强全民的（　　）",o:["国家安全意识和素养","军事技能","法律知识","经济意识"],a:0,e:"「国家安全意识和素养」是固定搭配，落脚在全民，不只是公职人员。",g:["国家安全教育"]}
+);
+
+</script>
+<script>
+window.QB = window.QB || [];
+QB.push(
+{i:"14-01",c:14,k:"a",t:"single",q:"党在新时代的强军目标是（　　）",o:["建设一支听党指挥、能打胜仗、作风优良的人民军队，把人民军队建设成为世界一流军队","建设一支现代化、正规化、革命化的军队","建设一支规模庞大、装备精良的军队","建设一支信息化、智能化、无人化的军队"],a:0,e:"三句话的顺序：听党指挥（政治）、能打胜仗（能力）、作风优良（作风），再加一句「世界一流」。",g:["强军目标"]},
+{i:"14-02",c:14,k:"a",t:"single",q:"强军目标中，被称为「灵魂」的是（　　）",o:["听党指挥","能打胜仗","作风优良","世界一流"],a:0,e:"听党指挥是灵魂，能打胜仗是核心，作风优良是保证。三个定位要背准。",g:["强军目标"]},
+{i:"14-03",c:14,k:"a",t:"single",q:"强军目标中，被称为「核心」的是（　　）",o:["听党指挥","能打胜仗","作风优良","科技强军"],a:1,e:"能打胜仗＝核心，因为军队的根本职能是打仗。",g:["强军目标"]},
+{i:"14-04",c:14,k:"a",t:"single",q:"强军目标中，被称为「保证」的是（　　）",o:["听党指挥","能打胜仗","作风优良","依法治军"],a:2,e:"作风优良＝保证。灵魂—核心—保证，三句一体。",g:["强军目标"]},
+{i:"14-05",c:14,k:"a",t:"tf",q:"党在新时代的强军目标是建设一支听党指挥、能打胜仗、作风优良的人民军队。",o:["正确","错误"],a:0,e:"对。2013 年提出，后来又加上「把人民军队建设成为世界一流军队」这一句。",g:["强军目标"]},
+{i:"14-06",c:14,k:"b",t:"single",q:"党对军队绝对领导是人民军队的（　　）",o:["建军之本、强军之魂","根本制度","唯一优势","基本经验"],a:0,e:"「建军之本、强军之魂」是两个「本」。这是本章第一句必背。",g:["军委主席负责制","党的领导"]},
+{i:"14-07",c:14,k:"b",t:"single",q:"坚持党对军队绝对领导的根本制度和根本实现形式是（　　）",o:["军委主席负责制","政治委员制","党委制","支部建在连上"],a:0,e:"「军委主席负责制」是根本制度和根本实现形式，一字不能改。",g:["军委主席负责制"]},
+{i:"14-08",c:14,k:"b",t:"single",q:"我国武装力量必须坚决听从（　　）指挥。",o:["党中央、中央军委和习近平主席","国务院","全国人大","地方政府"],a:0,e:"「坚决听从党中央、中央军委和习近平主席指挥」是标准表述。",g:["军委主席负责制"]},
+{i:"14-09",c:14,k:"b",t:"tf",q:"军队国家化是我国国防和军队改革的方向。",o:["正确","错误"],a:1,e:"错。我国坚持党对军队的绝对领导，反对「军队国家化」「军队非党化」。",g:["军委主席负责制","辨析"]},
+{i:"14-10",c:14,k:"c",t:"multi",q:"「五个强军」包括（　　）",o:["政治建军","改革强军","科技强军","人才强军、依法治军"],a:[0,1,2,3],e:"五个强军：政治、改革、科技、人才、依法治军。D 把后两项合并，仍正确。",g:["五个强军"]},
+{i:"14-11",c:14,k:"c",t:"single",q:"「五个强军」中排在首位的是（　　）",o:["政治建军","改革强军","科技强军","依法治军"],a:0,e:"政治建军排第一，因为它是「建军之本」的直接体现。",g:["五个强军"]},
+{i:"14-12",c:14,k:"c",t:"single",q:"2014 年召开的、被称为「新古田会议」的会议是（　　）",o:["全军政治工作会议","中央军委改革工作会议","全军装备工作会议","国防科技工业会议"],a:0,e:"2014 年 10 月全军政治工作会议在古田召开，被称为「新古田会议」，主题是政治建军。",g:["五个强军","政治建军"]},
+{i:"14-13",c:14,k:"c",t:"single",q:"军队的一切工作都要向（　　）聚焦。",o:["能打仗、打胜仗","提高待遇","扩大规模","增加装备数量"],a:0,e:"「一切工作向能打仗、打胜仗聚焦」是战斗力标准的具体化。",g:["五个强军","战斗力"]},
+{i:"14-14",c:14,k:"c",t:"single",q:"我国国防和军队改革形成的领导指挥体制是（　　）",o:["军委管总、战区主战、军种主建","军委主战、战区管总、军种主建","战区管总、军委主战、军种主建","军种管总、战区主战、军委主建"],a:0,e:"三句话的对应关系是改革的核心，错一个就全错。",g:["五个强军","改革"]},
+{i:"14-15",c:14,k:"d",t:"single",q:"国防和军队现代化「三步走」中，2027 年的目标是（　　）",o:["实现建军一百年奋斗目标","基本实现国防和军队现代化","全面建成世界一流军队","实现军队机械化"],a:0,e:"2027 建军百年 → 2035 基本实现 → 本世纪中叶世界一流。2027 最容易和 2035 混。",g:["三步走"]},
+{i:"14-16",c:14,k:"d",t:"single",q:"到 2035 年，我国国防和军队现代化的目标是（　　）",o:["实现建军一百年奋斗目标","基本实现国防和军队现代化","全面建成世界一流军队","实现国防和军队信息化"],a:1,e:"2035＝基本实现。本世纪中叶才是「全面建成世界一流军队」。",g:["三步走"]},
+{i:"14-17",c:14,k:"d",t:"single",q:"到本世纪中叶，我国国防和军队现代化建设的目标是（　　）",o:["基本实现现代化","全面建成世界一流军队","实现机械化","实现区域防御"],a:1,e:"三步走的终点：全面建成世界一流军队。",g:["三步走"]},
+{i:"14-18",c:14,k:"d",t:"tf",q:"我国国防和军队现代化「三步走」中的第一个节点是 2035 年。",o:["正确","错误"],a:1,e:"错。第一个节点是 2027 年（建军一百年奋斗目标），2035 是第二个。",g:["三步走","辨析"]},
+{i:"14-19",c:14,k:"e",t:"single",q:"军民融合发展已上升为（　　）",o:["国家战略","部门规划","地方政策","行业标准"],a:0,e:"军民融合 2015 年上升为国家战略，目标是构建一体化国家战略体系和能力。",g:["军民融合"]},
+{i:"14-20",c:14,k:"e",t:"single",q:"军民融合发展的目标是构建（　　）",o:["一体化国家战略体系和能力","独立的军工体系","封闭的国防工业","军民分离的管理体制"],a:0,e:"「一体化国家战略体系和能力」是固定搭配。",g:["军民融合"]},
+{i:"14-21",c:14,k:"e",t:"single",q:"我国奉行的军事战略方针是（　　）",o:["积极防御","先发制人","全面进攻","战略收缩"],a:0,e:"积极防御是我国一贯的军事战略方针，新时代赋予其新的时代内涵。",g:["军民融合","战略方针"]},
+{i:"14-22",c:14,k:"a",t:"single",q:"建设巩固国防和强大人民军队，是因为（　　）",o:["国防和军队现代化是社会主义现代化的重要组成部分，是国家安全的重要保障","军队可以带动经济发展","军事力量可以替代外交","国防建设优先于经济建设"],a:0,e:"国防建设与经济建设协调发展，不是谁优先谁。B、C、D 都走了极端。",g:["强军目标"]},
+{i:"14-23",c:14,k:"b",t:"single",q:"坚持党对军队绝对领导，在组织上要（　　）",o:["坚持党委统一的集体领导下的首长分工负责制","实行军事主官个人负责制","由地方政府领导","由军工企业参与管理"],a:0,e:"党委统一的集体领导下的首长分工负责制，是党领导军队的根本组织制度。",g:["军委主席负责制","党的领导"]},
+{i:"14-24",c:14,k:"c",t:"single",q:"深化国防和军队改革，要建设（　　）的现代化军队。",o:["规模适度、结构合理、机构精干、指挥灵便","规模最大、装备最多","人员最多、层级最多","单一军种为主"],a:0,e:"四句定语是改革目标的描述，核心是精干化、联合化。",g:["五个强军","改革"]},
+{i:"14-25",c:14,k:"d",t:"single",q:"人民军队的根本宗旨是（　　）",o:["全心全意为人民服务","打仗打赢","服从命令","保卫政权"],a:0,e:"人民军队的宗旨与党的宗旨一致：全心全意为人民服务。",g:["强军目标","宗旨"]}
+);
+
+</script>
+<script>
+window.QB = window.QB || [];
+QB.push(
+{i:"15-01",c:15,k:"a",t:"single",q:"「一国两制」方针中，「一国」是（　　）",o:["根本，是「两制」的前提和基础","形式，可以灵活处理","目标，将来可以取消","过渡，最终归于「两制」"],a:0,e:"「一国」是根、是本，是「两制」的前提和基础；「两制」从属和派生于「一国」。",g:["一国两制"]},
+{i:"15-02",c:15,k:"a",t:"single",q:"「两制」与「一国」的关系是（　　）",o:["从属和派生于「一国」，并统一于「一国」之内","与「一国」并列","高于「一国」","与「一国」对立"],a:0,e:"从属、派生、统一于「一国」，三个词是判分点。",g:["一国两制"]},
+{i:"15-03",c:15,k:"a",t:"single",q:"香港回归祖国的时间是（　　）",o:["1997 年 7 月 1 日","1999 年 12 月 20 日","1997 年 10 月 1 日","1999 年 7 月 1 日"],a:0,e:"香港 1997.7.1，澳门 1999.12.20。两个日期常一起考。",g:["一国两制","历史"]},
+{i:"15-04",c:15,k:"a",t:"single",q:"澳门回归祖国的时间是（　　）",o:["1997 年 7 月 1 日","1999 年 12 月 20 日","1999 年 7 月 1 日","2000 年 1 月 1 日"],a:1,e:"澳门 1999 年 12 月 20 日回归。",g:["一国两制","历史"]},
+{i:"15-05",c:15,k:"a",t:"tf",q:"「一国两制」最初是为解决台湾问题提出的，首先运用于香港、澳门问题。",o:["正确","错误"],a:0,e:"对。这一方针最早针对台湾问题提出，香港、澳门回归成为最早实践。",g:["一国两制","历史"]},
+{i:"15-06",c:15,k:"b",t:"single",q:"新时代坚持「一国两制」，必须落实（　　）原则。",o:["爱国者治港、爱国者治澳","港人治港、澳人治澳","高度自治、完全自治","三权分立"],a:0,e:"「爱国者治港」是新时代的核心要求。「港人治港」是原有表述，不等于「爱国者治港」。",g:["爱国者治港"]},
+{i:"15-07",c:15,k:"b",t:"single",q:"「爱国者治港」的根本要求是（　　）",o:["真心拥护「一国两制」、真心维护国家主权安全和利益","具备香港永久性居民身份","拥有较高学历","长期在香港居住"],a:0,e:"「两个真心」是判断标准：真心拥护「一国两制」、真心维护国家主权安全发展利益。",g:["爱国者治港"]},
+{i:"15-08",c:15,k:"b",t:"single",q:"特别行政区享有的高度自治权来源于（　　）",o:["中央授予","本地居民让渡","国际条约确认","历史遗留"],a:0,e:"高度自治权由中央授予，不是固有权力。这一点决定了「中央全面管治权」。",g:["全面管治权"]},
+{i:"15-09",c:15,k:"b",t:"single",q:"中央对特别行政区拥有（　　）",o:["全面管治权","有限监督权","象征性权力","无管辖权"],a:0,e:"全面管治权与高度自治权是统一关系，不是替代关系。",g:["全面管治权"]},
+{i:"15-10",c:15,k:"b",t:"tf",q:"高度自治就是完全自治，中央不应干预特别行政区事务。",o:["正确","错误"],a:1,e:"错。高度自治不是完全自治，更不是独立；中央对特区拥有全面管治权。",g:["全面管治权","辨析"]},
+{i:"15-11",c:15,k:"c",t:"single",q:"《中华人民共和国香港特别行政区维护国家安全法》通过于（　　）",o:["2019 年","2020 年","2021 年","2022 年"],a:1,e:"2020 年 6 月 30 日通过并实施，是「一国两制」实践的重要里程碑。",g:["香港治理","历史"]},
+{i:"15-12",c:15,k:"c",t:"single",q:"完善香港特别行政区选举制度是在（　　）",o:["2019 年","2020 年","2021 年","2022 年"],a:2,e:"2021 年 3 月全国人大作出决定，落实「爱国者治港」原则。",g:["香港治理","历史"]},
+{i:"15-13",c:15,k:"c",t:"single",q:"「一国两制」在香港、澳门实践的成功，最根本的标志是（　　）",o:["保持了港澳的繁荣稳定，实现了与内地的共同发展","港澳GDP持续高速增长","港澳游客数量增加","港澳房价稳定"],a:0,e:"标准是「繁荣稳定＋共同发展」，单一经济指标不能作为最根本标志。",g:["香港治理","一国两制"]},
+{i:"15-14",c:15,k:"c",t:"single",q:"香港、澳门特别行政区实行的制度是（　　）",o:["资本主义制度和生活方式长期不变","社会主义制度","过渡性制度","混合制度"],a:0,e:"「保持原有的资本主义制度和生活方式长期不变」是「一国两制」的核心承诺。",g:["一国两制"]},
+{i:"15-15",c:15,k:"d",t:"single",q:"两岸关系的政治基础是（　　）",o:["坚持一个中国原则和「九二共识」","两岸经济合作","两岸文化交流","两岸人员往来"],a:0,e:"政治基础只有一条：一个中国原则和「九二共识」。其余是交流合作的内容。",g:["九二共识"]},
+{i:"15-16",c:15,k:"d",t:"single",q:"「九二共识」的核心是（　　）",o:["海峡两岸同属一个中国，共同努力谋求国家统一","两岸各自表述主权","两岸互不隶属","两岸维持现状"],a:0,e:"核心是「同属一个中国、共同谋求统一」。B、C 都是「台独」话术的变体。",g:["九二共识"]},
+{i:"15-17",c:15,k:"d",t:"single",q:"解决台湾问题的基本方针是（　　）",o:["和平统一、一国两制","一国两制、高度自治","和平共处、互不干涉","先经济后政治"],a:0,e:"「和平统一、一国两制」是基本方针，八个字不能拆。",g:["总体方略"]},
+{i:"15-18",c:15,k:"d",t:"single",q:"关于使用武力，我国的立场是（　　）",o:["不承诺放弃使用武力，保留采取一切必要措施的选项","承诺在任何情况下都不使用武力","只对外部势力使用武力","仅在战争状态下使用武力"],a:0,e:"这一立场针对的是「台独」分裂活动和外部势力干涉，不是针对台湾同胞。",g:["总体方略"]},
+{i:"15-19",c:15,k:"d",t:"tf",q:"台湾问题是中国内政，不容任何外来干涉。",o:["正确","错误"],a:0,e:"对。这是解决台湾问题的基本立场，也是「总体方略」的前提。",g:["总体方略"]},
+{i:"15-20",c:15,k:"e",t:"single",q:"「新时代党解决台湾问题的总体方略」提出于（　　）",o:["党的十九届六中全会","党的十八大","党的十九大","党的二十大"],a:0,e:"2021 年十九届六中全会《决议》提出「新时代党解决台湾问题的总体方略」。",g:["总体方略","历史"]},
+{i:"15-21",c:15,k:"e",t:"multi",q:"新时代党解决台湾问题的总体方略包括（　　）",o:["坚持党中央对台工作的集中统一领导","坚持「和平统一、一国两制」基本方针","坚持推动两岸关系和平发展、推进祖国和平统一进程","坚决反对「台独」分裂和外部势力干涉"],a:[0,1,2,3],e:"四项都是总体方略的内容，全部正确。",g:["总体方略"]},
+{i:"15-22",c:15,k:"e",t:"single",q:"深化两岸融合发展，支持（　　）建设两岸融合发展示范区。",o:["福建","广东","浙江","江苏"],a:0,e:"2023 年《关于支持福建探索海峡两岸融合发展新路 建设两岸融合发展示范区的意见》。",g:["总体方略","两岸融合"]},
+{i:"15-23",c:15,k:"a",t:"single",q:"「一国两制」是（　　）的伟大创举。",o:["中国特色社会主义","中国共产党的领导","改革开放","和平共处"],a:0,e:"「一国两制」是中国特色社会主义的伟大创举，是制度创新的典范。",g:["一国两制"]},
+{i:"15-24",c:15,k:"c",t:"single",q:"特别行政区的高度自治权不包括（　　）",o:["外交和国防事务的管理权","行政管理权","立法权","独立的司法权和终审权"],a:0,e:"外交、国防属于中央事权，特区不享有。B、C、D 属高度自治范围。",g:["一国两制","全面管治权"]},
+{i:"15-25",c:15,k:"b",t:"single",q:"落实「爱国者治港」，最重要的是（　　）",o:["把特别行政区管治权牢牢掌握在爱国者手中","扩大选举规模","增加立法会议席","提高公务员薪酬"],a:0,e:"「管治权掌握在爱国者手中」是核心表述，其他都是具体措施。",g:["爱国者治港"]}
+);
+
+</script>
+<script>
+window.QB = window.QB || [];
+QB.push(
+{i:"16-01",c:16,k:"a",t:"single",q:"我国奉行的外交政策是（　　）",o:["独立自主的和平外交政策","结盟对抗政策","中立不结盟政策","实力优先政策"],a:0,e:"独立自主的和平外交政策，是我国外交的根本政策，从建国至今没有变。",g:["独立自主"]},
+{i:"16-02",c:16,k:"a",t:"single",q:"和平共处五项原则提出于（　　）",o:["1954 年","1949 年","1971 年","1978 年"],a:0,e:"1954 年由中国与印度、缅甸共同倡导，是中国对国际关系理论的重大贡献。",g:["独立自主","历史"]},
+{i:"16-03",c:16,k:"a",t:"multi",q:"和平共处五项原则包括（　　）",o:["互相尊重主权和领土完整","互不侵犯、互不干涉内政","平等互利","和平共处"],a:[0,1,2,3],e:"五项原则全对。顺序：主权领土—互不侵犯—互不干涉—平等互利—和平共处。",g:["独立自主"]},
+{i:"16-04",c:16,k:"a",t:"single",q:"中国外交始终坚持（　　）",o:["永远不称霸、永远不搞扩张","扩大势力范围","输出中国模式","结盟对抗"],a:0,e:"「两个永远不」是中国向世界的庄严承诺，常作判断题的正误点。",g:["独立自主"]},
+{i:"16-05",c:16,k:"a",t:"tf",q:"中国走和平发展道路，是通过争取和平国际环境发展自己，又以自身发展维护世界和平。",o:["正确","错误"],a:0,e:"对。这是和平发展道路的完整逻辑，双向的，不是单向让利。",g:["独立自主"]},
+{i:"16-06",c:16,k:"b",t:"single",q:"人类命运共同体理念提出于（　　）",o:["2013 年","2012 年","2017 年","2021 年"],a:0,e:"2013 年 3 月，习近平在莫斯科国际关系学院演讲中首次提出。",g:["命运共同体","历史"]},
+{i:"16-07",c:16,k:"b",t:"multi",q:"人类命运共同体要建设「五个世界」，包括（　　）",o:["持久和平的世界","普遍安全的世界","共同繁荣的世界","开放包容、清洁美丽的世界"],a:[0,1,2,3],e:"五个世界：持久和平、普遍安全、共同繁荣、开放包容、清洁美丽。D 把后两个合并，仍正确。",g:["命运共同体"]},
+{i:"16-08",c:16,k:"b",t:"single",q:"「五个世界」中，对应生态维度的是（　　）",o:["持久和平","普遍安全","共同繁荣","清洁美丽"],a:3,e:"政治—和平，安全—普遍安全，发展—共同繁荣，文明—开放包容，生态—清洁美丽。",g:["命运共同体"]},
+{i:"16-09",c:16,k:"b",t:"single",q:"「五个世界」中，对应文明维度的是（　　）",o:["开放包容","清洁美丽","共同繁荣","普遍安全"],a:0,e:"开放包容对应文明交流互鉴。",g:["命运共同体"]},
+{i:"16-10",c:16,k:"b",t:"single",q:"推动构建人类命运共同体，要弘扬（　　）",o:["和平、发展、公平、正义、民主、自由的全人类共同价值","普世价值","西方价值观","文明优越论"],a:0,e:"「全人类共同价值」六个词，与「普世价值」在考试中是对立概念。",g:["共同价值"]},
+{i:"16-11",c:16,k:"b",t:"tf",q:"「全人类共同价值」就是西方所说的「普世价值」。",o:["正确","错误"],a:1,e:"错。全人类共同价值尊重文明多样性，普世价值带有输出制度和价值观的意图。两者不能划等号。",g:["共同价值","辨析"]},
+{i:"16-12",c:16,k:"c",t:"single",q:"全球发展倡议提出于（　　）",o:["2021 年","2022 年","2023 年","2019 年"],a:0,e:"2021 年 9 月第七十六届联大一般性辩论提出。",g:["三大倡议","历史"]},
+{i:"16-13",c:16,k:"c",t:"single",q:"全球安全倡议提出于（　　）",o:["2021 年","2022 年","2023 年","2020 年"],a:1,e:"2022 年 4 月博鳌亚洲论坛年会提出。",g:["三大倡议","历史"]},
+{i:"16-14",c:16,k:"c",t:"single",q:"全球文明倡议提出于（　　）",o:["2021 年","2022 年","2023 年","2024 年"],a:2,e:"2023 年 3 月中国共产党与世界政党高层对话会提出。三个倡议按发展—安全—文明的顺序。",g:["三大倡议","历史"]},
+{i:"16-15",c:16,k:"c",t:"single",q:"三大全球倡议中，最早提出的是（　　）",o:["全球发展倡议","全球安全倡议","全球文明倡议","全球治理倡议"],a:0,e:"2021 发展、2022 安全、2023 文明。",g:["三大倡议"]},
+{i:"16-16",c:16,k:"d",t:"single",q:"新型国际关系的内涵是（　　）",o:["相互尊重、公平正义、合作共赢","平等互利、和平共处","结伴而不结盟","共商共建共享"],a:0,e:"三个词是「新型国际关系」，别答成「人类命运共同体」的五个世界。",g:["新型国际关系"]},
+{i:"16-17",c:16,k:"d",t:"single",q:"中国发展全球伙伴关系，坚持（　　）",o:["结伴而不结盟","结盟而不结伴","全面结盟","不结伴不结盟"],a:0,e:"「结伴而不结盟」是中国外交的鲜明特色，区别于军事同盟体系。",g:["新型国际关系"]},
+{i:"16-18",c:16,k:"e",t:"single",q:"「一带一路」倡议提出于（　　）",o:["2013 年","2012 年","2017 年","2019 年"],a:0,e:"2013 年 9 月提出丝绸之路经济带，10 月提出 21 世纪海上丝绸之路。",g:["一带一路","历史"]},
+{i:"16-19",c:16,k:"e",t:"multi",q:"「一带一路」的「五通」包括（　　）",o:["政策沟通","设施联通、贸易畅通","资金融通","民心相通"],a:[0,1,2,3],e:"五通全对：政策、设施、贸易、资金、民心。顺序固定。",g:["一带一路"]},
+{i:"16-20",c:16,k:"e",t:"single",q:"共建「一带一路」坚持的原则是（　　）",o:["共商共建共享","互利共赢","平等互利","开放包容"],a:0,e:"共商共建共享既是全球治理观，也是「一带一路」的原则。",g:["一带一路"]},
+{i:"16-21",c:16,k:"e",t:"single",q:"「一带一路」已成为（　　）",o:["深受欢迎的国际公共产品和国际合作平台","中国的单方面援助计划","军事同盟","区域贸易协定"],a:0,e:"「国际公共产品」是官方定性，强调开放、包容、非排他。",g:["一带一路"]},
+{i:"16-22",c:16,k:"f",t:"single",q:"中国参与全球治理，主张（　　）",o:["共商共建共享的全球治理观","一国主导","大国共治","规则由强者制定"],a:0,e:"全球治理观＝共商共建共享。与「一带一路」原则同源。",g:["全球治理"]},
+{i:"16-23",c:16,k:"f",t:"single",q:"中国倡导的全球治理方向是（　　）",o:["更加公正合理","更加自由放任","更加单边主义","更加封闭"],a:0,e:"推动全球治理体系朝着更加公正合理的方向发展，是中国的一贯主张。",g:["全球治理"]},
+{i:"16-24",c:16,k:"a",t:"single",q:"中国外交的根基是（　　）",o:["独立自主","对外开放","互利共赢","结伴不结盟"],a:0,e:"独立自主是新中国外交的根基和灵魂，其他都是在这一根基上的展开。",g:["独立自主"]},
+{i:"16-25",c:16,k:"b",t:"single",q:"推动构建人类命运共同体，核心是建设（　　）",o:["持久和平、普遍安全、共同繁荣、开放包容、清洁美丽的世界","以中国为中心的世界秩序","区域一体化组织","军事安全联盟"],a:0,e:"五个世界的完整表述，是共同体理念的具体化。B 是对中国主张的误读。",g:["命运共同体"]}
+);
+
+</script>
+<script>
+window.QB = window.QB || [];
+QB.push(
+{i:"17-01",c:17,k:"a",t:"single",q:"中国共产党跳出治乱兴衰历史周期率的第二个答案是（　　）",o:["自我革命","人民监督","民主集中制","从严治党"],a:0,e:"第一个答案＝让人民来监督政府（毛泽东）；第二个答案＝*自我革命*。两个答案不能互串。",g:["自我革命"]},
+{i:"17-02",c:17,k:"a",t:"single",q:"毛泽东同志给出的跳出历史周期率的第一个答案是（　　）",o:["让人民来监督政府","自我革命","改革开放","依法治国"],a:0,e:"1945 年延安「窑洞对」中提出「让人民来监督政府」，这是第一个答案。",g:["自我革命","历史"]},
+{i:"17-03",c:17,k:"a",t:"tf",q:"自我革命是我们党区别于其他政党的显著标志。",o:["正确","错误"],a:0,e:"对。勇于自我革命是中国共产党最鲜明的品格和最大优势。",g:["自我革命"]},
+{i:"17-04",c:17,k:"a",t:"single",q:"党的自我革命的根本政治方向是（　　）",o:["坚持和加强党的全面领导","扩大党内民主","提高执政效率","加强纪律建设"],a:0,e:"自我革命不是削弱党的领导，而是为了更好地坚持和加强党的领导。",g:["自我革命"]},
+{i:"17-05",c:17,k:"a",t:"single",q:"「打铁必须自身硬」强调的是（　　）",o:["党的自身建设必须过硬","经济实力必须强大","军事力量必须领先","国际地位必须提高"],a:0,e:"从「打铁还需自身硬」到「打铁必须自身硬」，一字之差，语气更硬，指向全面从严治党。",g:["自我革命","党的建设"]},
+{i:"17-06",c:17,k:"b",t:"single",q:"新时代党的建设总要求中，以（　　）为统领。",o:["党的政治建设","党的思想建设","党的组织建设","党的作风建设"],a:0,e:"统领＝政治建设；根基＝坚定理想信念宗旨；着力点＝调动全党积极性主动性创造性。",g:["政治建设"]},
+{i:"17-07",c:17,k:"b",t:"single",q:"党的政治建设是党的（　　）",o:["根本性建设","基础性建设","辅助性建设","阶段性任务"],a:0,e:"「党的政治建设是党的根本性建设」，决定党的建设方向和效果。",g:["政治建设"]},
+{i:"17-08",c:17,k:"b",t:"single",q:"新时代党的建设总要求中，以（　　）为根基。",o:["坚定理想信念宗旨","党的政治建设","党的组织建设","党的纪律建设"],a:0,e:"统领—政治建设，根基—理想信念宗旨，主线—长期执政能力建设、先进性和纯洁性建设。",g:["政治建设","党的建设"]},
+{i:"17-09",c:17,k:"b",t:"multi",q:"党的政治建设要（　　）",o:["保证全党服从中央，坚持党中央权威和集中统一领导","严明政治纪律和政治规矩","提高政治判断力、政治领悟力、政治执行力","以经济效益为检验标准"],a:[0,1,2],e:"D 与政治建设的标准不符。政治建设的首要任务是「两个维护」。",g:["政治建设","政治三力"]},
+{i:"17-10",c:17,k:"b",t:"single",q:"政治「三力」是指（　　）",o:["政治判断力、政治领悟力、政治执行力","政治领导力、思想引领力、群众组织力","政治鉴别力、政治敏锐力、政治定力","政治决策力、政治协调力、政治监督力"],a:0,e:"三力顺序固定，且都必须带「政治」二字。B 是党的领导力的表述，别混。",g:["政治三力"]},
+{i:"17-11",c:17,k:"c",t:"single",q:"反腐败斗争要坚持（　　）一体推进。",o:["不敢腐、不能腐、不想腐","不敢腐、不能腐、不必腐","不想腐、不能腐、不需腐","惩治、教育、监督"],a:0,e:"三不腐：不敢（震慑）、不能（制度）、不想（觉悟）。三者是「一体推进」，不是三步走。",g:["三不腐"]},
+{i:"17-12",c:17,k:"c",t:"single",q:"「不敢腐」主要靠（　　）",o:["惩治震慑","制度约束","思想觉悟","群众监督"],a:0,e:"不敢＝惩治震慑；不能＝制度约束；不想＝提高觉悟。三者手段不同，一一对应。",g:["三不腐"]},
+{i:"17-13",c:17,k:"c",t:"single",q:"「不能腐」主要靠（　　）",o:["惩治震慑","制度约束","思想教育","舆论监督"],a:1,e:"不能＝制度约束，把权力关进制度的笼子。",g:["三不腐"]},
+{i:"17-14",c:17,k:"c",t:"single",q:"「不想腐」主要靠（　　）",o:["惩治震慑","制度约束","提高觉悟","扩大监督"],a:2,e:"不想＝觉悟，是治本之策，靠理想信念和党性教育。",g:["三不腐"]},
+{i:"17-15",c:17,k:"d",t:"single",q:"「三个务必」提出于（　　）",o:["党的二十大","党的十九大","十九届六中全会","庆祝建党百年大会"],a:0,e:"2022 年党的二十大报告提出「三个务必」。",g:["三个务必","历史"]},
+{i:"17-16",c:17,k:"d",t:"multi",q:"「三个务必」包括（　　）",o:["务必不忘初心、牢记使命","务必谦虚谨慎、艰苦奋斗","务必敢于斗争、善于斗争","务必戒骄戒躁、艰苦奋斗"],a:[0,1,2],e:"D 与七届二中全会的「两个务必」混淆了。三个务必的第三条是「敢于斗争、善于斗争」。",g:["三个务必"]},
+{i:"17-17",c:17,k:"d",t:"tf",q:"「三个务必」与七届二中全会提出的「两个务必」内容完全相同。",o:["正确","错误"],a:1,e:"错。两个务必是「谦虚谨慎、不骄不躁；艰苦奋斗」；三个务必在此基础上增加了「不忘初心、牢记使命」和「敢于斗争、善于斗争」。",g:["三个务必","辨析"]},
+{i:"17-18",c:17,k:"d",t:"single",q:"中央八项规定出台于（　　）",o:["2012 年","2013 年","2017 年","2022 年"],a:0,e:"2012 年 12 月，十八届中央政治局会议审议通过，是作风建设的切入口。",g:["作风建设","历史"]},
+{i:"17-19",c:17,k:"e",t:"single",q:"全面从严治党的核心是（　　）",o:["加强党的领导","惩治腐败","完善制度","加强教育"],a:0,e:"「全面从严治党，核心是加强党的领导，基础在全面，关键在严，要害在治。」四句一起记。",g:["从严治党","党的建设"]},
+{i:"17-20",c:17,k:"e",t:"single",q:"全面从严治党的「基础在全面」是指（　　）",o:["管全党、治全党，覆盖所有党组织和党员","只在中央层面从严","只在关键岗位从严","只查大案要案"],a:0,e:"「全面」＝全覆盖、无禁区、零容忍；「关键在严」＝真管真严；「要害在治」＝标本兼治。",g:["从严治党"]},
+{i:"17-21",c:17,k:"e",t:"single",q:"全面从严治党永远在路上，是因为（　　）",o:["党面临的执政考验、改革开放考验、市场经济考验、外部环境考验长期存在","腐败问题已经彻底解决","党内不存在任何问题","群众不再关注党风"],a:0,e:"「四大考验」「四种危险」长期存在，决定了从严治党没有完成时。",g:["从严治党"]},
+{i:"17-22",c:17,k:"e",t:"single",q:"党内监督的重点对象是（　　）",o:["党的领导机关和领导干部特别是主要领导干部","普通党员","基层群众","退休干部"],a:0,e:"监督重点是「关键少数」——领导机关和领导干部，特别是主要负责人。",g:["从严治党","监督"]},
+{i:"17-23",c:17,k:"a",t:"single",q:"新时代党的建设的鲜明主题是（　　）",o:["全面从严治党","经济建设","组织建设","作风建设"],a:0,e:"「全面从严治党是新时代党的建设的鲜明主题」，这是定性句。",g:["从严治党","党的建设"]},
+{i:"17-24",c:17,k:"c",t:"single",q:"反腐倡廉建设要坚持（　　）",o:["标本兼治、综合治理、惩防并举、注重预防","只惩不防","只防不惩","运动式反腐"],a:0,e:"十六字方针是反腐倡廉的基本方针，四项缺一不可。",g:["三不腐"]},
+{i:"17-25",c:17,k:"b",t:"single",q:"党的思想建设的根本任务是（　　）",o:["坚定理想信念，用党的创新理论武装全党","扩大党员数量","提高党员学历","增加组织活动"],a:0,e:"思想建设的根本任务是坚定理想信念、补足精神之钙。",g:["党的建设","政治建设"]}
+);
+
+</script>
+<script>
+/* 习概 v2 增量题：从速记卡生成主动回忆、填空和连线，再补顺序题与材料题。
+   不是随机凑题：每种生成方式只处理结构适合的卡片。 */
+window.QB = window.QB || [];
+(function(){
+var seq = {};
+function id(c){ seq[c]=(seq[c]||0)+1; return "x"+c+"-"+String(seq[c]).padStart(2,"0"); }
+function add(c,k,t,q,a,e,g,extra){
+  var x={i:id(c),c:c,k:k,t:t,q:q,a:a,e:e,g:g||[]};
+  if(extra) Object.keys(extra).forEach(function(z){x[z]=extra[z];});
+  QB.push(x);
+}
+function plain(s){return String(s).replace(/\*/g,"");}
+var plan={1:[3,2],2:[6,5],3:[4,3],4:[3,2],5:[3,2],6:[7,5],7:[3,2],8:[5,3],9:[4,3],10:[6,4],11:[2,1],12:[3,2],13:[3,2],14:[2,1],15:[3,2],16:[5,3],17:[5,3]};
+CH.forEach(function(c){
+  var cfg=plan[c.n]||[2,1], rc=cfg[0], fc=cfg[1], matched=0;
+  c.tricks.forEach(function(tr,ti){
+    var kp=c.kps[Math.min(ti,c.kps.length-1)][0], list=tr.list||[];
+    if(ti<rc && list.length){
+      var pts=list.map(function(s){return plain(s).split(/——|：/)[0].replace(/^.*?：/,"").slice(0,24);}).filter(function(s){return s.length>=2;});
+      add(c.n,kp,"recall","合上书，复述「"+tr.m+"」这组考点："+plain(tr.g||"写出完整内容"),
+        list.map(plain).join("\n")+(tr.note?"\n易混点："+plain(tr.note):""),
+        "主动回忆比重复阅读更容易暴露漏项。先自己写，再按得分点核对。",["主动回忆",plain(tr.m)],{points:pts.slice(0,8)});
+    }
+    if(ti<fc){
+      for(var li=0;li<list.length;li++){
+        var raw=list[li], ans=[], mm, re=/\*([^*]+)\*/g;
+        while((mm=re.exec(raw))) ans.push([mm[1]]);
+        if(ans.length){
+          var blank=raw.replace(/\*[^*]+\*/g,"____");
+          add(c.n,kp,"fill",blank,ans,"出自速记卡「"+tr.m+"」。这类空考的是固定表述，不要换近义词。",[plain(tr.m),"固定表述"]);
+          break;
+        }
+      }
+    }
+    if(matched<(weightOf(c.n)>=5?2:1)){
+      var pairs=[];
+      list.forEach(function(s){var p=plain(s).split("——"); if(p.length===2&&p[0].length<=28&&p[1].length<=34)pairs.push([p[0],p[1]]);});
+      var unique={}; pairs=pairs.filter(function(p){if(unique[p[1]])return false;unique[p[1]]=1;return true;});
+      if(pairs.length>=3){add(c.n,kp,"match","「"+tr.m+"」：把左侧概念与右侧定位对应起来。",null,"对应关系来自「"+tr.m+"」。不要只背左边，定位词才是判题点。",[plain(tr.m),"对应关系"],{pairs:pairs});matched++;}
+    }
+  });
+});
+function weightOf(n){return SITE.weights[n]||1;}
+function O(c,k,q,items,e,g){add(c,k,"order",q,null,e,g,{items:items});}
+function F(c,k,q,a,e,g){add(c,k,"fill",q,a.map(function(x){return Array.isArray(x)?x:[x];}),e,g);}
+function R(c,k,q,a,pts,e,g,material){add(c,k,"recall",q,a,e,g,{points:pts,material:material||""});}
+
+O(1,"b","按时间先后排列我国社会主要矛盾的三次重要表述。",["1956 年党的八大：人民对于经济文化迅速发展的需要同当前经济文化不能满足人民需要的状况之间的矛盾","1981 年十一届六中全会：人民日益增长的物质文化需要同落后的社会生产之间的矛盾","2017 年党的十九大：人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾"],"三次表述先锁定会议，再锁定措辞。时间线是 1956—1981—2017。",["主要矛盾","时间线"]);
+O(2,"e","按「两步走」战略安排排序。",["到 2035 年基本实现社会主义现代化","从 2035 年到本世纪中叶，把我国建成富强民主文明和谐美丽的社会主义现代化强国"],"先「基本实现」，再「建成强国」。",["两步走"]);
+O(3,"c","按民主集中制「四个服从」的规范顺序排列。",["党员个人服从党的组织","少数服从多数","下级组织服从上级组织","全党各个组织和全体党员服从党的全国代表大会和中央委员会"],"从个人到组织、从少数到多数、从下级到上级，最后落到全党服从中央。",["民主集中制"]);
+O(5,"b","按规范顺序排列全面深化改革的「三个进一步解放」。",["进一步解放思想","进一步解放和发展社会生产力","进一步解放和增强社会活力"],"思想是先导，生产力是基础，社会活力是条件。",["三个进一步解放"]);
+O(8,"a","按民主实践链条排列下列环节。",["民主选举","民主协商","民主决策","民主管理","民主监督"],"五个环节构成全链条，顺序固定。",["全过程人民民主","全链条"]);
+O(9,"c","按新时代全面依法治国十六字方针排序。",["科学立法","严格执法","公正司法","全民守法"],"立法—执法—司法—守法，是法治运行的完整链条。",["十六字方针"]);
+O(10,"c","按社会主义核心价值观的三个层面排列。",["国家层面：富强、民主、文明、和谐","社会层面：自由、平等、公正、法治","个人层面：爱国、敬业、诚信、友善"],"国家—社会—个人，顺序也是定位依据。",["核心价值观"]);
+O(12,"b","按时间先后排列「双碳」目标。",["2030 年前实现碳达峰","2060 年前实现碳中和"],"30 达峰、60 中和。",["双碳"]);
+O(13,"a","按总体国家安全观的规范表述排序。",["以人民安全为宗旨","以政治安全为根本","以经济安全为基础","以军事、科技、文化、社会安全为保障","以促进国际安全为依托"],"宗旨—根本—基础—保障—依托。",["总体国家安全观"]);
+O(14,"d","按国防和军队现代化「三步走」排序。",["2027 年实现建军一百年奋斗目标","2035 年基本实现国防和军队现代化","本世纪中叶把人民军队全面建成世界一流军队"],"2027—2035—本世纪中叶。",["三步走"]);
+O(16,"c","按提出时间排列三大全球倡议。",["2021 年全球发展倡议","2022 年全球安全倡议","2023 年全球文明倡议"],"发展—安全—文明，年份依次是 2021、2022、2023。",["三大倡议"]);
+O(16,"e","按「一带一路」五通的规范顺序排列。",["政策沟通","设施联通","贸易畅通","资金融通","民心相通"],"政策—设施—贸易—资金—民心。",["五通"]);
+O(17,"d","按党的二十大报告顺序排列「三个务必」。",["务必不忘初心、牢记使命","务必谦虚谨慎、艰苦奋斗","务必敢于斗争、善于斗争"],"使命—作风—斗争。",["三个务必"]);
+
+F(2,"b","中国式现代化五个中国特色中，____是显著特征，____是本质特征。",["人口规模巨大",["全体人民共同富裕","共同富裕"]],"显著特征是人口规模巨大；本质特征是共同富裕。",["五个特色","定位词"]);
+F(3,"a","中国特色社会主义最本质的特征是____，中国特色社会主义制度的最大优势也是____。",["中国共产党领导","中国共产党领导"],"两个「最」都指向党的领导。",["三个最"]);
+F(6,"a","新质生产力的特点是____，关键在____，本质是____。",["创新","质优","先进生产力"],"特点是创新，关键在质优，本质是先进生产力。",["新质生产力"]);
+F(7,"b","教育的根本任务是____。",["立德树人"],"根本任务只有四个字；「培养什么人、怎样培养人、为谁培养人」是根本问题。",["立德树人"]);
+F(9,"d","依法治国首先是____，依法执政首先是____。",["依宪治国","依宪执政"],"两个「首先」都落到宪法。",["依宪治国"]);
+F(10,"a","马克思主义基本原理同____相结合、同____相结合，构成「两个结合」。",[["中国具体实际"],"中华优秀传统文化"],"第一个结合解决中国实际，第二个结合扎根文化沃土。",["两个结合"]);
+F(13,"a","每年____是全民国家安全教育日。",[["4 月 15 日","4月15日","四月十五日"]],"日期是 4 月 15 日。",["国家安全教育日"]);
+F(14,"a","党对军队绝对领导是人民军队的____、____。",["建军之本","强军之魂"],"强军目标听党指挥，根本制度是军委主席负责制。",["强军目标"]);
+F(17,"a","跳出治乱兴衰历史周期率的第二个答案是____。",["自我革命"],"第一个答案是让人民来监督政府，第二个答案是自我革命。",["自我革命"]);
+
+R(2,"c","材料中「人口规模巨大」「共同富裕」「两个文明」「人与自然」「和平发展」分别对应中国式现代化的哪些中国特色？写出五项并说明其定位。","人口规模巨大——显著特征；全体人民共同富裕——本质特征；物质文明和精神文明相协调——崇高追求；人与自然和谐共生——鲜明特点；走和平发展道路——突出特征。",["人口规模巨大","共同富裕","物质文明和精神文明相协调","人与自然和谐共生","和平发展"],"材料题不能只写五个名词，定位词也要写。",["中国式现代化","材料题"],"某国在推进现代化时，既面对十四亿多人口整体迈进现代化的艰巨任务，也强调全体人民共享成果、物质文明与精神文明协调、人与自然和谐相处，并坚持和平发展。");
+R(6,"b","结合材料，说明新发展理念五个方面分别解决什么问题。","创新发展解决发展动力问题；协调发展解决发展不平衡问题；绿色发展解决人与自然和谐问题；开放发展解决发展内外联动问题；共享发展解决社会公平正义问题。",["创新","协调","绿色","开放","共享"],"五个理念必须和问题一一对应，不能只写「创协绿开共」。",["新发展理念","材料题"],"某地面临核心技术不足、城乡差距较大、生态约束趋紧、内外市场衔接不畅和公共服务分配不均等问题，决定用新发展理念统筹破解。");
+R(9,"b","根据材料中的立法、执法、司法、守法与党内法规建设，概括中国特色社会主义法治体系的五个构成。","完备的法律规范体系、高效的法治实施体系、严密的法治监督体系、有力的法治保障体系、完善的党内法规体系。",["法律规范","法治实施","法治监督","法治保障","党内法规"],"定语必须一起写：完备、高效、严密、有力、完善。",["五个体系","材料题"],"全面依法治国不仅要有法律文本，还要保证法律有效实施、权力受到监督、法治运行获得保障，并把党内法规纳入统一布局。");
+R(10,"c","把材料中的价值要求归入国家、社会、个人三个层面，并完整写出 24 字。","国家层面：富强、民主、文明、和谐；社会层面：自由、平等、公正、法治；个人层面：爱国、敬业、诚信、友善。",["富强","自由","爱国","民主","平等","敬业"],"「民主」在国家层面，「平等」在社会层面，最容易被移层。",["核心价值观","材料题"],"核心价值观既包含对国家发展目标的期待，也包含对社会关系的要求和对公民个人品行的规范。");
+R(16,"e","结合材料，说明「一带一路」五通与共商共建共享原则的区别。","五通是政策沟通、设施联通、贸易畅通、资金融通、民心相通；共商共建共享是共建「一带一路」的原则，不属于五通。答题时先列五通，再单独写原则。",["政策沟通","设施联通","贸易畅通","资金融通","民心相通","共商共建共享"],"五通和原则是两套概念，不能交叉混写。",["五通","材料题"],"共建「一带一路」既需要政策和基础设施层面的衔接，也需要贸易、资金与民心层面的联通，并在合作中坚持共商共建共享。");
+R(17,"c","结合材料，说明为什么「三不腐」必须一体推进，而不能理解为先后三步。","不敢腐侧重惩治震慑，不能腐侧重制度约束，不想腐侧重提高觉悟。三者同时发力、同向发力、综合发力，构成相互依存、相互促进的有机整体，不是先不敢、再不能、最后不想的时间顺序。",["不敢腐","不能腐","不想腐","一体推进"],"答出三种机制还不够，必须点明「不是三步走」。",["三不腐","材料题"],"反腐败既要保持惩治震慑，也要扎紧制度笼子，还要加强理想信念教育，使党员干部因敬畏而不敢、因制度而不能、因觉悟而不想。");
+})();
+
+</script>
+<script>
+/* 黑白刷题引擎 v2：选择 / 判断 / 填空 / 排序 / 连线 / 主动回忆 / 材料分析 */
+(function () {
+"use strict";
+
+var SITE = window.SITE || { key: "quiz", name: "刷题", edition: "分章复习", weights: {} };
+var CH = window.CH || [], QB = window.QB || [];
+var LS = SITE.key + ".v2", SS = SITE.key + ".sess.v2";
+var KEYS = ["A", "B", "C", "D", "E", "F"];
+var TN = { single: "单选", multi: "多选", tf: "判断", fill: "填空", order: "排序", match: "连线", recall: "主动回忆" };
+var DB = { rec: {} };
+try {
+  var raw = localStorage.getItem(LS);
+  if (!raw && SITE.legacy) raw = localStorage.getItem(SITE.legacy);
+  if (raw) DB = JSON.parse(raw);
+} catch (e) {}
+if (!DB.rec) DB.rec = {};
+function save() { try { localStorage.setItem(LS, JSON.stringify(DB)); } catch (e) {} }
+function rec(id) { if (!DB.rec[id]) DB.rec[id] = { c: 0, w: 0, box: 0, ts: 0 }; return DB.rec[id]; }
+function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
+function fmt(s) { return esc(s).replace(/\*([^*]+)\*/g, "<b>$1</b>").replace(/\n/g, "<br>"); }
+function qs(s, r) { return (r || document).querySelector(s); }
+function qsa(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function pct(a, b) { return b ? Math.round(a / b * 100) : 0; }
+function norm(s) { return String(s == null ? "" : s).replace(/[\s　，。、；：？！“”‘’「」『』（）()《》〈〉·—_\-]/g, "").toLowerCase(); }
+function sameSet(a, b) { return a.slice().sort().join(",") === b.slice().sort().join(","); }
+function hashStr(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function seeded(n, seed) { var a = [], i; for (i = 0; i < n; i++) a.push(i); seed = seed || 7; for (i = n - 1; i > 0; i--) { seed = (Math.imul(seed, 1103515245) + 12345) >>> 0; var j = seed % (i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+var QID = Object.create(null), CHMAP = Object.create(null);
+QB.forEach(function (q) { QID[q.i] = q; }); CH.forEach(function (c) { CHMAP[c.n] = c; });
+function weight(c) { return (c && c.w) || SITE.weights[c && c.n] || 1; }
+function cLabel(n) { var c = CHMAP[n]; return c && c.label ? c.label : "第 " + n + " 章"; }
+function weightName(c) { var w = weight(c); return w >= 4 ? "核心" : w >= 3 ? "重点" : w >= 2 ? "常规" : "基础"; }
+function chQs(n) { return QB.filter(function (q) { return q.c === n; }); }
+function chStat(n) {
+  var list = chQs(n), m = 0, w = 0, done = 0;
+  list.forEach(function (q) { var r = DB.rec[q.i]; if (!r) return; if (r.box >= 2) m++; if (r.w > 0) w++; if (r.c + r.w > 0) done++; });
+  return { total: list.length, mastered: m, wrong: w, done: done };
+}
+function overall() {
+  var t = QB.length, m = 0, w = 0, c = 0, at = 0, d = 0;
+  QB.forEach(function (q) { var r = DB.rec[q.i]; if (!r) return; if (r.box >= 2) m++; if (r.w > 0) w++; c += r.c; at += r.c + r.w; if (r.c + r.w) d++; });
+  return { total: t, mastered: m, wrong: w, acc: pct(c, at), attempts: at, done: d };
+}
+function typeCount(n) { var o = {}; chQs(n).forEach(function (q) { o[q.t] = (o[q.t] || 0) + 1; }); return o; }
+
+/* 相似题：考点 + 标签 + 措辞 + 不同题型；优先未掌握题 */
+function grams(q) {
+  if (q._g) return q._g;
+  var t = String(q.q || "") + String(q.e || q.a || "").slice(0, 120), set = Object.create(null), n = 0;
+  for (var i = 0; i < t.length - 1; i++) { var g = t.substr(i, 2); if (/[\s，。、（）「」：；？！—·_]/.test(g)) continue; if (!set[g]) { set[g] = 1; n++; } }
+  q._g = { set: set, n: n }; return q._g;
+}
+function gramSim(a, b) { var A = grams(a), B = grams(b); if (!A.n || !B.n) return 0; var small = A.n < B.n ? A : B, big = A.n < B.n ? B : A, hit = 0; for (var k in small.set) if (big.set[k]) hit++; return hit / Math.sqrt(A.n * B.n); }
+function simScore(a, b) {
+  if (a.i === b.i) return -1;
+  var s = 0; if (a.k && a.k === b.k) s += 6; if (a.c === b.c) s += 1; if (a.t !== b.t) s += 1.4;
+  var gb = {}; (b.g || []).forEach(function (t) { gb[t] = 1; }); (a.g || []).forEach(function (t) { if (gb[t]) s += 2; });
+  s += gramSim(a, b) * 4;
+  var r = DB.rec[b.i]; if (!r || r.box === 0) s += 1.5; else if (r.box < 2) s += .8; if (r && r.w > 0) s += 1;
+  return s;
+}
+function similar(q, n) {
+  n = n || 3;
+  var scored = QB.map(function (x) { return { q: x, s: simScore(q, x) }; }).filter(function (x) { return x.s > 0; }).sort(function (a, b) { return b.s - a.s; });
+  var out = [], i, r;
+  for (i = 0; i < scored.length && out.length < n; i++) { r = DB.rec[scored[i].q.i]; if (r && r.box >= 2) continue; out.push(scored[i].q); }
+  for (i = 0; i < scored.length && out.length < n; i++) if (out.indexOf(scored[i].q) < 0) out.push(scored[i].q);
+  return out;
+}
+
+var S = null, curPick = [], curOrder = [];
+function sessKey() { return location.hash || "#/"; }
+function newSession(ids, title, key) { S = { ids: ids.slice(), pos: 0, ans: [], rq: {}, title: title, key: key || sessKey() }; saveSess(); }
+function saveSess() { try { sessionStorage.setItem(SS, JSON.stringify(S)); } catch (e) {} }
+function loadSess(key) { try { var s = JSON.parse(sessionStorage.getItem(SS) || "null"); if (s && s.key === key && s.ids && s.pos < s.ids.length) { if (!s.rq) s.rq = {}; return s; } } catch (e) {} return null; }
+function startCustom(ids, title, hash) { if (!ids || !ids.length) return; newSession(ids, title, hash); location.hash = hash; }
+function parseHash() {
+  var h = (location.hash || "#/").slice(1), ix = h.indexOf("?"), path = ix >= 0 ? h.slice(0, ix) : h, qstr = ix >= 0 ? h.slice(ix + 1) : "", q = {};
+  qstr.split("&").forEach(function (kv) { if (!kv) return; var p = kv.split("="); q[p[0]] = decodeURIComponent(p[1] || ""); });
+  return { parts: path.split("/").filter(Boolean), q: q };
+}
+var app = qs("#app");
+function tab(name) { qsa(".tabs a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-tab") === name); }); }
+function render() {
+  var ph = parseHash(), p = ph.parts, qq = ph.q; window.scrollTo(0, 0);
+  if (!p.length) return renderHome();
+  if (p[0] === "ch" && p[1]) return renderChapter(+p[1]);
+  if (p[0] === "drill" && p[1]) return renderDrill(p[1], qq);
+  if (p[0] === "mix") return renderMix(qq);
+  if (p[0] === "wrong") return renderWrong();
+  if (p[0] === "stats") return renderStats();
+  location.hash = "#/";
+}
+
+function renderHome() {
+  tab("ch"); var o = overall(), types = {};
+  QB.forEach(function (q) { types[q.t] = (types[q.t] || 0) + 1; });
+  var h = '<section class="page"><div class="hero"><div class="num">' + esc(SITE.edition) + " · " + CH.length + " 个单元</div>";
+  h += "<h1>先回忆，再核对；错了换个题型继续问。</h1>";
+  h += '<p class="lede">题量按章节权重分配，不再平均用力。选择、填空、排序、连线和主动回忆交叉出现；答错后推荐同考点不同题型，并把原题排到本轮末尾再见一次。</p></div>';
+  h += '<div class="stats"><div><b>' + o.total + '</b><span>题目总数</span></div><div><b>' + o.mastered + '</b><span>已掌握</span></div><div><b>' + o.wrong + '</b><span>错过的题</span></div><div><b>' + (o.attempts ? o.acc + "%" : "—") + '</b><span>总正确率</span></div></div>';
+  h += '<div class="acts mixbar"><a class="btn solid" href="#/mix?n=30">按重点混合 30 题</a><a class="btn" href="#/mix?n=15&amp;active=1">记忆强化 15 题</a><span class="small">核心章节出现概率更高</span></div>';
+  h += '<div class="typeline">' + Object.keys(TN).filter(function (t) { return types[t]; }).map(function (t) { return "<span>" + TN[t] + " " + types[t] + "</span>"; }).join("") + "</div>";
+  h += "<h2>章节</h2><div class=\"list\">";
+  CH.forEach(function (c) { var st = chStat(c.n), p = pct(st.mastered, st.total); h += '<a class="row" href="#/ch/' + c.n + '"><span class="idx">' + (c.n < 10 ? "0" : "") + c.n + '</span><span class="tt"><b>' + esc(c.t) + '</b><em>' + esc(c.s) + '</em></span><span class="priority p' + weight(c) + '">' + weightName(c) + '</span><span class="pg">' + st.total + ' 题 · ' + st.mastered + " 掌握</span>" + '<span class="bar"><i style="width:' + p + '%"></i></span></a>'; });
+  h += "</div></section>"; app.innerHTML = h;
+}
+
+function renderChapter(n) {
+  tab("ch"); var c = CHMAP[n]; if (!c) { location.hash = "#/"; return; }
+  var st = chStat(n), tc = typeCount(n);
+  var h = '<section class="page"><div class="kicker">第 ' + n + " 章 · " + weightName(c) + " · " + st.total + ' 题</div><h1>' + esc(c.t) + '</h1><p class="lede">' + fmt(c.core) + "</p><h2>怎么记</h2>";
+  (c.tricks || []).forEach(function (t) { h += '<div class="trick"><div class="mouth">' + esc(t.m) + '</div>'; if (t.g) h += '<div class="gloss">' + fmt(t.g) + '</div>'; if (t.list) { h += "<ol>"; t.list.forEach(function (li) { h += "<li>" + fmt(li) + "</li>"; }); h += "</ol>"; } if (t.note) h += '<div class="note"><em>易混 / 判分点</em>' + fmt(t.note) + "</div>"; h += "</div>"; });
+  h += "<h2>开始刷</h2><div class=\"acts\" style=\"margin-top:0\"><a class=\"btn solid\" href=\"#/drill/" + n + '?m=all&amp;o=shuffle">全部 ' + st.total + ' 题 · 乱序</a><a class="btn" href="#/drill/' + n + '?m=all&amp;o=seq">按顺序</a><a class="btn" href="#/drill/' + n + '?m=active&amp;o=shuffle">记忆强化</a>';
+  if (st.done > st.mastered) h += '<a class="btn" href="#/drill/' + n + '?m=todo&amp;o=shuffle">只刷未掌握</a>';
+  if (st.wrong) h += '<a class="btn ghost" href="#/drill/' + n + '?m=wrong&amp;o=shuffle">错过的 ' + st.wrong + "</a>";
+  h += '</div><div class="typeline chapter-types">';
+  Object.keys(TN).forEach(function (t) { if (tc[t]) h += '<a href="#/drill/' + n + "?m=type&amp;t=" + t + '">' + TN[t] + " " + tc[t] + "</a>"; });
+  h += '</div><p class="small" style="margin-top:16px">客观题自动判分；简答与材料题先写再对答案，由你按得分点自评。连续答对 2 次记为掌握。</p><div class="acts"><a class="btn ghost" href="#/">← 回到章节</a></div></section>';
+  app.innerHTML = h;
+}
+
+function renderDrill(n, qq) {
+  tab("ch"); var key = sessKey(), old = loadSess(key);
+  if (old) S = old;
+  else {
+    var base;
+    if (n === "wrong") base = QB.filter(function (q) { var r = DB.rec[q.i]; return r && r.w > 0 && r.box < 2; });
+    else base = chQs(+n);
+    var mode = qq.m || "all";
+    if (mode === "todo") base = base.filter(function (q) { var r = DB.rec[q.i]; return !r || r.box < 2; });
+    if (mode === "wrong") base = base.filter(function (q) { var r = DB.rec[q.i]; return r && r.w > 0; });
+    if (mode === "active") base = base.filter(function (q) { return ["fill", "order", "match", "recall"].indexOf(q.t) >= 0; });
+    if (mode === "type") base = base.filter(function (q) { return q.t === qq.t; });
+    var ids = base.map(function (q) { return q.i; }); if (qq.o !== "seq") ids = shuffle(ids);
+    if (!ids.length) { app.innerHTML = '<section class="page"><div class="empty">这一组没有题目。</div><div class="acts"><a class="btn" href="#/ch/' + n + '">返回</a></div></section>'; return; }
+    newSession(ids, CHMAP[+n] ? CHMAP[+n].t : "错题重练", key);
+  }
+  drawQ();
+}
+function renderMix(qq) {
+  tab("ch"); var key = sessKey(), old = loadSess(key); if (old) { S = old; return drawQ(); }
+  var n = Math.max(5, Math.min(60, +(qq.n || 30))), active = qq.active === "1";
+  var pool = QB.filter(function (q) { return !active || ["fill", "order", "match", "recall"].indexOf(q.t) >= 0; });
+  var bag = []; pool.forEach(function (q) { var w = weight(CHMAP[q.c]); for (var i = 0; i < w; i++) bag.push(q); });
+  bag = shuffle(bag); var ids = [];
+  for (var i = 0; i < bag.length && ids.length < n; i++) if (ids.indexOf(bag[i].i) < 0) ids.push(bag[i].i);
+  newSession(ids, active ? "记忆强化混合" : "按重点混合", key); drawQ();
+}
+
+function orderOf(q) { return q.t === "tf" ? [0, 1] : seeded(q.o.length, hashStr(q.i)); }
+function labelOf(q, orig) { return KEYS[orderOf(q).indexOf(orig)]; }
+function remapLetters(q, text) {
+  if (!q.o) return text;
+  var ord = orderOf(q), map = {}; for (var i = 0; i < ord.length; i++) map[KEYS[ord[i]]] = KEYS[i];
+  return String(text == null ? "" : text).replace(/(^|[^A-Za-z])([A-F])(?=[^A-Za-z]|$)/g, function (m, pre, ch) { return map[ch] ? pre + map[ch] : m; });
+}
+function answerText(q, remap) {
+  if (["single", "multi", "tf"].indexOf(q.t) >= 0) { var a = Array.isArray(q.a) ? q.a : [q.a]; return a.map(function (i) { return labelOf(q, i) + " " + q.o[i]; }).join("；"); }
+  if (q.t === "fill") return q.a.map(function (x, i) { return (q.a.length > 1 ? (i + 1) + "." : "") + x[0]; }).join("；");
+  if (q.t === "order") return q.items.join(" → ");
+  if (q.t === "match") return q.pairs.map(function (p) { return p[0] + "＝" + p[1]; }).join("；");
+  return q.a;
+}
+function stem(q) { return '<div class="stem"><span class="tag">' + (TN[q.t] || q.t) + '</span>' + fmt(q.q) + "</div>"; }
+function drawQ() {
+  tab("ch"); var q = QID[S.ids[S.pos]]; if (!q) return drawResult(); curPick = []; curOrder = [];
+  var h = '<section class="page"><div class="qhead"><a href="#/ch/' + q.c + '" class="back">← 第 ' + q.c + ' 章</a><span class="prog"><i>' + (S.pos + 1) + "</i> / " + S.ids.length + "</span></div>";
+  if (q.material) h += '<div class="material"><em>材料</em>' + fmt(q.material) + "</div>";
+  h += stem(q);
+  if (["single", "multi", "tf"].indexOf(q.t) >= 0) {
+    h += '<div id="opts">'; orderOf(q).forEach(function (oi, pos) { h += '<button class="opt" data-i="' + oi + '"><span class="k">' + KEYS[pos] + '</span><span class="v">' + fmt(q.o[oi]) + "</span></button>"; }); h += "</div>";
+  } else if (q.t === "fill") {
+    var parts = q.q.split("____"); h += '<div class="fillbox"><div class="fillhint">按空格顺序填写，序号与答案一一对应。</div>';
+    for (var i = 0; i < q.a.length; i++) h += '<label class="blankrow"><span>' + (i + 1) + '</span><input class="blank" autocomplete="off" placeholder="填写第 ' + (i + 1) + ' 空"></label>';
+    h += "</div>";
+  } else if (q.t === "order") {
+    h += '<div id="seqchosen" class="seqchosen"><span class="small">点击下方条目，排出正确顺序。</span></div><div id="seqpool" class="seqpool">';
+    seeded(q.items.length, hashStr(q.i + "order")).forEach(function (oi) { h += '<button class="seqitem" data-seq="' + oi + '">' + fmt(q.items[oi]) + "</button>"; }); h += '</div><button class="btn ghost sm" id="seqreset">重排</button>';
+  } else if (q.t === "match") {
+    var rights = seeded(q.pairs.length, hashStr(q.i + "match")); h += '<div class="matchbox">';
+    q.pairs.forEach(function (p, i) { h += '<div class="matchrow"><span>' + fmt(p[0]) + '</span><select class="matchsel" data-row="' + i + '"><option value="-1">选择对应项</option>'; rights.forEach(function (ri) { h += '<option value="' + ri + '">' + esc(q.pairs[ri][1]) + "</option>"; }); h += "</select></div>"; }); h += "</div>";
+  } else if (q.t === "recall") {
+    h += '<textarea id="recalltext" class="recalltext" rows="7" placeholder="先凭记忆写。不要先翻答案；写出关键词和逻辑即可。"></textarea>';
+  }
+  h += '<div class="acts" id="qacts">';
+  if (["single", "tf"].indexOf(q.t) >= 0) h += '<span class="small">点选项即判题 · 键盘 1–4 也可选</span>';
+  else if (q.t === "recall") h += '<button class="btn solid" id="go">写完，核对得分点</button>';
+  else h += '<button class="btn solid" id="go">确定</button>';
+  h += '<span class="sp"></span><button class="btn ghost" id="dunno">不会，看答案</button></div><div id="after"></div></section>';
+  app.innerHTML = h;
+  var go = qs("#go"); if (go) go.addEventListener("click", function () { goSubmit(q); });
+  qs("#dunno").addEventListener("click", function () { if (q.t === "recall") showRecall(q, true); else submit(q, [-1]); });
+  var reset = qs("#seqreset"); if (reset) reset.addEventListener("click", function () { curOrder = []; qsa("[data-seq]").forEach(function (b) { b.disabled = false; }); drawSeq(q); });
+  var first = qs(".blank"); if (first) first.focus();
+}
+function drawSeq(q) {
+  var box = qs("#seqchosen"); if (!box) return;
+  box.innerHTML = curOrder.length ? "<ol>" + curOrder.map(function (i) { return "<li>" + fmt(q.items[i]) + "</li>"; }).join("") + "</ol>" : '<span class="small">点击下方条目，排出正确顺序。</span>';
+}
+function goSubmit(q) {
+  if (q.t === "multi") { if (curPick.length) submit(q, curPick.slice()); }
+  else if (q.t === "fill") submit(q, qsa(".blank").map(function (x) { return x.value; }));
+  else if (q.t === "order") { if (curOrder.length === q.items.length) submit(q, curOrder.slice()); }
+  else if (q.t === "match") submit(q, qsa(".matchsel").map(function (x) { return +x.value; }));
+  else if (q.t === "recall") showRecall(q, false);
+}
+function showRecall(q, gaveUp) {
+  var text = qs("#recalltext") ? qs("#recalltext").value : "";
+  var points = q.points || [], hit = points.filter(function (p) { return norm(text).indexOf(norm(p)) >= 0; });
+  var h = '<div class="model"><em>参考答案</em>' + fmt(q.a) + "</div>";
+  if (points.length) h += '<div class="points"><b>得分点命中 ' + hit.length + "/" + points.length + '</b><div>' + points.map(function (p) { return '<span class="' + (hit.indexOf(p) >= 0 ? "hit" : "") + '">' + (hit.indexOf(p) >= 0 ? "✓ " : "○ ") + esc(p) + "</span>"; }).join("") + '</div></div><p class="small">关键词检测只帮你核对漏项，不代替老师评分。请按完整表述自评。</p>';
+  qs("#after").innerHTML = h;
+  qs("#qacts").innerHTML = '<button class="btn solid" data-self="1">我答出来了</button><button class="btn" data-self="0">没答全 / 再练</button><span class="sp"></span><a class="btn ghost" href="#/ch/' + q.c + '">本章速记</a>';
+  if (gaveUp) finish(q, false, []);
+}
+function submit(q, picked) {
+  var ok = false;
+  if (picked[0] !== -1) {
+    if (q.t === "multi") ok = sameSet(picked, q.a);
+    else if (q.t === "single" || q.t === "tf") ok = picked[0] === q.a;
+    else if (q.t === "fill") ok = q.a.every(function (answers, i) { return answers.some(function (a) { return norm(a) === norm(picked[i]); }); });
+    else if (q.t === "order") ok = picked.every(function (v, i) { return v === i; }) && picked.length === q.items.length;
+    else if (q.t === "match") ok = picked.every(function (v, i) { return v === i; });
+  }
+  finish(q, ok, picked);
+}
+function finish(q, ok, picked) {
+  var r = rec(q.i); r.ts = Date.now(); if (ok) { r.c++; r.box = Math.min(3, r.box + 1); } else { r.w++; r.box = 0; } save();
+  S.ans.push({ id: q.i, ok: ok, picked: picked });
+  if (!ok) { if (!S.rq) S.rq = {}; if (!S.rq[q.i]) { S.rq[q.i] = 1; S.ids.push(q.i); } }
+  saveSess();
+  if (["single", "multi", "tf"].indexOf(q.t) >= 0) {
+    var ansArr = Array.isArray(q.a) ? q.a : [q.a];
+    qsa("#opts .opt").forEach(function (el) { var i = +el.getAttribute("data-i"); el.classList.remove("pick"); if (ansArr.indexOf(i) >= 0) el.classList.add("right"); else if (picked.indexOf(i) >= 0) el.classList.add("wrong"); el.disabled = true; });
+  } else qsa("input,select,textarea,#seqpool button").forEach(function (el) { el.disabled = true; });
+  qs("#qacts").innerHTML = '<button class="btn solid" id="next">' + (S.pos + 1 >= S.ids.length ? "看结果" : "下一题 →") + '</button><span class="sp"></span><a class="btn ghost" href="#/ch/' + q.c + '">本章速记</a>';
+  qs("#next").addEventListener("click", next);
+  var h = '<div class="verdict"><b>' + (ok ? "✓ 正确" : "✗ 还需巩固") + '</b><span>' + (q.t === "recall" ? "自评记录" : "正确答案") + "</span></div>";
+  if (q.t !== "recall") h += '<div class="answerline">' + fmt(answerText(q, true)) + "</div>";
+  else h += '<div class="model"><em>参考答案</em>' + fmt(q.a) + "</div>";
+  if (q.e) h += '<div class="exp"><em>解析 / 记忆钩子</em>' + fmt(remapLetters(q, q.e)) + "</div>";
+  if (!ok) {
+    h += '<p class="small requeue">这道题已安排到本轮末尾，再做一次。</p>';
+    var sims = similar(q, 3);
+    if (sims.length) { h += '<div class="sim"><h4>同考点 · 换个问法立刻巩固</h4>'; sims.forEach(function (s, k) { var rr = DB.rec[s.i], st = rr && rr.box >= 2 ? "已掌握" : rr && rr.c + rr.w > 0 ? "错过 " + rr.w + " 次" : "没做过"; h += '<button class="sq" data-add="' + s.i + '"><span class="n">' + (k + 1) + '</span><span><b class="sqtype">' + TN[s.t] + '</b>' + fmt(s.q) + '</span><i class="meta">' + st + "</i></button>"; }); h += '<div class="acts" style="margin-top:12px"><button class="btn" id="addall">把这 ' + sims.length + ' 道排到下一题</button><span class="small">插到队首，练完继续原进度</span></div></div>'; }
+  }
+  qs("#after").innerHTML = h;
+  var addall = qs("#addall"); if (addall) addall.addEventListener("click", function () { var ids = sims.map(function (s) { return s.i; }), rest = S.ids.slice(S.pos + 1).filter(function (id) { return ids.indexOf(id) < 0; }); S.ids = S.ids.slice(0, S.pos + 1).concat(ids, rest); saveSess(); next(); });
+}
+function next() { S.pos++; saveSess(); if (S.pos >= S.ids.length) return drawResult(); drawQ(); }
+function drawResult() {
+  var right = S.ans.filter(function (a) { return a.ok; }).length, total = S.ans.length;
+  var h = '<section class="page"><div class="kicker">本轮结束</div><h1>' + esc(S.title) + '</h1><div class="score"><b>' + right + "/" + total + '</b><span>正确率 ' + pct(right, total) + '%</span></div><p class="lede">' + (right === total ? "全对。可以换「记忆强化」脱离选项再测一次。" : "错题已收入错题本；同考点不同题型可以继续追练。") + "</p>";
+  if (right < total) { h += '<h2>本轮错的</h2><div class="wlist">'; S.ans.filter(function (a) { return !a.ok; }).forEach(function (a) { var q = QID[a.id]; h += '<div class="witem"><div class="q"><span class="minitype">' + TN[q.t] + '</span>' + fmt(q.q) + '</div><div class="a">' + fmt(answerText(q, true)) + "</div></div>"; }); h += "</div>"; }
+  var first = QID[S.ids[0]], ch = first ? first.c : 1;
+  h += '<div class="acts"><a class="btn solid" href="#/drill/' + ch + '?m=all&amp;o=shuffle&amp;t=' + Date.now() + '">再刷一遍</a><a class="btn" href="#/wrong">去错题本</a><a class="btn ghost" href="#/">回章节</a></div></section>'; app.innerHTML = h;
+}
+
+function renderWrong() {
+  tab("wrong"); var list = QB.filter(function (q) { var r = DB.rec[q.i]; return r && r.w > 0 && r.box < 2; });
+  var h = '<section class="page"><div class="kicker">错题本</div><h1>同一个考点，换种问法再答。</h1><p class="lede">连续答对 2 次才从这里消失。每题都能带出题干相近、考点相同、题型不同的 5 道题。</p>';
+  if (!list.length) { h += '<div class="empty">还没有错题。去刷几章。</div><div class="acts"><a class="btn" href="#/">去章节</a></div></section>'; app.innerHTML = h; return; }
+  h += '<div class="acts" style="margin-top:0"><button class="btn solid" id="allwrong">全部重练（' + list.length + '）</button><span class="small">乱序 · 错了会再出现</span></div>';
+  var byCh = {}; list.forEach(function (q) { (byCh[q.c] = byCh[q.c] || []).push(q); });
+  Object.keys(byCh).sort(function (a, b) { return a - b; }).forEach(function (k) { var c = CHMAP[+k]; h += "<h2>" + (c ? cLabel(+k) + " · " + esc(c.t) : cLabel(+k)) + '</h2><div class="wlist">'; byCh[k].forEach(function (q) { h += '<div class="witem"><div class="q"><span class="minitype">' + TN[q.t] + '</span>' + fmt(q.q) + '</div><div class="a">' + fmt(answerText(q, true)) + '</div><div style="margin-top:9px"><button class="btn ghost sm" data-sim="' + q.i + '">重练这道 + 同类 5 题</button></div></div>'; }); h += "</div>"; });
+  h += "</section>"; app.innerHTML = h;
+  qs("#allwrong").addEventListener("click", function () { startCustom(shuffle(list.map(function (q) { return q.i; })), "错题重练", "#/drill/wrong?m=wrong&t=" + Date.now()); });
+}
+function renderStats() {
+  tab("stats"); var h = '<section class="page"><div class="kicker">统计</div><h1>题量有主次，弱项有去向。</h1><h2>各章</h2><div class="list">';
+  CH.forEach(function (c) { var st = chStat(c.n); h += '<a class="row" href="#/ch/' + c.n + '"><span class="idx">' + (c.n < 10 ? "0" : "") + c.n + '</span><span class="tt"><b>' + esc(c.t) + '</b><em>' + weightName(c) + " · " + st.total + " 题 · 错题 " + st.wrong + '</em></span><span class="pg">' + pct(st.mastered, st.total) + '%</span><span class="bar"><i style="width:' + pct(st.mastered, st.total) + '%"></i></span></a>'; }); h += "</div>";
+  var kp = {}; QB.forEach(function (q) { var r = DB.rec[q.i]; if (!r || r.c + r.w === 0) return; var k = q.c + "|" + q.k; if (!kp[k]) kp[k] = { c: q.c, k: q.k, c0: 0, w0: 0 }; kp[k].c0 += r.c; kp[k].w0 += r.w; });
+  var arr = Object.keys(kp).map(function (k) { return kp[k]; }).filter(function (x) { return x.c0 + x.w0 >= 3; }).sort(function (a, b) { return a.c0 / (a.c0 + a.w0) - b.c0 / (b.c0 + b.w0); });
+  h += "<h2>最该补的考点</h2>"; if (!arr.length) h += '<p class="small">做过 3 题以上才会有排序。</p>'; else { h += '<div class="list">'; arr.slice(0, 8).forEach(function (x) { var name = x.k; (CHMAP[x.c].kps || []).forEach(function (p) { if (p[0] === x.k) name = p[1]; }); h += '<a class="row" href="#/drill/' + x.c + '?m=all&amp;o=shuffle"><span class="idx">' + pct(x.c0, x.c0 + x.w0) + '%</span><span class="tt"><b>' + esc(name) + '</b><em>第 ' + x.c + ' 章</em></span><span class="pg">' + x.c0 + "/" + (x.c0 + x.w0) + "</span></a>"; }); h += "</div>"; }
+  h += '<h2>数据</h2><p class="small">两科使用独立的本机存储。旧版习概记录已自动迁移；换浏览器或清缓存会清零。</p><div class="acts"><button class="btn ghost" id="reset">清空本科进度</button></div></section>'; app.innerHTML = h;
+  qs("#reset").addEventListener("click", function () { if (!confirm("清空本科所有做题记录？不可恢复。")) return; DB = { rec: {} }; save(); try { sessionStorage.removeItem(SS); } catch (e) {} renderStats(); });
+}
+
+app.addEventListener("click", function (e) {
+  var opt = e.target.closest && e.target.closest(".opt");
+  if (opt && !opt.disabled && S) { var q = QID[S.ids[S.pos]], i = +opt.getAttribute("data-i"); if (q.t === "multi") { opt.classList.toggle("pick"); var ix = curPick.indexOf(i); if (ix >= 0) curPick.splice(ix, 1); else curPick.push(i); } else submit(q, [i]); return; }
+  var seq = e.target.closest && e.target.closest("[data-seq]");
+  if (seq && !seq.disabled && S) { var q2 = QID[S.ids[S.pos]], idx = +seq.getAttribute("data-seq"); if (curOrder.indexOf(idx) < 0) { curOrder.push(idx); seq.disabled = true; drawSeq(q2); } return; }
+  var self = e.target.closest && e.target.closest("[data-self]");
+  if (self && S) { var qr = QID[S.ids[S.pos]], good = self.getAttribute("data-self") === "1", userText = qs("#recalltext") ? qs("#recalltext").value : ""; finish(qr, good, [userText]); return; }
+  var sim = e.target.closest && e.target.closest("[data-sim]");
+  if (sim) { var qq = QID[sim.getAttribute("data-sim")], ids = similar(qq, 5).map(function (s) { return s.i; }); startCustom([qq.i].concat(ids), "相似题 · " + (CHMAP[qq.c] ? CHMAP[qq.c].t : ""), "#/drill/" + qq.c + "?m=all&o=seq&t=" + Date.now()); return; }
+  var addOne = e.target.closest && e.target.closest("[data-add]");
+  if (addOne && S) { var id = addOne.getAttribute("data-add"), rest = S.ids.slice(S.pos + 1).filter(function (x) { return x !== id; }); S.ids = S.ids.slice(0, S.pos + 1).concat([id], rest); saveSess(); next(); }
+});
+document.addEventListener("keydown", function (e) {
+  if (!S || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { if (e.key === "Enter" && document.activeElement.classList.contains("blank")) { var g = qs("#go"); if (g) g.click(); } return; }
+  if (e.key >= "1" && e.key <= "6") { var els = qsa("#opts .opt"), el = els[+e.key - 1]; if (el && !el.disabled) el.click(); }
+  else if (e.key === "Enter") { var n = qs("#next") || qs("#go"); if (n && !n.disabled) n.click(); }
+});
+window.addEventListener("hashchange", function () { if (!parseHash().parts.length) S = null; render(); });
+document.title = SITE.name + " · 刷题";
+var brand = qs(".brand"); if (brand) brand.innerHTML = esc(SITE.short || SITE.name) + "<span>刷题</span>";
+var foot = qs("#footcount"); if (foot) foot.textContent = SITE.name + " · " + QB.length + " 题 · 7 类题型";
+render();
+})();
+
+</script>
+<script>(function(){var q=location.search;if(q){var a=document.querySelector('.home-link');if(a)a.href='../index.html'+q;}})();</script>
+</body>
+</html>
