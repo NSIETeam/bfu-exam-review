@@ -224,6 +224,30 @@ hr.hair{border:0;border-top:1px solid var(--hair);margin:20px 0}
 .rushbar{border:1px solid var(--ink);padding:11px 16px;margin:0 0 26px;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
 .rushbar b{font-family:var(--serif);font-size:14px}
 
+/* ---------- 本科知识图谱 ---------- */
+.mapstats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0 12px}
+.mapstats>div{border:1px solid var(--ink);padding:8px 10px}
+.mapstats b{display:block;font:600 22px/1.25 var(--mono)}
+.mapstats span{font-size:11px;color:var(--mid)}
+.maplegend{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font:11px var(--mono);color:var(--mid);margin-bottom:12px}
+.msw{width:11px;height:11px;display:inline-block;border:1px solid var(--ink);margin-right:4px;vertical-align:-1px}
+.msw.master{background:var(--ink)}
+.msw.weak{border:2px solid var(--ink);background:repeating-linear-gradient(45deg,#bdbdbd 0 1px,#fff 1px 5px)}
+.msw.learn{background:#e6e6e6}
+.msw.gap{border-style:dashed}
+.mapbox{border:1px solid var(--hair);background:#fcfcfc;padding:8px;overflow:auto;max-height:820px}
+.debtlist{margin:8px 0}
+.debtrow{display:flex;gap:10px;align-items:center;border-top:1px solid var(--hair);padding:9px 0}
+.drank{font:600 16px var(--mono);color:var(--mid);width:24px;flex:none}
+.dbody{flex:1;min-width:0}
+.dbody b{font:600 14px var(--serif);display:inline-block;margin-right:6px}
+.dacts{display:flex;gap:6px;flex-wrap:wrap}
+.pill{font:10px var(--mono);border:1px solid var(--ink);padding:0 5px;margin-right:4px}
+.pill.master{background:var(--ink);color:var(--paper)}
+.pill.weak{border-width:2px}
+.pill.gap{border-style:dashed;color:var(--mid)}
+@media(max-width:640px){.mapstats{grid-template-columns:repeat(2,1fr)}.debtrow{flex-wrap:wrap}}
+
 .home-link{font-family:var(--mono);font-size:11px;letter-spacing:.08em;
   text-decoration:none;color:var(--mid);border:1px solid var(--line);
   padding:5px 9px;margin-right:16px;white-space:nowrap}
@@ -239,7 +263,7 @@ hr.hair{border:0;border-top:1px solid var(--hair);margin:20px 0}
   <div class="wrap topin">
     <a class="home-link" href="../index.html">资料下载</a><a class="home-link" href="stem.html">理工科题库</a><a class="home-link" href="../ebbinghaus/index.html">艾宾浩斯复习</a><a class="brand" href="#/">习概<span>刷题</span></a>
     <nav class="tabs">
-      <a href="#/" data-tab="ch">章节</a><a href="#/rush" data-tab="rush">冲刺</a>
+      <a href="#/" data-tab="ch">章节</a><a href="#/map" data-tab="map">图谱</a><a href="#/rush" data-tab="rush">冲刺</a>
       <a href="#/wrong" data-tab="wrong">错题</a>
       <a href="#/stats" data-tab="stats">统计</a>
     </nav>
@@ -1263,6 +1287,151 @@ window.RUSH={"key":"xi","paperTitle":"官方答题纸 · 2026 秋真实卷面（
 
 </script>
 <script>
+window.CARDCH={"1":["C0001","C0002","C0003","C0004","C0005","C0006","C0007","C0008"],"2":["C0009","C0010","C0011","C0012","C0013","C0014","C0015"],"3":["C0016","C0017","C0018","C0019","C0020"],"4":["C0021","C0022","C0023","C0024","C0025"],"5":["C0026","C0027","C0028","C0029","C0030","C0031"],"6":["C0032","C0033","C0034","C0035","C0036","C0037","C0038","C0039"],"7":["C0040","C0041","C0042","C0043","C0044","C0045"],"8":["C0046","C0047","C0048","C0049","C0050","C0051"],"9":["C0052","C0053","C0054","C0055","C0056","C0057"],"10":["C0058","C0059","C0060","C0061","C0062","C0063","C0064"],"11":["C0065","C0066","C0067","C0068","C0069","C0070"],"12":["C0071","C0072","C0073","C0074","C0075","C0076"],"13":["C0077","C0078","C0079","C0080","C0081","C0082"],"14":["C0083","C0084","C0085","C0086","C0087","C0088"],"15":["C0089","C0090","C0091","C0092","C0093","C0094"],"16":["C0095","C0096","C0097","C0098","C0099","C0100","C0101"],"17":["C0102","C0103","C0104","C0105","C0106","C0107"]};
+
+</script>
+<script>
+/* 本科知识图谱：章 → 考点掌握度、薄弱排行、直达针对性练习 */
+(function () {
+"use strict";
+var CH = window.CH || [], QB = window.QB || [], SITE = window.SITE || {}, RUSH = window.RUSH || null;
+var CN = {一:1,二:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9,十:10,十一:11,十二:12,十三:13,十四:14,十五:15,十六:16,十七:17};
+function chNo(s){var m=String(s||'').match(/第([一二三四五六七八九十]+)章/);if(m)return CN[m[1]];m=String(s||'').match(/^第(\d+)章/);if(m)return +m[1];if(String(s||'').indexOf('导论')===0)return 0;return null;}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function pct(a,b){return b?Math.round(a/b*100):0;}
+function read(k){try{return JSON.parse(localStorage.getItem(k)||'{}');}catch(e){return {};}}
+var KEY = SITE.key + '.v2', RKEY = SITE.key + '.rush.v1';
+
+/* 冲刺考点按章与全局 P0001 序号对齐 */
+var rushByCh = {}, rushSeq = 0;
+if (RUSH && RUSH.points) RUSH.points.forEach(function (g) {
+  var n = chNo(g.ch);
+  if (n == null) n = (SITE.key === 'xigai' && /导论/.test(g.ch)) ? -1 : null;
+  if (n == null) return;
+  var arr = rushByCh[n] = rushByCh[n] || [];
+  g.items.forEach(function (it) { rushSeq++; arr.push([it.lv, it.t, 'P' + ('0000' + rushSeq).slice(-4)]); });
+});
+
+function buildModel() {
+  var db = read(KEY), rec = db.rec || {}, rc = (read(RKEY).checks || {});
+  var eb = read('bfu_ebbinghaus_v1').c || {};
+  var out = [];
+  CH.forEach(function (c) {
+    var qs = QB.filter(function (q) { return q.c === c.n; });
+    var rlist = rushByCh[c.n] || [], units = [];
+    var tot = {q:0,seen:0,m:0,w:0,ok:0,at:0,r:0,rSeen:0,cTotal:0,cSeen:0,cM:0,cLapse:0,debt:0};
+    var cardIds = (window.CARDCH || {})[String(c.n)] || [];
+    cardIds.forEach(function (id) {
+      var x = eb[id]; if (!x || !x.reps) return;
+      tot.cSeen++; if (x.s >= 9) tot.cM++; if (x.lapses > 0 && x.s < 9) tot.cLapse++;
+    });
+    tot.cTotal = cardIds.length;
+    (c.kps || []).forEach(function (kp) {
+      var list = qs.filter(function (q) { return q.k === kp[0]; });
+      var o = {id:kp[0],name:kp[1],total:list.length,seen:0,m:0,w:0,ok:0,at:0,debt:0};
+      list.forEach(function (q) {
+        var r = rec[q.i]; if (!r) return;
+        if (r.c + r.w > 0) o.seen++;
+        if (r.box >= 2) o.m++;
+        if (r.w > 0 && r.box < 2) o.w++;
+        o.ok += r.c; o.at += r.c + r.w;
+      });
+      o.acc = o.at ? pct(o.ok, o.at) : 0;
+      o.master = o.total ? o.m / o.total : 0;
+      o.debt = ((o.total - o.seen) * 1.2 + o.w * 3) * (SITE.weights[c.n] || 2);
+      o.st = !o.seen ? 'gap' : (o.w > 0 || (o.at >= 2 && o.acc < 65) ? 'weak' : (o.master >= .8 ? 'master' : 'learn'));
+      units.push(o);
+      tot.q += o.total; tot.seen += o.seen; tot.m += o.m; tot.w += o.w; tot.ok += o.ok; tot.at += o.at; tot.debt += o.debt;
+    });
+    rlist.forEach(function (r) { tot.r++; if (rc[r[2]]) tot.rSeen++; });
+    tot.acc = tot.at ? pct(tot.ok, tot.at) : 0;
+    var denom = tot.q + tot.r + tot.cTotal;
+    tot.master = denom ? (tot.m + tot.rSeen + tot.cM) / denom : 0;
+    tot.st = (!tot.seen && !tot.rSeen && !tot.cSeen) ? 'gap' :
+      (tot.w > 0 || (tot.at >= 2 && tot.acc < 65) || tot.cLapse > 0 ? 'weak' : (tot.master >= .8 ? 'master' : 'learn'));
+    tot.debt += ((tot.r - tot.rSeen) * .4 + (tot.cTotal - tot.cSeen) * .6) * (SITE.weights[c.n] || 2);
+    out.push({ch:c,units:units,rush:rlist,tot:tot,w:SITE.weights[c.n] || 2});
+  });
+  if (rushByCh[-1]) {
+    var intro = rushByCh[-1], ic = {n:-1,t:'导论',s:'2026 秋官方要点',kps:[],core:''};
+    out.unshift({ch:intro,units:[],rush:intro,tot:{q:0,seen:0,m:0,w:0,ok:0,at:0,acc:0,r:intro.length,rSeen:intro.filter(function(x){return rc[x[2]];}).length,master:0,debt:0,st:'gap'},w:3});
+  }
+  return out;
+}
+
+window.renderMapPage = function (app, tabFn) {
+  tabFn('map');
+  var model = buildModel(), h = '<section class="page mappage">';
+  var t = {u:0,master:0,weak:0,learn:0,gap:0,debt:0};
+  model.forEach(function (x) {
+    x.units.forEach(function (u) { t.u++; t[u.st]++; });
+    t.debt += x.tot.debt;
+  });
+  h += '<div class="kicker">知识图谱 · 本科考点掌握度</div><h1>欠缺在哪儿，一眼看清。</h1>';
+  h += '<p class="lede">按「章 → 考点」逐项标注已掌握、薄弱与未覆盖，融合刷题、艾宾浩斯记忆卡与冲刺考点勾选。点任一考点直接只刷该考点题，进度存本机。</p>';
+  h += '<div class="mapstats"><div><b>' + t.u + '</b><span>考点总数</span></div><div><b>' + t.master + '</b><span>已掌握</span></div><div><b>' + t.weak + '</b><span>薄弱待补</span></div><div><b>' + t.learn + '</b><span>学习中</span></div><div><b>' + t.gap + '</b><span>未覆盖</span></div></div>';
+  h += '<div class="maplegend"><span><i class="msw master"></i>已掌握</span><span><i class="msw weak"></i>薄弱</span><span><i class="msw learn"></i>学习中</span><span><i class="msw gap"></i>未覆盖</span><span class="sp"></span><a class="btn ghost sm" href="../map.html">全站六科图谱 →</a></div>';
+
+  var W = 900, GX = 250, GW = 630, rowH = 26, topPad = 22;
+  var nodes = [], edges = [], Y = topPad;
+  model.forEach(function (x, xi) {
+    var head = Y, cnt = x.units.length || 1, bodyH = Math.max(30, cnt * rowH + 12);
+    var tot = x.tot, fill = tot.st === 'weak' ? 'url(#mhatch)' : tot.st === 'master' ? '#111' : tot.st === 'learn' ? '#e6e6e6' : '#fff';
+    var fg = tot.st === 'master' ? '#fff' : '#111';
+    var dash = tot.st === 'gap' ? ' stroke-dasharray="4 3"' : '';
+    nodes.push('<g><rect x="10" y="' + head + '" width="222" height="' + bodyH + '" fill="' + fill + '" stroke="#111" stroke-width="'+(tot.st==='weak'?'2':'1')+'"'+dash+'/>' +
+      '<text x="20" y="' + (head + 18) + '" class="mt" font-size="13" font-weight="600" fill="' + fg + '">' + esc((x.ch.n >= 0 ? '第' + x.ch.n + '章 · ' : '') + String(x.ch.t).slice(0, 11)) + '</text>' +
+      '<text x="20" y="' + (head + 34) + '" class="mm" font-size="10" fill="' + fg + '">题' + tot.seen + '/' + tot.q + ' · 错' + tot.w + ' · 卡' + tot.cSeen + '/' + tot.cTotal + ' · 冲' + tot.rSeen + '/' + tot.r + '</text>' +
+      '<rect x="20" y="' + (head + 40) + '" width="200" height="5" fill="' + (tot.st === 'master' ? '#444' : '#fff') + '" stroke="' + fg + '" stroke-width="0.6"/>' +
+      '<rect x="20" y="' + (head + 40) + '" width="' + (200 * Math.round(tot.master * 100) / 100) + '" height="5" fill="' + (tot.st === 'master' ? '#fff' : '#111') + '"/></g>');
+    edges.push('<line x1="232" y1="' + (head + bodyH / 2) + '" x2="' + GX + '" y2="' + (head + bodyH / 2) + '" stroke="#ccc" stroke-width="1"/>');
+    if (!x.units.length) {
+      nodes.push('<g><rect x="' + GX + '" y="' + head + '" width="' + GW + '" height="26" fill="#fff" stroke="#111" stroke-dasharray="4 3"/>' +
+        '<text x="' + (GX + 8) + '" y="' + (head + 17) + '" class="mt" font-size="12">导论 2026 秋官方要点 · 冲刺 ' + tot.rSeen + '/' + tot.r + ' 已勾</text></g>');
+    }
+    x.units.forEach(function (u, ui) {
+      var gy = head + 6 + ui * rowH;
+      var f = u.st === 'master' ? '#111' : u.st === 'weak' ? 'url(#mhatch)' : u.st === 'learn' ? '#e6e6e6' : '#fff';
+      var c = u.st === 'master' ? '#fff' : '#111';
+      var d = u.st === 'gap' ? ' stroke-dasharray="3 3"' : '';
+      var sw = u.st === 'weak' ? '2' : '1';
+      nodes.push('<g><rect x="' + GX + '" y="' + gy + '" width="' + GW + '" height="22" fill="' + f + '" stroke="#111" stroke-width="' + sw + '"' + d + '/>' +
+        '<text x="' + (GX + 8) + '" y="' + (gy + 15) + '" class="mt" font-size="12" fill="' + c + '">' + esc(u.name.slice(0, 20)) + '</text>' +
+        '<text x="' + (GX + GW - 160) + '" y="' + (gy + 15) + '" class="mm" font-size="10" fill="' + c + '">题' + u.seen + '/' + u.total + ' · 错' + u.w + ' · 正确率' + (u.at ? u.acc + '%' : '—') + '</text>' +
+        '<rect x="' + (GX + GW - 42) + '" y="' + (gy + 6) + '" width="34" height="10" fill="' + (u.st === 'master' ? '#444' : '#fff') + '" stroke="' + c + '" stroke-width="0.6"/>' +
+        '<rect x="' + (GX + GW - 42) + '" y="' + (gy + 6) + '" width="' + (34 * Math.round(u.master * 100) / 100) + '" height="10" fill="' + (u.st === 'master' ? '#fff' : '#111') + '"/></g>');
+    });
+    Y += bodyH + 12;
+  });
+  h += '<div class="mapbox"><svg viewBox="0 0 ' + W + ' ' + (Y + 10) + '" style="width:100%;height:auto;display:block">' +
+    '<style>.mt{font-family:"PingFang SC","Microsoft YaHei",sans-serif}.mm{font-family:Consolas,monospace}</style>' +
+    '<defs><pattern id="mhatch" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#fff"/><line x1="0" y1="0" x2="0" y2="6" stroke="#bdbdbd" stroke-width="1"/></pattern></defs>' +
+    edges.join('') + nodes.join('') + '</svg></div>';
+
+  var weak = [];
+  model.forEach(function (x) { x.units.forEach(function (u) { if (u.debt > 0) weak.push({x:x,u:u}); }); });
+  weak.sort(function (a, b) { return b.u.debt - a.u.debt; });
+  h += '<h2>最该补的考点 · 按欠账分排序</h2>';
+  if (!weak.length) h += '<p class="small">暂无做题数据。先刷几章，这里会自动列出薄弱考点。</p>';
+  else {
+    h += '<div class="debtlist">';
+    weak.slice(0, 14).forEach(function (it, i) {
+      var u = it.u, c = it.x.ch;
+      h += '<div class="debtrow"><span class="drank">' + (i + 1 < 10 ? '0' : '') + (i + 1) + '</span>' +
+        '<span class="dbody"><b>' + esc(u.name) + '</b> <span class="pill ' + u.st + '">' + u.st + '</span>' +
+        '<span class="small">第 ' + c.n + ' 章 · 题 ' + u.seen + '/' + u.total + ' · 错 ' + u.w + ' · 正确率 ' + (u.at ? u.acc + '%' : '—') + ' · 欠账 ' + Math.round(u.debt) + '</span></span>' +
+        '<span class="dacts"><a class="btn solid sm" href="#/drill/' + c.n + '?k=' + encodeURIComponent(u.id) + '&m=todo&o=shuffle">只刷这个考点</a>' +
+        (u.w ? '<a class="btn ghost sm" href="#/drill/' + c.n + '?k=' + encodeURIComponent(u.id) + '&m=wrong&o=shuffle">错题 ' + u.w + '</a>' : '') + '</span></div>';
+    });
+    h += '</div>';
+  }
+  h += '<div class="acts"><a class="btn ghost" href="#/">← 回章节</a><a class="btn ghost" href="#/rush">去冲刺页</a><a class="btn ghost" href="../map.html">全站六科图谱</a></div></section>';
+  app.innerHTML = h;
+};
+})();
+
+</script>
+<script>
 /* 冲刺模块渲染：官方卷面、45 分钟分段计时、分层考点勾选、模板与避坑 */
 (function () {
 "use strict";
@@ -1480,6 +1649,7 @@ function render() {
   if (p[0] === "drill" && p[1]) return renderDrill(p[1], qq);
   if (p[0] === "mix") return renderMix(qq);
   if (p[0] === "wrong") return renderWrong();
+  if (p[0] === "map" && window.renderMapPage) return window.renderMapPage(app, tab);
   if (p[0] === "rush" && window.renderRushPage) return window.renderRushPage(app, tab);
   if (p[0] === "stats") return renderStats();
   location.hash = "#/";
@@ -1492,7 +1662,7 @@ function renderHome() {
   h += "<h1>先回忆，再核对；错了换个题型继续问。</h1>";
   h += '<p class="lede">题量按章节权重分配，不再平均用力。选择、填空、排序、连线和主动回忆交叉出现；答错后推荐同考点不同题型，并把原题排到本轮末尾再见一次。</p></div>';
   h += '<div class="stats"><div><b>' + o.total + '</b><span>题目总数</span></div><div><b>' + o.mastered + '</b><span>已掌握</span></div><div><b>' + o.wrong + '</b><span>错过的题</span></div><div><b>' + (o.attempts ? o.acc + "%" : "—") + '</b><span>总正确率</span></div></div>';
-  if (window.RUSH) h += '<div class="rushbar"><span><b>' + esc(RUSH.paperTitle) + '</b></span><a class="btn solid sm" href="#/rush">进入冲刺 →</a></div>';
+  if (window.RUSH) h += '<div class="rushbar"><span><b>' + esc(RUSH.paperTitle) + '</b></span><span><a class="btn sm" href="#/map">知识图谱 →</a> <a class="btn solid sm" href="#/rush">进入冲刺 →</a></span></div>';
   h += '<div class="acts mixbar"><a class="btn solid" href="#/mix?n=30">按重点混合 30 题</a><a class="btn" href="#/mix?n=15&amp;active=1">记忆强化 15 题</a><span class="small">核心章节出现概率更高</span></div>';
   h += '<div class="typeline">' + Object.keys(TN).filter(function (t) { return types[t]; }).map(function (t) { return "<span>" + TN[t] + " " + types[t] + "</span>"; }).join("") + "</div>";
   h += "<h2>章节</h2><div class=\"list\">";
@@ -1526,6 +1696,7 @@ function renderDrill(n, qq) {
     if (mode === "wrong") base = base.filter(function (q) { var r = DB.rec[q.i]; return r && r.w > 0; });
     if (mode === "active") base = base.filter(function (q) { return ["fill", "order", "match", "recall"].indexOf(q.t) >= 0; });
     if (mode === "type") base = base.filter(function (q) { return q.t === qq.t; });
+    if (qq.k) base = base.filter(function (q) { return q.k === qq.k; });
     var ids = base.map(function (q) { return q.i; }); if (qq.o !== "seq") ids = shuffle(ids);
     if (!ids.length) { app.innerHTML = '<section class="page"><div class="empty">这一组没有题目。</div><div class="acts"><a class="btn" href="#/ch/' + n + '">返回</a></div></section>'; return; }
     newSession(ids, CHMAP[+n] ? CHMAP[+n].t : "错题重练", key);
