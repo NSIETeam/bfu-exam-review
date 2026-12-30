@@ -65,7 +65,18 @@ th{background:var(--soft);font-weight:600}
 td.l,th.l{text-align:left}
 .print-only{display:none}
 footer.foot{border-top:1px solid var(--hair);padding:18px 0;font-size:12px;color:var(--mid);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-@media(max-width:560px){.card{padding:16px}.q{font-size:15px}.grades .btn{min-width:90px}}
+@media(max-width:560px){
+  .topin{padding:8px 18px 0}
+  .home-link{display:inline-block;min-height:32px;padding:6px 8px}
+  .brand{display:block;width:100%;margin:2px 0 0}
+  .card{padding:16px}.q{font-size:15px}
+  .btn,.tab{min-height:34px}
+  .tab{padding:11px 13px}
+  select,input[type=text],input[type=file]{min-height:34px}
+  .grades .btn{min-width:0;min-height:40px;padding:10px 6px}
+  .curve .node{min-width:62px;padding:7px 4px}
+  .section{overflow-x:auto}
+}
 @media print{
   header.top,.tabs,.filters,.btn,.hint,footer.foot,.hero .curve{display:none!important}
   .print-only{display:block}.wrap{max-width:none;padding:0}

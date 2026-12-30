@@ -58,9 +58,13 @@
   @media (max-width:560px){
     header{padding-top:36px}
     h1{font-size:23px}
-    .card{padding:18px}
-    .units{grid-template-columns:repeat(2,1fr)}
+    .wrap{padding:0 16px 56px}
+    .card{padding:16px}
+    .primary{display:flex;justify-content:center;min-height:44px;padding:11px 16px}
+    .units{grid-template-columns:repeat(2,1fr);gap:6px}
+    .unit{min-height:46px;display:flex;flex-direction:column;justify-content:center;padding:8px 10px}
     .quiz-grid{grid-template-columns:1fr}
+    .quiz-card{padding:16px}
   }
   @media print{
     body{background:#fff}

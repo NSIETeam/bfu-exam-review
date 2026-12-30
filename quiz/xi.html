@@ -180,9 +180,13 @@ hr.hair{border:0;border-top:1px solid var(--hair);margin:20px 0}
   .stats b{font-size:19px}
   .stats div{padding:12px 12px}
   .score b{font-size:48px}
-  .topin{height:54px}
-  .tabs{gap:16px;font-size:13px}
-  .brand{font-size:17px}
+  .topin{height:auto;display:block;padding:8px 18px 0}
+  .home-link{display:inline-block;min-height:32px;padding:6px 9px;margin:0 6px 6px 0;font-size:10px;vertical-align:middle}
+  .brand{display:block;font-size:18px;letter-spacing:.12em;white-space:nowrap;padding:4px 0 8px}
+  .brand span{margin-left:.35em;font-size:13px}
+  .tabs{gap:0;display:flex;width:100%;text-align:center}
+  .tabs a{flex:1;min-width:0;padding:11px 0;font-size:13px;letter-spacing:0}
+  .btn.sm{min-height:34px;padding:8px 12px}
   .row .tt em{display:none}
   .row{gap:10px}.row .pg{font-size:10px}.priority{display:none}.bar{width:34px}
   .matchrow{grid-template-columns:1fr;gap:8px}
@@ -248,11 +252,19 @@ hr.hair{border:0;border-top:1px solid var(--hair);margin:20px 0}
 .pill.gap{border-style:dashed;color:var(--mid)}
 @media(max-width:640px){.mapstats{grid-template-columns:repeat(2,1fr)}.debtrow{flex-wrap:wrap}}
 
-.home-link{font-family:var(--mono);font-size:11px;letter-spacing:.08em;
+.home-link{display:inline-block;min-height:32px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;
   text-decoration:none;color:var(--mid);border:1px solid var(--line);
-  padding:5px 9px;margin-right:16px;white-space:nowrap}
+  padding:6px 10px;margin-right:16px;white-space:nowrap}
 .home-link:hover{color:var(--ink);border-color:var(--ink)}
-@media(max-width:560px){.home-link{font-size:10px;margin-right:8px;padding:4px 6px}}
+@media(max-width:640px){
+  .topin{height:auto;display:block;padding:8px 18px 0}
+  .home-link{font-size:10px;margin:0 6px 6px 0;padding:6px 9px;min-height:32px;vertical-align:middle}
+  .brand{display:block;font-size:18px;letter-spacing:.12em;white-space:nowrap;padding:4px 0 8px}
+  .brand span{margin-left:.35em;font-size:13px}
+  .tabs{gap:0;display:flex;width:100%;text-align:center}
+  .tabs a{flex:1;min-width:0;padding:11px 0;font-size:13px;letter-spacing:0}
+  .btn.sm{min-height:34px;padding:8px 12px}
+}
 
 </style>
 <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
