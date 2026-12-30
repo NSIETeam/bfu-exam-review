@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数据结构 · 快速复习</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><div class="wrap">
+<div class="head"><div><h1>数据结构与算法 · 快速复习</h1><p class="sub">题型：选择 / 判断 / 填空 / 应用 / 算法设计 · 考前 1 小时过一遍</p></div>
+<div class="top"><a href="index.html">返回目录</a><a class="primary" href="../quiz/index.html#/quiz">去刷题</a><a href="../materials/数据结构与算法/">本地资料</a></div></div>
+
+<div class="hero"><b>你的优势科目，目标是别丢基础分。</b>仓库回忆版点名：KMP 手写 next/nextval、循环队列、三对角矩阵地址、递归手写算法。</div>
+
+<div class="section">
+<h2>一、复杂度速查表</h2>
+<table>
+<tr><th>算法 / 结构</th><th>时间</th><th>备注</th></tr>
+<tr><td>顺序表查找</td><td>O(n)</td><td>有序可二分 O(log₂n)</td></tr>
+<tr><td>单链表查找 / 插入已知位置</td><td>O(n) / O(1)</td><td>插入未知位置仍需先找</td></tr>
+<tr><td>栈 / 队列基本操作</td><td>O(1)</td><td>注意队空队满条件</td></tr>
+<tr><td>二叉排序树查找</td><td>O(h)</td><td>最坏 O(n)，平衡时 O(log₂n)</td></tr>
+<tr><td>堆调整 / 建堆 / 堆排序</td><td>O(log₂n) / O(n) / O(nlog₂n)</td><td>建堆是 O(n) 不是 O(nlogn)</td></tr>
+<tr><td>图 DFS / BFS</td><td>O(n+e) 邻接表；O(n²) 邻接矩阵</td><td>空间 O(n)</td></tr>
+<tr><td>Prim / Kruskal</td><td>O(n²) / O(eloge)</td><td>前者适合稠密图</td></tr>
+<tr><td>Dijkstra / Floyd</td><td>O(n²) / O(n³)</td><td>Dijkstra 不能处理负权边</td></tr>
+<tr><td>顺序查找 / 二分查找 / 哈希查找</td><td>O(n) / O(log₂n) / O(1) 平均</td><td>哈希最坏 O(n)</td></tr>
+<tr><td>BF / KMP 匹配</td><td>O(mn) / O(m+n)</td><td>KMP 空间 O(n)，n 为模式串长度</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2>二、必考小题公式</h2>
+<div class="two">
+<div class="card"><h3>循环队列</h3><ul>
+<li>队空：<code>front == rear</code></li>
+<li>队满：<code>(rear+1)%m == front</code>（牺牲一个空间）</li>
+<li>元素个数：<code>(rear-front+m)%m</code></li>
+<li>若 rear 指向队尾元素而非下一个，队空为 <code>(rear+1)%m == front</code></li>
+</ul></div>
+<div class="card"><h3>特殊矩阵地址</h3><ul>
+<li>对称矩阵按下三角压缩，<code>k=i(i−1)/2+j</code>（i≥j，从 1 计）</li>
+<li>三对角矩阵：非零元素按行压缩，先数前 i−1 行的 3 个/2 个元素，再加本行偏移</li>
+<li>数组 A[m][n] 行优先：<code>LOC + (i×n+j)×d</code></li>
+</ul></div>
+<div class="card"><h3>树</h3><ul>
+<li>n 个结点的树有 n−1 条边</li>
+<li>二叉树第 i 层最多 2<sup>i−1</sup> 个结点；深度 h 最多 2<sup>h</sup>−1 个</li>
+<li>叶子数 n₀ = n₂ + 1（n₂ 为度 2 结点）</li>
+<li>完全二叉树按层序编号，父节点 ⌊i/2⌋，孩子 2i / 2i+1</li>
+<li>哈夫曼树带权路径长度 = 所有叶子权值×路径长度之和</li>
+</ul></div>
+<div class="card"><h3>图</h3><ul>
+<li>n 个顶点的连通图至少 n−1 条边</li>
+<li>邻接矩阵求度：行和=出度，列和=入度</li>
+<li>拓扑排序：每次删入度为 0 的顶点</li>
+<li>关键路径：AOE 网中从源点到汇点的最长路径</li>
+</ul></div>
+</div>
+</div>
+
+<div class="section">
+<h2>三、KMP（必会手写）</h2>
+<p><b>核心：</b>失配时主串指针 i 不回退，模式串指针 j 回退到 next[j]。</p>
+<pre>求 next（1-based）：
+next[1] = 0;  i = 1;  j = 0;
+while (i &lt;= T.length) {
+  if (j == 0 || T[i] == T[j]) { ++i; ++j; next[i] = j; }
+  else j = next[j];
+}
+
+求 nextval：当 T[i] == T[j] 时，nextval[i] = nextval[j]；
+否则 nextval[i] = next[i]。作用：避免模式串自身重复导致多余比较。</pre>
+<p><b>三个必答结论：</b></p>
+<ul>
+<li>KMP 时间复杂度 O(m+n)，空间复杂度 O(n)（n 为模式串长度）。</li>
+<li>BF 最坏 O(mn)。</li>
+<li>next 与 nextval 的滑动次数不同，nextval 通常更少；要会数比较次数。</li>
+</ul>
+<p class="sub">手写题拿到题先确认下标从 0 还是 1 开始，按教材版本写，别混用。</p>
+</div>
+
+<div class="section">
+<h2>四、排序算法一表定生死</h2>
+<table>
+<tr><th>排序</th><th>最好</th><th>平均</th><th>最坏</th><th>空间</th><th>稳定</th></tr>
+<tr><td>直接插入</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>稳定</td></tr>
+<tr><td>希尔</td><td>—</td><td>O(n<sup>1.3</sup>)</td><td>—</td><td>O(1)</td><td>不稳定</td></tr>
+<tr><td>冒泡</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>稳定</td></tr>
+<tr><td>快速</td><td>O(nlog₂n)</td><td>O(nlog₂n)</td><td>O(n²)</td><td>O(log₂n)</td><td>不稳定</td></tr>
+<tr><td>简单选择</td><td>O(n²)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>不稳定</td></tr>
+<tr><td>堆排序</td><td>O(nlog₂n)</td><td>O(nlog₂n)</td><td>O(nlog₂n)</td><td>O(1)</td><td>不稳定</td></tr>
+<tr><td>归并</td><td>O(nlog₂n)</td><td>O(nlog₂n)</td><td>O(nlog₂n)</td><td>O(n)</td><td>稳定</td></tr>
+<tr><td>基数</td><td>O(d(n+r))</td><td>O(d(n+r))</td><td>O(d(n+r))</td><td>O(n+r)</td><td>稳定</td></tr>
+</table>
+<p class="sub">口诀：快选堆希不稳；插冒归基稳定。快排最坏发生在已序/逆序且枢轴选端点。堆排序和归并复杂度最稳。</p>
+</div>
+
+<div class="section">
+<h2>五、算法设计题模板</h2>
+<pre>【递归输出题】
+void print(LinkList L){
+  if (L == NULL) return;
+  visit(L->data);
+  print(L->next);        // 递归必须先写，缺了记零分
+}
+
+【链表逆置（头插法）】
+p = L->next; L->next = NULL;
+while (p) { q = p->next; p->next = L->next; L->next = p; p = q; }
+
+【两有序链表合并】
+while (pa && pb) { 比较 -> 尾插较小者; }
+剩余段直接接到尾部; 释放 pb 头结点;</pre>
+<p><b>答题格式：</b>①写算法思想（2 句）→ ②给数据结构定义 → ③写完整代码或填空 → ④末尾写时间复杂度。</p>
+</div>
+
+<div class="section">
+<h2>六、考前 30 分钟清单</h2>
+<ul>
+<li>默写 KMP next/nextval 代码 + 两个复杂度。</li>
+<li>默写排序表（时间、空间、稳定性）。</li>
+<li>循环队列三个公式、树的三个公式。</li>
+<li>把仓库《考试.pdf》回忆版扫一遍，确认 KMP 与递归题会写。</li>
+<li>往年题选择题做 20 道保持手感，不刷新难题。</li>
+</ul>
+<p class="foot"><a href="../materials/数据结构与算法/习题/">章节习题含答案</a> · <a href="../materials/数据结构与算法/考试.pdf">考试回忆版</a></p>
+</div>
+</div></body></html>

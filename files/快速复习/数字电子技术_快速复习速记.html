@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数字电路技术 · 快速复习</title><style>
+:root{
+  --bg:#f6f7f9;--paper:#fff;--ink:#1b1f23;--muted:#5f6b76;--line:#dfe4e9;
+  --accent:#145b8c;--soft:#e8f1f8;--warn:#b4442c;--warn-soft:#fdf0eb;
+  --ok:#237a4b;--ok-soft:#eaf6ef;--code:#f2f5f8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  line-height:1.65;font-size:15px}
+.wrap{max-width:980px;margin:0 auto;padding:24px 20px 64px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+h1{font-size:27px;margin:0 0 4px}
+h2{font-size:18px;margin:24px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+h3{font-size:15px;margin:16px 0 6px}
+.sub{color:var(--muted);font-size:13px;margin:0}
+.top{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}
+.top a{padding:8px 14px;border-radius:8px;background:var(--paper);border:1px solid var(--line);
+  color:var(--accent);text-decoration:none;font-weight:600;font-size:13px}
+.top a.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.section{background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:18px 20px;margin-top:15px}
+.hero{background:var(--soft);border:1px solid #c9dceb;border-radius:10px;padding:13px 16px;margin-top:14px}
+.warn{background:var(--warn-soft);border:1px solid #f0d2c8;border-radius:10px;padding:13px 16px}
+.ok{background:var(--ok-soft);border:1px solid #cfe6d8;border-radius:10px;padding:13px 16px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f2f5f8;color:var(--muted);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+ul,ol{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:13px}
+pre{background:#1f2933;color:#e8eef4;border-radius:8px;padding:11px 14px;overflow:auto;
+  font-size:13px;line-height:1.5;margin:8px 0}
+a{color:var(--accent)}
+.tag{display:inline-block;font-size:12px;border-radius:20px;padding:2px 9px;background:#eef1f4;color:var(--muted);margin-right:5px}
+.tag.hot{background:var(--warn-soft);color:var(--warn)}
+.tag.good{background:var(--ok-soft);color:var(--ok)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:9px;padding:13px 15px;background:#fcfdfe}
+.card h3{margin:0 0 6px}
+details{border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin:9px 0;background:#fcfdfe}
+summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.foot{color:var(--muted);font-size:13px;margin-top:16px}
+@media print{
+  body{background:#fff}
+  .wrap{max-width:none;padding:0}
+  .top,a{text-decoration:none}
+  .section,.card,.hero,.warn,.ok{break-inside:avoid;box-shadow:none}
+  h2{break-after:avoid}
+}
+
+</style></head>
+<body><div class="wrap">
+<div class="head"><div><h1>数字电路技术 · 快速复习</h1><p class="sub">北林考情要点，这份是保及格的最小骨架 · 考前 1 小时过一遍</p></div>
+<div class="top"><a href="https://nsieteam.github.io/bfu-exam-review/">返回资料首页</a></div></div>
+
+<div class="warn"><b>现实：</b>北林考情要点 数电目录只有实验接线照片，没有往年题。这份只覆盖最高频的四块：卡诺图、组合逻辑、触发器、计数器。其余靠借同学课件补。</div>
+
+<div class="section">
+<h2>一、逻辑代数必背公式</h2>
+<table>
+<tr><th>名称</th><th>公式</th></tr>
+<tr><td>吸收律</td><td>A+AB=A；A(A+B)=A；A+A'B=A+B</td></tr>
+<tr><td>摩根定律</td><td>(A+B)'=A'B'；(AB)'=A'+B'</td></tr>
+<tr><td>冗余律</td><td>AB+A'C+BC=AB+A'C</td></tr>
+<tr><td>异或</td><td>A⊕B=A'B+AB'；A⊕A=0；A⊕0=A；A⊕1=A'</td></tr>
+<tr><td>常用</td><td>A+A=A；A·A=A；A+A'=1；A·A'=0；(A')'=A</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2>二、卡诺图化简（必考）</h2>
+<ol>
+<li>按变量数画卡诺图，把最小项填入对应格子（m₀ 在左上）。</li>
+<li>圈相邻的 1：圈的大小只能是 1、2、4、8…（2ⁿ 个）。</li>
+<li>相邻包括上下左右、左右边界相连、上下边界相连、四个角相邻。</li>
+<li><b>2ⁿ 个相邻格合并消去 n 个变量</b>：2 格消 1 个，4 格消 2 个，8 格消 3 个。</li>
+<li>圈要尽量大、尽量少；每个 1 至少被圈一次，可重复圈。</li>
+<li>无关项（d / X）按需当 0 或 1，用于扩大圈。</li>
+</ol>
+<pre>例：m(0,2,4,6) 在四角相邻 → 可合并为 1 个两变量项，消去 2 个变量。
+写结果：保留圈内取值不变的变量，取值 1 写原变量，0 写反变量。</pre>
+</div>
+
+<div class="section">
+<h2>三、组合逻辑电路</h2>
+<ul>
+<li><b>定义</b>：任意时刻输出只由当前输入决定，无记忆、无反馈。</li>
+<li><b>分析步骤</b>：写逻辑表达式 → 化简 → 列真值表 → 说明功能。</li>
+<li><b>设计步骤</b>：列真值表 → 写表达式 → 化简 → 画逻辑图。</li>
+<li><b>编码器</b>：2ⁿ 路输入 → n 位码；<b>译码器</b>：n 位输入 → 2ⁿ 路输出（每次一个有效）。</li>
+<li><b>数据选择器 MUX</b>：按地址从多路输入选一路输出；<b>分配器 DEMUX</b>：一路分多路。</li>
+<li><b>竞争冒险</b>：门延迟导致输出出现尖峰。消除方法：加冗余项、加选通脉冲、输出端滤波电容。</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>四、触发器（背特性方程）</h2>
+<table>
+<tr><th>触发器</th><th>特性方程</th><th>功能</th></tr>
+<tr><td>RS</td><td>Q*=S+R'Q（约束 SR=0）</td><td>S=1 置 1，R=1 置 0，均 0 保持</td></tr>
+<tr><td>JK</td><td>Q*=JQ'+K'Q</td><td>J=K=1 翻转；J=K=0 保持</td></tr>
+<tr><td>D</td><td>Q*=D</td><td>次态等于 D 输入</td></tr>
+<tr><td>T</td><td>Q*=T⊕Q</td><td>T=1 翻转，T=0 保持</td></tr>
+</table>
+<p><b>画波形题：</b>先标时钟有效沿（上升沿/下降沿），只在有效沿根据输入更新 Q，其余时刻保持。异步置位/复位优先级高于时钟。</p>
+</div>
+
+<div class="section">
+<h2>五、时序逻辑与计数器</h2>
+<pre>时序电路分析五步：
+1 写驱动方程（各触发器输入端的表达式）
+2 代入特性方程得状态方程
+3 写输出方程
+4 列状态转换表
+5 画状态图 / 波形图，说明功能</pre>
+<ul>
+<li>时序电路与组合电路的根本区别：<b>有记忆功能</b>，输出与历史状态有关。</li>
+<li>n 位二进制计数器有 2ⁿ 个状态；N 进制计数器需要 N 个有效状态。</li>
+<li>反馈清零法：计到目标状态时异步/同步清零；反馈置数法：计到终值时置入初值。</li>
+<li>同步时序电路：所有触发器共用同一时钟，状态在同一有效沿改变。</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>六、考前 30 分钟清单</h2>
+<ul>
+<li>默写逻辑代数五个公式和 JK / D / T 特性方程。</li>
+<li>卡诺图画一次四角相邻的例子，确认“4 格消 2 变量”。</li>
+<li>口述组合逻辑设计五步、时序分析五步。</li>
+<li>画一组 JK 触发器波形，只标有效沿。</li>
+<li>把借来的往年题扫一遍，会做的写步骤，不会的直接放弃。</li>
+</ul>
+<p class="foot"><a href="https://github.com/NSIETeam/bfu-exam-review/tree/main/files/数字电路技术/">仓库目录（仅实验照片）</a> · <a href="https://nsieteam.github.io/bfu-exam-review/quiz/stem.html">数电 18 题</a></p>
+</div>
+</div></body></html>

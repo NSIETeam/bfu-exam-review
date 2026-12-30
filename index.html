@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>期末复习资料　讲义、模拟卷与在线刷题</title>
+<title>北京林业大学 · 期末考试与转专业考试复习资料库（bfu-exam-review）</title>
 <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
 <style>
   :root{
@@ -73,14 +73,24 @@
 <div class="wrap">
 
   <header>
-    <h1>期末复习资料 · 讲义、模拟卷与刷题</h1>
-    <p class="sub">六门课的打印资料，加上习概、毛概在线刷题。讲义与模拟卷可直接双面打印，刷题进度自动保存在当前浏览器。</p>
+    <h1>北京林业大学 · 期末与转专业考试复习资料库</h1>
+    <p class="sub">适用<b>北京林业大学（BFU）</b>本科课程<b>期末考试、转专业考试、补考与重修、课程自测</b>。含六科打印讲义与模拟卷、六科在线题库（1,299 题）、艾宾浩斯遗忘曲线复习套件（637 张记忆卡），全部离线可用。</p>
     <div class="meta">
-      <span>共 <b>6</b> 门课 · <b>36</b> 份文档 · <b>2</b> 个刷题站</span>
+      <span>共 <b>6</b> 门课 · <b>36</b> 份 PDF · <b>1,299</b> 道在线题 · <b>637</b> 张记忆卡</span>
       <span>讲习答案<b>集中在册末</b>，正文不含答案</span>
       <span>每份卷子独立成册，答案在卷末</span>
     </div>
   </header>
+
+  <section class="card" id="scope">
+    <div class="card-head"><h2>适用范围与考试类型</h2><span class="tag">北京林业大学 · BFU</span></div>
+    <p class="desc" style="margin-bottom:8px">
+      <b>适用考试：</b>北京林业大学本科生<b>期末考试</b>、<b>转专业考试</b>（公共与专业基础课笔试自测）、<b>补考与重修</b>、课程随堂测验及考研/保研基础课回顾。<br>
+      <b>覆盖课程：</b>概率论与数理统计、数字电子技术（数字电路技术）、数据结构、计算机组成原理、习近平新时代中国特色社会主义思想概论（习概）、毛泽东思想和中国特色社会主义理论体系概论（毛概）。<br>
+      <b>使用方式：</b>先按讲义分模块过考点 → 用在线题库分章刷题并收错题 → 用艾宾浩斯套件按遗忘曲线复习口诀、公式与易混点 → 考前限时闭卷完成五套模拟卷并对照解析。<br>
+      <b>边界说明：</b>本项目为<b>非官方</b>学生复习资料，卷面结构依据本校近年真题/回忆版与课程教材整理；具体考试范围、题型与分值以任课教师及教务处最新通知为准。
+    </p>
+  </section>
 
   <section class="quiz-section" aria-labelledby="quiz-title">
     <h2 id="quiz-title">在线刷题</h2>
@@ -94,6 +104,21 @@
         <div class="qt"><h3>毛概刷题站</h3><span class="go">开始刷题 →</span></div>
         <p>导论 + 8 章，按所给资料强化新民主主义革命、邓小平理论等重点。简答与材料题先写再核对得分点。</p>
         <span class="qmeta">279 题 · 7 类题型 · 错题变式复习 · 独立保存进度</span>
+      </a>
+      <a class="quiz-card" href="quiz/stem.html">
+        <div class="qt"><h3>理工科在线题库</h3><span class="go">开始刷题 →</span></div>
+        <p>概率论、数据结构、计算机组成原理、数字电子技术四科分章练习：按知识点 / 题型 / 来源卷筛选，支持套卷实战与错题本。</p>
+        <span class="qmeta">462 题 · 章节练习 / 套卷实战 / 错题本 / 统计</span>
+      </a>
+      <a class="quiz-card" href="ebbinghaus/index.html">
+        <div class="qt"><h3>艾宾浩斯遗忘曲线复习套件</h3><span class="go">开始复习 →</span></div>
+        <p>口诀、章节主线、必背公式与真题记忆卡，按 5 分钟 → 30 分钟 → 12 小时 → 1/2/4/7/15/30 天九次间隔自动安排复习。</p>
+        <span class="qmeta">637 张记忆卡 · 三档自评 · 打卡表 · 进度导入导出</span>
+      </a>
+      <a class="quiz-card" href="files/快速复习/">
+        <div class="qt"><h3>六科快速复习速记</h3><span class="go">查看速记 →</span></div>
+        <p>考前 1 小时过一遍的单页速记：公式表、易错点、答题模板，六科各自成页，支持离线打开与打印。</p>
+        <span class="qmeta">6 份自包含 HTML · 配合 5 套模拟卷使用</span>
       </a>
     </div>
   </section>
@@ -208,10 +233,12 @@
   </section>
 
   <div class="note">
+    <b>仓库：</b><a href="https://github.com/NSIETeam/bfu-exam-review">NSIETeam/bfu-exam-review</a>（本页即该仓库的 GitHub Pages 站点）。数电全部资料（含原稿、68 张矢量图、一键 ZIP）见 <a href="files/数字电子技术/README.md">数电资料目录</a>。<br>
     <b>关于准确性的边界：</b>数字电子技术、数据结构两门的卷面结构与本校近年真题一致；概率论按 2021 年 9 月补考卷复原（分值为复原值）；计算机组成原理只有 2018 年回忆版，分值为复原值；习概没有真题结构，卷面为设定值；毛概卷面来自真实 A 卷，但内容已按 2023 版教材重写。数电讲义里用 <b>A′</b> 表示反变量，概率论里 <b>X̄</b> 表示样本均值，考试作答时按常规写法即可。
   </div>
 
   <footer>
+    适用北京林业大学期末考试、转专业考试、补考重修与课程自测；非官方资料，以本校最新考纲与教师要求为准。<br>
     讲义结构：第一部分考试概况与命题分析 → 第二部分分模块精讲（例题逐步标分 + 配套练习，各科 10—12 模块）→ 第三部分练习答案与解析。<br>
     每套模拟卷：卷头（时长、满分、姓名学号栏）→ 试题 → 另起一页参考答案与解析。
   </footer>

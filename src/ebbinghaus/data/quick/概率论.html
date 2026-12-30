@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>概率论 · 快速复习</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><div class="wrap">
+<div class="head"><div><h1>概率论与数理统计 · 快速复习</h1><p class="sub">题型驱动：公式表 + 大题步骤模板 · 考前 1 小时过一遍</p></div>
+<div class="top"><a href="index.html">返回目录</a><a class="primary" href="../extra/index.html#/quiz">去刷题</a><a href="../materials/概率论与数理统计/">本地资料</a></div></div>
+
+<div class="warn"><b>仓库回忆版考法：</b>填空 5×4=20 分；大题高频为二维连续型（求密度/边缘/相关性，约 12 分）、条件概率、矩估计、大数定律、置信区间、两样本假设检验。</div>
+
+<div class="section">
+<h2>一、常见分布速查表</h2>
+<table>
+<tr><th>分布</th><th>概率 / 密度</th><th>期望</th><th>方差</th></tr>
+<tr><td>0—1 分布 B(1,p)</td><td>P(X=1)=p</td><td>p</td><td>p(1−p)</td></tr>
+<tr><td>二项 B(n,p)</td><td>P(X=k)=C(n,k)pᵏ(1−p)ⁿ⁻ᵏ</td><td>np</td><td>np(1−p)</td></tr>
+<tr><td>泊松 P(λ)</td><td>P(X=k)=λ<sup>k</sup>e<sup>−λ</sup>/k!</td><td>λ</td><td>λ</td></tr>
+<tr><td>几何 G(p)</td><td>P(X=k)=(1−p)<sup>k−1</sup>p</td><td>1/p</td><td>(1−p)/p²</td></tr>
+<tr><td>超几何 H(N,M,n)</td><td>P(X=k)=C(M,k)C(N−M,n−k)/C(N,n)</td><td>nM/N</td><td>n(M/N)(1−M/N)(N−n)/(N−1)</td></tr>
+<tr><td>均匀 U(a,b)</td><td>f(x)=1/(b−a)</td><td>(a+b)/2</td><td>(b−a)²/12</td></tr>
+<tr><td>指数 E(λ)</td><td>f(x)=λe<sup>−λx</sup>, x&gt;0</td><td>1/λ</td><td>1/λ²</td></tr>
+<tr><td>正态 N(μ,σ²)</td><td>标准化 Z=(X−μ)/σ</td><td>μ</td><td>σ²</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2>二、概率公式与数字特征</h2>
+<div class="two">
+<div class="card"><h3>事件概率</h3><ul>
+<li>条件概率：P(B|A)=P(AB)/P(A)</li>
+<li>乘法：P(AB)=P(A)P(B|A)</li>
+<li>全概率：P(A)=ΣP(Bᵢ)P(A|Bᵢ)</li>
+<li>贝叶斯：P(Bⱼ|A)=P(Bⱼ)P(A|Bⱼ)/ΣP(Bᵢ)P(A|Bᵢ)</li>
+<li>独立：P(AB)=P(A)P(B)</li>
+<li>至少一人成功 = 1 − 全部失败</li>
+</ul></div>
+<div class="card"><h3>数字特征</h3><ul>
+<li>E(aX+b)=aE(X)+b</li>
+<li>D(aX+b)=a²D(X)</li>
+<li>D(X)=E(X²)−[E(X)]²</li>
+<li>Cov(X,Y)=E(XY)−E(X)E(Y)</li>
+<li>ρ=Cov(X,Y)/√(DX·DY)</li>
+<li>独立 ⇒ Cov=0；反之一般不成立</li>
+<li>D(X±Y)=DX+DY±2Cov(X,Y)</li>
+<li>切比雪夫：P(|X−EX|≥ε)≤DX/ε²</li>
+</ul></div>
+</div>
+</div>
+
+<div class="section">
+<h2>二、分布函数与二维变量</h2>
+<ul>
+<li><b>由 F 求 f</b>：f(x)=F′(x)（可导点）；由 f 求 F：F(x)=∫<sub>−∞</sub><sup>x</sup>f(t)dt。</li>
+<li><b>边缘密度</b>：f<sub>X</sub>(x)=∫f(x,y)dy；f<sub>Y</sub>(y)=∫f(x,y)dx。</li>
+<li><b>边缘分布律</b>：对表格按行/列求和。</li>
+<li><b>独立性判定</b>：连续型看 f(x,y)=f<sub>X</sub>(x)f<sub>Y</sub>(y) 是否成立；离散型对每一格验证 p<sub>ij</sub>=p<sub>i·</sub>p<sub>·j</sub>。</li>
+<li><b>三大分布定义</b>：χ²(n) 是 n 个标准正态平方和；t(n)=Z/√(χ²(n)/n)；F(m,n)=(χ²(m)/m)/(χ²(n)/n)。</li>
+</ul>
+<pre>二维连续型大题五步：
+1 由 ∫∫f(x,y)dxdy=1 求未知常数 c
+2 f_X(x)=∫f(x,y)dy，f_Y(y)=∫f(x,y)dx
+3 P((X,Y)∈D)=∫∫_D f(x,y)dxdy（先画积分区域）
+4 E(X)=∫x f_X(x)dx，E(XY)=∫∫xy f(x,y)dxdy
+5 Cov=E(XY)−E(X)E(Y)，ρ=Cov/√(DX DY)，ρ=0 则“不相关”</pre>
+</div>
+
+<div class="section">
+<h2>三、参数估计与假设检验</h2>
+<div class="two">
+<div class="card"><h3>点估计步骤</h3><p><b>矩估计：</b>令样本矩 = 总体矩 → 解出参数。</p><p><b>极大似然：</b>写似然 L(θ)=∏f(xᵢ;θ) → 取对数 → 求导令 0 → 解 θ̂。</p><p><b>评选标准：</b>无偏性、有效性、相合性（一致性）。</p></div>
+<div class="card"><h3>置信区间（正态总体）</h3><ul>
+<li>σ² 已知，μ：x̄ ± z<sub>α/2</sub>·σ/√n</li>
+<li>σ² 未知，μ：x̄ ± t<sub>α/2</sub>(n−1)·s/√n</li>
+<li>μ 未知，σ²：((n−1)s²/χ²<sub>α/2</sub>(n−1), (n−1)s²/χ²<sub>1−α/2</sub>(n−1))</li>
+</ul></div></div>
+<p><b>假设检验五步：</b>①提 H₀ / H₁ → ②选统计量并算观测值 → ③定显著性水平 α 与临界值 → ④比较下结论 → ⑤写实际意义。</p>
+<table>
+<tr><th>检验对象</th><th>条件</th><th>统计量</th></tr>
+<tr><td>单个均值 μ</td><td>σ² 已知</td><td>Z=(x̄−μ₀)/(σ/√n)</td></tr>
+<tr><td>单个均值 μ</td><td>σ² 未知</td><td>t=(x̄−μ₀)/(s/√n)</td></tr>
+<tr><td>两个均值 μ₁=μ₂</td><td>正态、方差未知但相等</td><td>t 检验，合并方差 S<sub>p</sub>²</td></tr>
+<tr><td>单个方差 σ²</td><td>正态</td><td>χ²=(n−1)s²/σ₀²</td></tr>
+<tr><td>两个方差 σ₁²=σ₂²</td><td>正态</td><td>F=S₁²/S₂²</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2>四、大题模板与易错点</h2>
+<details><summary>条件概率 / 全概率题</summary>先画事件树，再用 P(B|A)=P(AB)/P(A)。"已知已活到 20 岁，再活到 25 岁"是 P(活到25 | 活到20)=P(两者)/P(活到20)。</details>
+<details><summary>中心极限定理"车位题"</summary>n 个独立同分布随机变量和 S<sub>n</sub> 近似 N(nμ, nσ²)，标准化 Z=(S<sub>n</sub>−nμ)/(σ√n)，再查 Φ。棣莫佛—拉普拉斯是二项分布的正态近似。</details>
+<details><summary>由分布函数求密度 + 期望</summary>先分区间对 F(x) 求导得 f(x)；P(a&lt;X≤b)=F(b)−F(a)；E(X)=∫x f(x)dx。注意分段点是否取等号不影响连续型结果。</details>
+<details><summary>卡方分布构造题</summary>标准正态平方和自由度为项数。例：X₁…X₆ 独立标准正态，(X₁+X₂+X₃)²+(X₄+X₅+X₆)² 每一项是 N(0,3) 的平方，除以 3 后服从标准正态平方，故 C=1/3。</details>
+<p><b>易错：</b>①不相关 ≠ 独立；②切比雪夫给的是上界；③方差未知用 t 不用 z；④χ² 置信区间分母左右不要写反；⑤F 检验自由度顺序按分子/分母。</p>
+</div>
+
+<div class="section">
+<h2>五、速通课与 6 小时速通路线</h2>
+<p><b>只选一个速通课，别囤课。</b>下面链接均于 2026-12-08 核实可打开。</p>
+<table>
+<tr><th>课程</th><th>时长 / 定位</th><th>什么时候用</th></tr>
+<tr><td><a href="https://www.bilibili.com/video/BV168411Z7pf/" target="_blank">框框老师《概率论与数理统计》4 小时速成课</a></td><td>4h · 零基础直冲期末，讲义在置顶评论</td><td><b>首选。</b>时间紧、基本没学，直接从这课开始</td></tr>
+<tr><td><a href="https://www.bilibili.com/video/BV1N8BbY8E15" target="_blank">Kira / 一高数 4 小时期末突击通关</a></td><td>4h · 考点公式梳理 + 押题</td><td>备选，或用来补框框没讲透的统计部分</td></tr>
+<tr><td><a href="https://www.bilibili.com/video/BV1JXppejE8q/" target="_blank">宋浩 概率论 2.0 全程</a></td><td>全程 · 讲得细、节奏慢</td><td>只挑不懂的单集补，<b>不要从头刷</b></td></tr>
+<tr><td><a href="https://www.bilibili.com/video/BV1T6VFzAE1c/" target="_blank">Kira 零基础精讲 25h</a></td><td>25h · 系统课</td><td>三周内别碰，考完再说</td></tr>
+</table>
+<pre>6 小时速通路线（按这个顺序，别跳步）
+0:00-0:30  看本页“分布表 + 概率公式 + 数字特征”，先建索引
+0:30-2:30  框框 4h 速成课 2 倍速过完；例题必须暂停，自己算一遍
+2:30-3:30  Kira 突击课只看“置信区间 / 假设检验”两章，补统计短板
+3:30-5:00  仓库单元自测题（一）~（七），先做不翻答案
+5:00-5:45  对答案，错题按“公式没记住 / 步骤不会 / 计算错”分类
+5:45-6:00  本地 29 题快速刷一遍 + 看 2021 补考回忆版</pre>
+<p class="warn"><b>红线：</b>看视频不算学习。每道例题必须暂停自己算；只看不做，考场上一样写不出来。宋浩全程课是陷阱，三周内从头刷必崩。</p>
+
+<h2>六、考前 30 分钟清单</h2>
+<ul>
+<li>默写常见分布期望方差表（尤其二项、泊松、均匀、指数）。</li>
+<li>默写 Cov、ρ、切比雪夫、条件概率、贝叶斯五个公式。</li>
+<li>口述二维连续型五步和假设检验五步。</li>
+<li>看仓库 2021 补考回忆版，确认每种大题见过。</li>
+<li>公式表只抄一遍，不再刷新题。</li>
+</ul>
+<p class="foot"><a href="../materials/概率论与数理统计/框架/总体框架.md">本地框架</a> · <a href="../materials/概率论与数理统计/复习题和试卷/试卷及答案/">往年卷含答案</a></p>
+</div>
+</div></body></html>
