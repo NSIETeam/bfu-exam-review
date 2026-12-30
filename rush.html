@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>习概 · 毛概 今日冲刺流程 | bfu-exam-review</title>
+<meta name="description" content="习概、毛概四步冲刺流程：速记打底、背硬清单、刷题扫盲、默写限时，含45分钟计时、得分结构、主观题模板与避坑清单。">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<style>
+:root{--ink:#141414;--mid:#5a5a5a;--line:#dedede;--soft:#f5f5f5;--bg:#fff;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.7;font-size:14px}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 72px}
+.top{border-bottom:1px solid var(--line);padding:14px 0}
+.topin{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:16px;letter-spacing:.04em;text-decoration:none;color:var(--ink)}
+.brand span{font-weight:400;color:var(--mid)}
+.nav{display:flex;gap:14px;flex-wrap:wrap}
+.nav a{font-size:12px;color:var(--mid);text-decoration:none;border-bottom:1px solid transparent}
+.nav a:hover{color:var(--ink);border-color:var(--ink)}
+h1{font-size:25px;margin:32px 0 6px;letter-spacing:.02em}
+.sub{color:var(--mid);font-size:13px;margin:0}
+.barbox{margin:22px 0 8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar{flex:1;min-width:180px;height:6px;background:var(--soft);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .2s}
+.pct{font-family:var(--mono);font-size:12px;color:var(--mid)}
+.timer{margin:16px 0 30px;border:1px solid var(--line);padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.tleft{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.clock{font-family:var(--mono);font-size:32px;font-weight:700;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.tlabel{font-size:12px;color:var(--mid)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:12px;padding:6px 12px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:2px}
+button:hover{background:var(--ink);color:var(--bg)}
+button.ghost{border-color:var(--line);color:var(--mid)}
+button.ghost:hover{background:var(--soft);color:var(--ink)}
+.seg{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.seg button{font-family:var(--mono);font-size:11px;padding:4px 9px;border-color:var(--line);color:var(--mid)}
+.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+h2{font-size:17px;margin:34px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--ink);letter-spacing:.02em}
+.step{border:1px solid var(--line);padding:16px 18px;margin-bottom:12px}
+.step.done{background:var(--soft)}
+.sh{display:flex;align-items:flex-start;gap:12px}
+.step input[type=checkbox]{width:16px;height:16px;margin:3px 0 0;accent-color:var(--ink);flex:none;cursor:pointer}
+.st{font-size:15px;font-weight:700;flex:1}
+.st small{font-weight:400;color:var(--mid);font-size:12px;margin-left:8px;font-family:var(--mono)}
+.sdesc{color:var(--mid);font-size:13px;margin:6px 0 10px 28px}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-left:28px}
+.links a{font-size:12px;text-decoration:none;border:1px solid var(--line);padding:5px 10px;color:var(--ink);border-radius:2px}
+.links a:hover{border-color:var(--ink);background:var(--soft)}
+details{margin:10px 0 0 28px;border-top:1px dashed var(--line);padding-top:8px}
+summary{cursor:pointer;font-size:12px;color:var(--mid);user-select:none}
+summary:hover{color:var(--ink)}
+details ol,details ul{margin:8px 0 4px;padding-left:20px;font-size:13px}
+details li{margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:700;white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pane{border:1px solid var(--line);padding:14px 16px}
+.pane h3{margin:0 0 8px;font-size:14px}
+.pane p{margin:6px 0;font-size:13px}
+.pane b{font-weight:700}
+.pane .k{font-family:var(--mono);font-size:11px;border:1px solid var(--line);padding:1px 6px;margin-right:6px}
+.traps{list-style:none;margin:0;padding:0}
+.traps li{border:1px solid var(--line);padding:10px 12px;margin-bottom:8px;font-size:13px;display:flex;gap:10px;align-items:flex-start}
+.traps input{margin:3px 0 0;accent-color:var(--ink);flex:none;cursor:pointer}
+.tag{font-family:var(--mono);font-size:11px;border:1px solid var(--ink);padding:0 5px;white-space:nowrap;flex:none}
+.note{background:var(--soft);border-left:3px solid var(--ink);padding:12px 14px;font-size:13px;margin:16px 0}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--mid);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:600px){h1{font-size:21px}.grid{grid-template-columns:1fr}.clock{font-size:26px}.sdesc,.links,details{margin-left:0}}
+@media print{.nav,.btns,.seg,.timer,.links,footer button{display:none!important}body{font-size:12px}.step{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top"><div class="topin">
+  <a class="brand" href="index.html">bfu-exam-review <span>/ 习概毛概冲刺</span></a>
+  <nav class="nav">
+    <a href="index.html">资料库首页</a>
+    <a href="quiz/xi.html">习概刷题</a>
+    <a href="quiz/mao.html">毛概刷题</a>
+    <a href="ebbinghaus/index.html">艾宾浩斯</a>
+    <a href="#" onclick="window.print();return false">打印</a>
+  </nav>
+</div></header>
+
+<h1>习概 · 毛概 今日冲刺流程</h1>
+<p class="sub">别通读教材。两科都是「背清单 + 套模板 + 刷题」。全部步骤 45 分钟启动，进度自动存在本机浏览器。</p>
+
+<div class="barbox"><div class="bar"><i id="bar"></i></div><span class="pct" id="pct">0 / 10 已完成</span></div>
+
+<div class="timer">
+  <div class="tleft"><span class="clock" id="clock">45:00</span><span class="tlabel" id="tlabel">今日启动计时 · 45 分钟</span></div>
+  <div class="btns">
+    <button id="start">开始</button>
+    <button id="reset" class="ghost">重置</button>
+  </div>
+  <div class="seg" style="width:100%;margin-top:0">
+    <button data-sec="600" class="on">① 10 分钟</button>
+    <button data-sec="600">② 10 分钟</button>
+    <button data-sec="900">③ 15 分钟</button>
+    <button data-sec="600">④ 10 分钟</button>
+  </div>
+</div>
+
+<h2>四步推进</h2>
+
+<div class="step" data-k="s1">
+  <div class="sh"><input type="checkbox" id="s1"><div class="st">① 速记打底 <small>10 分钟</small></div></div>
+  <p class="sdesc">各打开一页速记，只求记住模块名、分值和现行提法，不背细节。</p>
+  <div class="links">
+    <a href="files/快速复习/习概_快速复习速记.html">习概速记 →</a>
+    <a href="files/快速复习/毛概_快速复习速记.html">毛概速记 →</a>
+  </div>
+</div>
+
+<div class="step" data-k="s2">
+  <div class="sh"><input type="checkbox" id="s2"><div class="st">② 背硬清单 <small>10 分钟</small></div></div>
+  <p class="sdesc">习概背 10 条数字型硬指标，毛概背 15 条高频考点。抄一遍再默写，然后进艾宾浩斯点「今日队列」滚动。</p>
+  <div class="links"><a href="ebbinghaus/index.html">艾宾浩斯今日队列（习概 107 卡 / 毛概 53 卡）→</a></div>
+  <details><summary>展开：习概必背硬指标 10 条</summary><ol>
+    <li>主要矛盾：人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾；「两个没有变」——初级阶段基本国情没有变、最大发展中国家国际地位没有变。</li>
+    <li>三组数字：十个明确（指导思想层面）、十四个坚持（基本方略）、十三个方面成就（13 个领域）。</li>
+    <li>中国式现代化：5 个中国特色、9 条本质要求（首条坚持党的领导）、5 个重大原则（首条党的全面领导）。</li>
+    <li>两步走：2020—2035 基本实现社会主义现代化；2035—本世纪中叶建成富强民主文明和谐美丽的社会主义现代化强国。</li>
+    <li>六个必须坚持：人民至上、自信自立、守正创新、问题导向、系统观念、胸怀天下。</li>
+    <li>五个必由之路：党的全面领导、中国特色社会主义、团结奋斗、贯彻新发展理念、全面从严治党。</li>
+    <li>新发展理念：创新（第一动力）、协调（内生特点）、绿色（普遍形态）、开放（必由之路）、共享（根本目的）。</li>
+    <li>法治体系五个子体系：法律规范、法治实施、法治监督、法治保障、党内法规；新十六字方针：科学立法、严格执法、公正司法、全民守法。</li>
+    <li>文化三组：两个结合、中华文明五个突出特性（连续、创新、统一、包容、和平）、四个自信并列不排序。</li>
+    <li>安全与外交：总体国家安全观五要素、强军目标三句话、人类命运共同体「五个世界」、全人类共同价值（和平、发展、公平、正义、民主、自由）。</li>
+  </ol></details>
+  <details><summary>展开：毛概高频考点 15 条</summary><ol>
+    <li>马克思主义中国化命题的提出（1938 年六届六中全会《论新阶段》）与两次历史性飞跃的成果。</li>
+    <li>「两个结合」：同中国具体实际相结合、同中华优秀传统文化相结合。</li>
+    <li>毛泽东思想活的灵魂：实事求是、群众路线、独立自主（实事求是是精髓）。</li>
+    <li>新民主主义革命总路线：对象、动力、领导、性质、前途五要素。</li>
+    <li>新民主主义革命三大纲领（政治、经济、文化）与「两没收一保护」。</li>
+    <li>农村包围城市道路的必然性、「工农武装割据」三方面内容及其关系。</li>
+    <li>三大法宝（统一战线、武装斗争、党的建设）的出处与相互关系。</li>
+    <li>过渡时期总路线「一化三改」及「一体两翼」关系。</li>
+    <li>农业（三步）、手工业（三步）、资本主义工商业（三步）改造形式与和平赎买。</li>
+    <li>社会主义改造历史经验三条与社会主义基本制度确立的意义。</li>
+    <li>《论十大关系》基本方针、《关于正确处理人民内部矛盾的问题》两类矛盾学说。</li>
+    <li>社会主义本质论断（1992 年南方谈话）与「三个有利于」标准。</li>
+    <li>社会主义初级阶段两层含义与基本路线「一个中心、两个基本点」。</li>
+    <li>「三个代表」三句话与「关键在坚持与时俱进、核心在坚持党的先进性、本质在坚持执政为民」。</li>
+    <li>科学发展观四要素（第一要义、核心立场、基本要求、根本方法）与习思想历史地位三个维度。</li>
+  </ol></details>
+</div>
+
+<div class="step" data-k="s3">
+  <div class="sh"><input type="checkbox" id="s3"><div class="st">③ 刷题扫盲 <small>15 分钟</small></div></div>
+  <p class="sdesc">只刷单选、多选、判断，两站各 30 题；错题收藏，回讲义对应模块看例题，别在这里写主观题。</p>
+  <div class="links">
+    <a href="quiz/xi.html">习概刷题站（558 题）→</a>
+    <a href="quiz/mao.html">毛概刷题站（279 题）→</a>
+  </div>
+</div>
+
+<div class="step" data-k="s4">
+  <div class="sh"><input type="checkbox" id="s4"><div class="st">④ 默写限时 <small>10 分钟启动 / 考前整套</small></div></div>
+  <p class="sdesc">先照模板默写 2 道简答 + 1 道辨析 + 1 道论述，再限时闭卷做模拟卷四、五，只写不看的才算复习。</p>
+  <div class="links">
+    <a href="files/习概/习概_模拟卷四.pdf">习概卷四</a>
+    <a href="files/习概/习概_模拟卷五.pdf">习概卷五</a>
+    <a href="files/毛概/毛概_模拟卷四.pdf">毛概卷四</a>
+    <a href="files/毛概/毛概_模拟卷五.pdf">毛概卷五</a>
+  </div>
+  <details><summary>展开：主观题答题模板与给分点</summary>
+    <div class="grid" style="margin-top:10px">
+      <div class="pane"><h3>习概</h3>
+        <p><span class="k">简答 4×8</span>①②③④ 四条，每条「要点名＋一句解释」；写要点名 1 分，补解释才给第 2 分。</p>
+        <p><span class="k">论述 14</span>是什么（首段定性）—为什么（2~3 条理由）—怎么做（2~3 条举措）。只写前两段最多 9 分。</p>
+        <p><span class="k">材料 2×14</span>亮观点 → 教材原理 → 摘材料原话（有数字写数字）→ 结论句。只抄材料不给分。</p>
+      </div>
+      <div class="pane"><h3>毛概</h3>
+        <p><span class="k">辨析 3×10</span>首句必须写 √ 或 ×（2 分），再两层理由：第一层概念是什么，第二层错在哪（偷换概念 / 以偏概全 / 混淆阶段 / 颠倒主次）。只写判断最多 2 分。</p>
+        <p><span class="k">论述 3选1·15</span>论点 4＋「第一/第二/第三」三条论据各 3＋结论 2。多答按第一题计分。</p>
+        <p><span class="k">材料 3问·25</span>依次 8 / 8 / 9 分：是什么（史实概念）→ 为什么（理论）→ 今天怎么办（现实启示）。最后一问最易超时丢分。</p>
+      </div>
+    </div>
+    <p style="margin-left:0;font-size:12px;color:var(--mid)">通用三条：分条标号；不确定的提法改写成教材原句，宁少勿错；时间不够先写要点名占满骨架。</p>
+  </details>
+</div>
+
+<h2>两科得分结构</h2>
+<table>
+<tr><th>科目</th><th>客观题</th><th>主观题</th><th>主攻方向</th></tr>
+<tr><td><b>习概</b></td><td>单选 20×1＋多选 10×2＝40 分</td><td>简答 4×8＋材料 2×14＝60 分</td><td>10 条硬指标＋现行表述；简答必写满 4 条</td></tr>
+<tr><td><b>毛概</b></td><td>单选 10×2＋多选 5×2＝30 分</td><td>辨析 3×10＋论述 15＋材料 25＝70 分</td><td>15 条高频考点＋辨析/论述/材料三套模板</td></tr>
+</table>
+<p class="note">主观题不是「写得多就得分」，是踩点给分。习概模块 1、2、3 占卷面约三分之一；毛概毛泽东思想部分（第一至四章）约 49%，邓小平理论 16%、新民主主义革命理论 15%。</p>
+
+<h2>考前避坑清单（逐条核对）</h2>
+<ul class="traps">
+  <li><input type="checkbox" id="t1"><span class="tag">习概</span><span><b>七组旧表述禁用：</b>八个明确→十个明确；全面建成小康社会→全面建设社会主义现代化国家；三大攻坚战（已收官，不作总括任务）→乡村振兴等分领域任务；四个全面首项改为现代化国家；两步走按 2020—2035 / 2035—本世纪中叶；四个自信并列不排序；「五大发展理念」统一写「新发展理念」。写左列直接判错。</span></li>
+  <li><input type="checkbox" id="t2"><span class="tag">习概</span><span><b>三个常见错抄：</b>民主政治「三者有机统一」＝党的领导、人民当家作主、依法治国；四个自信不分轻重先后；中国式现代化 9 条本质要求首条是坚持党的领导、5 个重大原则首条是党的全面领导。</span></li>
+  <li><input type="checkbox" id="t3"><span class="tag">毛概</span><span><b>范围别越界：</b>「五位一体」「四个全面」各领域、国防军队、外交、党建具体部署已划归习概，不写进毛概卷。习思想只讲到「历史地位」一层。</span></li>
+  <li><input type="checkbox" id="t4"><span class="tag">毛概</span><span><b>分值以 A 卷原件为准：</b>辨析 30 分、论述 15 分。校内流传的《千叮咛万嘱咐》写辨析 20 分、论述 30 分，与原件冲突；原配答案单选第 4、5、9 题及辨析第 1 题理由有误，本资料已重写。</span></li>
+  <li><input type="checkbox" id="t5"><span class="tag">通用</span><span><b>时间分配：</b>习概客观 35 分钟 / 简答 30 / 材料 45 / 查 10；毛概客观 20 / 辨析 30 / 论述 25 / 材料 35 / 查 10。先保证最后一问问句「今天怎么办」写完。</span></li>
+</ul>
+
+<footer>
+  <span>进度自动保存在本机浏览器 · 与老师复习提纲冲突时以提纲为准</span>
+  <span><button id="clear" class="ghost">清空进度</button></span>
+</footer>
+
+</div>
+<script>
+(function(){
+  var KEY='bfu_rush_progress_v1';
+  var boxes=Array.prototype.slice.call(document.querySelectorAll('input[type=checkbox]'));
+  var segs=Array.prototype.slice.call(document.querySelectorAll('.seg button'));
+  var clock=document.getElementById('clock'),tlabel=document.getElementById('tlabel');
+  var startBtn=document.getElementById('start'),resetBtn=document.getElementById('reset');
+  var state={total:2700,left:2700,run:false,end:0,seg:0};
+  try{var saved=JSON.parse(localStorage.getItem(KEY)||'{}');if(saved&&saved.checks)state.checks=saved.checks;}catch(e){}
+  state.checks=state.checks||{};
+
+  function save(){try{localStorage.setItem(KEY,JSON.stringify({checks:state.checks}))}catch(e){}}
+  function prog(){
+    var n=0;
+    boxes.forEach(function(b){state.checks[b.id]=b.checked;if(b.checked)n++});
+    var step=b.closest('.step');if(step)step.classList.toggle('done',b.checked);
+    document.getElementById('bar').style.width=(n/boxes.length*100)+'%';
+    document.getElementById('pct').textContent=n+' / '+boxes.length+' 已完成';
+    save();
+  }
+  boxes.forEach(function(b){
+    if(state.checks[b.id])b.checked=true;
+    if(b.checked){var s=b.closest('.step');if(s)s.classList.add('done')}
+    b.addEventListener('change',prog);
+  });
+  prog();
+
+  function fmt(s){s=Math.max(0,Math.ceil(s));var m=Math.floor(s/60),x=s%60;return (m<10?'0':'')+m+':'+(x<10?'0':'')+x}
+  function render(){clock.textContent=fmt(state.left);startBtn.textContent=state.run?'暂停':'开始'}
+  var tick=setInterval(function(){
+    if(state.run){state.left=Math.max(0,Math.round((state.end-Date.now())/1000));if(state.left<=0){state.run=false;tlabel.textContent='本段结束，进入下一步'}}
+    render();
+  },250);
+  function setSeg(i){
+    state.seg=i;var sec=Number(segs[i].getAttribute('data-sec'));
+    state.total=sec;state.left=sec;state.run=false;
+    tlabel.textContent=['① 速记打底 · 10 分钟','② 背硬清单 · 10 分钟','③ 刷题扫盲 · 15 分钟','④ 默写限时 · 10 分钟'][i];
+    segs.forEach(function(b,j){b.classList.toggle('on',j===i)});
+    render();
+  }
+  segs.forEach(function(b,i){b.addEventListener('click',function(){setSeg(i)})});
+  startBtn.addEventListener('click',function(){
+    if(state.run){state.run=false;state.left=Math.max(0,Math.round((state.end-Date.now())/1000))}
+    else{if(state.left<=0)state.left=state.total;state.end=Date.now()+state.left*1000;state.run=true}
+    render();
+  });
+  resetBtn.addEventListener('click',function(){setSeg(state.seg)});
+  document.getElementById('clear').addEventListener('click',function(){
+    state.checks={};boxes.forEach(function(b){b.checked=false;var s=b.closest('.step');if(s)s.classList.remove('done')});save();prog();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
