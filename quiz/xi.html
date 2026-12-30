@@ -190,6 +190,40 @@ hr.hair{border:0;border-top:1px solid var(--hair);margin:20px 0}
   .typeline{gap:7px 12px}
 }
 
+/* ---------- 冲刺模块 ---------- */
+.paperbox{border:1px solid var(--ink);padding:16px 18px;margin:22px 0 24px}
+.paperhd{font-family:var(--serif);font-size:16px;font-weight:600;border-bottom:1px solid var(--hair);padding-bottom:8px;margin-bottom:10px}
+.paperlines div{font-size:14px;padding:3px 0;font-family:var(--mono)}
+.rtimer{border:1px solid var(--ink);padding:14px 18px;margin:20px 0 6px}
+.rclock{font-family:var(--mono);font-size:38px;line-height:1.2}
+.rseg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.rseg .solid{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.rstep{border:1px solid var(--hair);padding:13px 16px;margin-bottom:10px}
+.rcheck{display:flex;align-items:baseline;gap:10px;cursor:pointer;font-family:var(--serif);font-size:16px}
+.rcheck input,.rpt input,.rtrap input{accent-color:var(--ink);cursor:pointer;flex:none}
+.rlinks{display:flex;flex-wrap:wrap;gap:8px}
+.rpointshd{display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:var(--mono);font-size:12px;color:var(--mid)}
+.rushpage details{border-top:1px solid var(--hair);padding:8px 0}
+.rushpage summary{cursor:pointer;font-family:var(--serif);font-size:15px;list-style:none}
+.rushpage summary::-webkit-details-marker{display:none}
+.rushpage summary:before{content:"\25B8 ";font-family:var(--mono)}
+.rushpage details[open] summary:before{content:"\25BE "}
+.rpt{display:flex;gap:9px;align-items:flex-start;padding:5px 0;font-size:13.5px;line-height:1.65;border-bottom:1px dotted var(--hair);cursor:pointer}
+.rpt:last-child{border-bottom:0}
+.rpt input{margin:4px 0 0}
+.rlv{font-family:var(--mono);font-size:10px;border:1px solid var(--ink);padding:0 4px;line-height:1.7;flex:none}
+.rlv.lvⅡ{border-color:var(--mid);color:var(--mid)}
+.rlv.lvⅢ{border-style:dashed;color:var(--mid)}
+.rpt input:checked + .rlv + span{text-decoration:line-through;color:var(--mid)}
+.rtpl{border:1px solid var(--hair);padding:14px 16px;margin-bottom:12px;font-size:14px}
+.rtpl p{margin:8px 0}
+.rkp{font-family:var(--mono);font-size:11px;border:1px solid var(--ink);padding:1px 6px;margin-right:8px;white-space:nowrap}
+.rtrap{display:flex;gap:10px;align-items:flex-start;border-top:1px solid var(--hair);padding:11px 0;font-size:13.5px;line-height:1.7;cursor:pointer}
+.rtrap input{margin:4px 0 0}
+.rtag{font-family:var(--mono);font-size:10px;border:1px solid var(--ink);padding:1px 5px;white-space:nowrap;flex:none}
+.rushbar{border:1px solid var(--ink);padding:11px 16px;margin:0 0 26px;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.rushbar b{font-family:var(--serif);font-size:14px}
+
 .home-link{font-family:var(--mono);font-size:11px;letter-spacing:.08em;
   text-decoration:none;color:var(--mid);border:1px solid var(--line);
   padding:5px 9px;margin-right:16px;white-space:nowrap}
@@ -205,7 +239,7 @@ hr.hair{border:0;border-top:1px solid var(--hair);margin:20px 0}
   <div class="wrap topin">
     <a class="home-link" href="../index.html">资料下载</a><a class="home-link" href="stem.html">理工科题库</a><a class="home-link" href="../ebbinghaus/index.html">艾宾浩斯复习</a><a class="brand" href="#/">习概<span>刷题</span></a>
     <nav class="tabs">
-      <a href="#/" data-tab="ch">章节</a>
+      <a href="#/" data-tab="ch">章节</a><a href="#/rush" data-tab="rush">冲刺</a>
       <a href="#/wrong" data-tab="wrong">错题</a>
       <a href="#/stats" data-tab="stats">统计</a>
     </nav>
@@ -1225,6 +1259,136 @@ R(17,"c","结合材料，说明为什么「三不腐」必须一体推进，而�
 
 </script>
 <script>
+window.RUSH={"key":"xi","paperTitle":"官方答题纸 · 2026 秋真实卷面（100 分 / 闭卷）","paper":["一、单选 20 题 × 1＝20 分","二、多选 5 题 × 2＝10 分","三、简答 4 题 × 5＝20 分","四、论述 2 题 × 10＝20 分【3 选 2，答题前必须写明选答题号】","五、材料 2 题 × 15＝30 分"],"paperNote":"客观题涂卡铅笔填涂，主观题黑笔作答、勿超出作答框；在试卷/草稿纸答题无效。以老师 2026 秋要点为准，旧讲义与模拟卷仅作补充练习。","paperLinks":[{"t":"官方答题纸 PDF","h":"../files/习概/习概_2026秋答题纸.pdf"},{"t":"老师《各章知识要点》DOCX","h":"../files/习概/习概_2026秋各章知识要点.docx"}],"segs":[600,600,900,600],"segNames":["速记打底","背分层考点","刷题扫盲","默写限时"],"steps":[{"t":"① 速记打底","m":"10 分钟","d":"打开速记页，记住 17 章骨架与现行提法，不背细节。","links":[{"t":"习概速记","h":"../files/快速复习/习概_快速复习速记.html"},{"t":"毛概速记","h":"../files/快速复习/毛概_快速复习速记.html"}]},{"t":"② 背分层考点","m":"10 分钟","d":"先过老师 168 条要点中的 Ⅰ 类 106 条（对应客观题与简答），再背 Ⅱ/Ⅲ 类；用艾宾浩斯今日队列滚动。","links":[{"t":"艾宾浩斯今日队列","h":"../ebbinghaus/index.html"}]},{"t":"③ 刷题扫盲","m":"15 分钟","d":"本站只刷单选、多选、判断，各约 30 题；错题点「重练这道 + 同类 5 题」，回对应章节看例题。","links":[{"t":"去章节练习","h":"#/"},{"t":"去错题本","h":"#/wrong"}]},{"t":"④ 默写限时","m":"10 分钟 / 考前整套","d":"照下方模板默写 2 道简答 + 1 道论述（3 选 2，先写题号）+ 1 道材料，再限时闭卷完成模拟卷四、五。","links":[{"t":"模拟卷四","h":"../files/习概/习概_模拟卷四.pdf"},{"t":"模拟卷五","h":"../files/习概/习概_模拟卷五.pdf"}]}],"pointsTitle":"老师 2026 秋知识要点 · 168 条","pointsNote":"Ⅰ＝记忆与理解（必背，对应客观题/简答） · Ⅱ＝应用与分析（简答/论述） · Ⅲ＝综合与评价（论述/材料）。按章展开逐条勾选，进度存本机。","points":[{"ch":"导论","items":[{"lv":"Ⅰ","t":"“两个大局”的内涵。"},{"lv":"Ⅰ","t":"习近平新时代中国特色社会主义思想是党和人民实践经验和集体智慧的结晶。"},{"lv":"Ⅰ","t":"“两个结合”的内涵。"},{"lv":"Ⅰ","t":"习近平新时代中国特色社会主义思想回答的重大时代课题。"},{"lv":"Ⅰ","t":"习近平新时代中国特色社会主义思想的主要内容的概括。"},{"lv":"Ⅰ","t":"“十个明确”的主要内容。"},{"lv":"Ⅰ","t":"习近平新时代中国特色社会主义思想的世界观和方法论的内容。"},{"lv":"Ⅰ","t":"“两个确立”的内涵。"},{"lv":"Ⅱ","t":"习近平新时代中国特色社会主义思想创立的时代背景。"}]},{"ch":"第一章 新时代坚持和发展中国特色社会主义","items":[{"lv":"Ⅰ","t":"“四个自信”的内涵。"},{"lv":"Ⅰ","t":"新时代是我国发展新的历史方位。"},{"lv":"Ⅰ","t":"中国特色社会主义新时代的内涵。"},{"lv":"Ⅰ","t":"中国特色社会主义进入新时代的意义。"},{"lv":"Ⅰ","t":"新时代社会主要矛盾的内涵。"},{"lv":"Ⅰ","t":"“五位一体”总体布局和“四个全面”战略布局的内涵。"},{"lv":"Ⅱ","t":"理解中国特色社会主义是社会主义而不是其他什么主义。"},{"lv":"Ⅱ","t":"为什么要坚定“四个自信”？"},{"lv":"Ⅱ","t":"新时代坚持和发展中国特色社会主义如何一以贯之？"},{"lv":"Ⅲ","t":"为什么说“新时代我国社会主要矛盾的变化是在社会主义初级阶段中发生的变化，没有改变对我国社会主义所处历史阶段的判断。”"},{"lv":"Ⅲ","t":"为什么说“中国共产党为什么能，中国特色社会主义为什么好，归根到底是马克思主义行，是中国化时代化的马克思主义行”？"}]},{"ch":"第二章 以中国式现代化全面推进中华民族伟大复兴","items":[{"lv":"Ⅰ","t":"中国梦的内涵。"},{"lv":"Ⅰ","t":"全面建成小康社会的“全面”的内涵。"},{"lv":"Ⅰ","t":"全面建成社会主义现代化强国战略两步走的内容。"},{"lv":"Ⅰ","t":"中国式现代化是中国共产党领导的社会主义现代化。"},{"lv":"Ⅰ","t":"中国式现代化的中国特色。"},{"lv":"Ⅰ","t":"中国式现代化的本质要求。"},{"lv":"Ⅰ","t":"推进中国式现代化的重大原则。"},{"lv":"Ⅱ","t":"中国共产党领导中国人民探索中国式现代化的历程。"},{"lv":"Ⅱ","t":"推进中国式现代化需要正确处理的重大关系。"},{"lv":"Ⅲ","t":"如何理解中国式现代化创造了人类文明新形态。"},{"lv":"Ⅲ","t":"比较分析中国式现代化和西方式现代化。"}]},{"ch":"第三章 坚持党的全面领导","items":[{"lv":"Ⅰ","t":"中国特色社会主义最本质的特征。"},{"lv":"Ⅰ","t":"中国特色社会主义制度的最大优势。"},{"lv":"Ⅰ","t":"中国最高政治领导力量。"},{"lv":"Ⅰ","t":"中国最高政治原则。"},{"lv":"Ⅰ","t":"“党的领导是全面的、系统的、整体的”的具体体现。"},{"lv":"Ⅰ","t":"“两个维护”的内涵。"},{"lv":"Ⅱ","t":"如何理解“党的领导是全面的、系统的、整体的但不是包揽包办一切”？"},{"lv":"Ⅱ","t":"为什么说中国共产党领导是中国特色社会主义最本质的特征。"}]},{"ch":"第四章 坚持以人民为中心","items":[{"lv":"Ⅰ","t":"新时代坚持和发展中国特色社会主义的根本立场。"},{"lv":"Ⅰ","t":"党的工作的最高裁决者和最终评判者。"},{"lv":"Ⅰ","t":"共同富裕是中国特色社会主义的本质要求，是中国式现代化的重要特征。"},{"lv":"Ⅰ","t":"共同富裕的内涵。"},{"lv":"Ⅰ","t":"共同富裕的原则。"},{"lv":"Ⅱ","t":"理解“党从来不代表任何利益集团、任何权势团体、任何特权阶层的利益”。"},{"lv":"Ⅱ","t":"为什么要坚持人民至上"},{"lv":"Ⅲ","t":"联系实际谈谈推进共同富裕的思路。"}]},{"ch":"第五章 全面深化改革开放","items":[{"lv":"Ⅰ","t":"改革开放是坚持和发展中国特色社会主义的必由之路。"},{"lv":"Ⅰ","t":"“三个进一步解放”的内容。"},{"lv":"Ⅰ","t":"坚持全面深化改革总目标的内容。"},{"lv":"Ⅰ","t":"国家治理体系的内涵。"},{"lv":"Ⅰ","t":"国家治理能力的内涵。"},{"lv":"Ⅱ","t":"全面深化改革开放的方法论"},{"lv":"Ⅱ","t":"为什么说“改革开放只有进行时，没有完成时”？"},{"lv":"Ⅱ","t":"如何理解“中国开放的大门只会越来越大”？"}]},{"ch":"第六章 推动高质量发展","items":[{"lv":"Ⅰ","t":"经济发展新常态的主要特征（速度、发展方式、经济结构、发展动力、经济社会发展）；"},{"lv":"Ⅰ","t":"新发展阶段的科学内涵；"},{"lv":"Ⅰ","t":"新发展理念的科学内涵和要解决的问题；"},{"lv":"Ⅰ","t":"社会主义基本经济制度的内容（所有制、分配和社会主义市场经济体制）；"},{"lv":"Ⅰ","t":"“两个毫不动摇”的科学内涵（公有制和非公有制经济的内容）；"},{"lv":"Ⅰ","t":"按劳分配为主体，多种分配方式并存，参与分配的生产要素；"},{"lv":"Ⅰ","t":"构建高水平社会主义市场经济体制的关键；"},{"lv":"Ⅰ","t":"新发展格局的科学内涵；"},{"lv":"Ⅰ","t":"构建新发展格局的途径"},{"lv":"Ⅰ","t":"建设现代化经济体系的内容；"},{"lv":"Ⅰ","t":"现代化产业体系的主要产业；"},{"lv":"Ⅰ","t":"全面推进乡村振兴的总目标、总方针、总要求和制度保障。"},{"lv":"Ⅱ","t":"如何理解贯彻新发展理念是关系我国发展全局的一场深刻变革；"},{"lv":"Ⅱ","t":"联系实际谈谈，构建高水平社会主义市场经济体制，如何处理政府与市场之间的关系？"},{"lv":"Ⅱ","t":"为什么构建新发展格局是把握未来发展主动权的战略部署？"},{"lv":"Ⅲ","t":"如何理解乡村振兴在推动高质量发展中的地位和作用？"},{"lv":"Ⅲ","t":"联系实际谈谈如何推动高质量发展？"}]},{"ch":"第七章 社会主义现代化建设的教育、科技、人才战略","items":[{"lv":"Ⅰ","t":"什么是全面建设社会主义现代化国家的基础性、战略性支撑。"},{"lv":"Ⅰ","t":"科教兴国战略、人才强国战略、创新驱动发展战略的内涵。"},{"lv":"Ⅰ","t":"教育的根本问题。"},{"lv":"Ⅰ","t":"教育的根本任务。"},{"lv":"Ⅱ","t":"为什么要实现高水平科技自立自强？"},{"lv":"Ⅱ","t":"怎样建设人才强国？"}]},{"ch":"第八章 发展全过程人民民主","items":[{"lv":"Ⅰ","t":"社会主义民主政治的本质属性。"},{"lv":"Ⅰ","t":"全过程人民民主的内涵与特点（四个相统一，三全，三最）。"},{"lv":"Ⅰ","t":"中国特色社会主义政治制度的制度体系的内容。"},{"lv":"Ⅰ","t":"社会主义协商民主的内涵。"},{"lv":"Ⅰ","t":"新时代爱国统一战线的内涵。"},{"lv":"Ⅱ","t":"如何理解人民民主是社会主义的生命？"},{"lv":"Ⅱ","t":"如何坚持走中国特色社会主义政治发展道路？"},{"lv":"Ⅱ","t":"如何理解党的领导、人民当家作主和依法治国的有机联系？"},{"lv":"Ⅲ","t":"联系实际谈谈如何推进基层全过程人民民主？"}]},{"ch":"第九章 全面依法治国","items":[{"lv":"Ⅰ","t":"全面依法治国的总目标和必须坚持的5个原则；"},{"lv":"Ⅰ","t":"全面依法治国必须处理的重大关系；"},{"lv":"Ⅰ","t":"全面推进依法治国的总抓手；"},{"lv":"Ⅰ","t":"中国特色社会主义法治体系的主要内容。"},{"lv":"Ⅱ","t":"如何建设更高水平的法治中国？"}]},{"ch":"第十章  建设社会主义文化强国","items":[{"lv":"Ⅰ","t":"坚定文化自信的内涵；"},{"lv":"Ⅰ","t":"“二为”方向；"},{"lv":"Ⅰ","t":"“双百”方针；"},{"lv":"Ⅰ","t":"社会主义核心价值观的内容；"},{"lv":"Ⅰ","t":"伟大的建党精神的内涵；"},{"lv":"Ⅰ","t":"中华文明的突出特性；"},{"lv":"Ⅰ","t":"创造新转化、创新性发展的内涵；"},{"lv":"Ⅰ","t":"文化事业与文化产业的区别。"},{"lv":"Ⅱ","t":"如何理解文化繁荣兴盛是实现中华民族伟大复兴的必然要求？"},{"lv":"Ⅱ","t":"如何建设具有强大凝聚力和引领力的社会主义意识形态？"},{"lv":"Ⅱ","t":"如何理解以伟大建党精神为源头的中国共产党人精神谱系是中华民族的宝贵财富？"},{"lv":"Ⅱ","t":"如何铸就社会主义文化新辉煌？"},{"lv":"Ⅲ","t":"联系实际谈谈如何建设社会主义文化强国？"},{"lv":"Ⅲ","t":"如何弘扬社会主义核心价值观，对传统文化进行创造新转化、创新性发展？"}]},{"ch":"第十一章 以保障和改善民生为重点加强社会建设","items":[{"lv":"Ⅰ","t":"精准扶贫“六个精准”的内涵；"},{"lv":"Ⅰ","t":"“五个一批”的内涵；"},{"lv":"Ⅰ","t":"“两不愁三保障”的内涵；"},{"lv":"Ⅰ","t":"第一次分配、再次分配、第三次分配的内涵；"},{"lv":"Ⅰ","t":"社会保障体系的内涵；"},{"lv":"Ⅰ","t":"加强和创新社会治理的内涵；"},{"lv":"Ⅰ","t":"社会治理的“四个治理”；"},{"lv":"Ⅰ","t":"社会治理的“四化”；"},{"lv":"Ⅰ","t":"社会治理体系的内容；"},{"lv":"Ⅰ","t":"共建共治共享社会治理理念的内涵。"},{"lv":"Ⅱ","t":"如何理解让人民幸福是“国之大者”？"},{"lv":"Ⅱ","t":"如何理解民生与发展的关系？"},{"lv":"Ⅱ","t":"如何提高人民生活品质？"},{"lv":"Ⅲ","t":"如何在共建共治共享中推进社会治理现代化？"}]},{"ch":"第十二章 建设社会主义生态文明","items":[{"lv":"Ⅰ","t":"生态文明建设要解决的问题：人与自然关系的问题；"},{"lv":"Ⅰ","t":"“绿水青山就是金山银山”处理的关系"},{"lv":"Ⅰ","t":"碳达峰碳中和的内涵；"},{"lv":"Ⅰ","t":"建设美丽中国的主要任务；"},{"lv":"Ⅰ","t":"共同担有区别责任的内涵。"},{"lv":"Ⅱ","t":"如何理解绿水青山就是金山银山，请举例说明？"},{"lv":"Ⅱ","t":"如何理解“生态兴则文明兴”？"},{"lv":"Ⅱ","t":"如何共谋全球生态文明建设之路？"},{"lv":"Ⅲ","t":"请结合实际谈谈大学生如何为生态文明建设做出自己的贡献。"}]},{"ch":"第十三章 维护和塑造国家安全","items":[{"lv":"Ⅰ","t":"什么是国家安全？"},{"lv":"Ⅰ","t":"总体国家安全观的关键。"},{"lv":"Ⅰ","t":"总体国家安全观的主要内容。"},{"lv":"Ⅰ","t":"政治安全的内容。"},{"lv":"Ⅱ","t":"如何理解总体国家安全观的“总体”二字。"},{"lv":"Ⅱ","t":"为什么说统筹发展和安全是我们党治国理政的一个重大原则。"},{"lv":"Ⅱ","t":"为什么要把维护政治安全放在维护国家安全的首要位置。"},{"lv":"Ⅲ","t":"举例说明如何理解国家安全是民族复兴的根基。"},{"lv":"Ⅲ","t":"结合所学知识阐述在新时代我们该怎样贯彻落实“总体国家安全观”。"}]},{"ch":"第十四章 建设巩固国防和强大人民军队","items":[{"lv":"Ⅰ","t":"建设巩固国防和强大人民军队的重大意义。"},{"lv":"Ⅰ","t":"新时代人民军队的使命任务。"},{"lv":"Ⅰ","t":"强军目标的科学内涵。"},{"lv":"Ⅱ","t":"为什么必须坚持党对人民军队的绝对领导？"},{"lv":"Ⅱ","t":"如何理解改革是决定人民军队发展壮大、制胜未来的关键一招？"},{"lv":"Ⅲ","t":"结合所学知识谈谈你对“能战方能止战”的理解。"}]},{"ch":"第十五章 坚持“一国两制”和推进祖国完全统一","items":[{"lv":"Ⅰ","t":"“一国两制”的根本宗旨。"},{"lv":"Ⅰ","t":"解决台湾问题的总体方略（根本保证、历史方位、战略思路、大政方针、政治基础实践路径）。"},{"lv":"Ⅱ","t":"如何准确把握“一国”和“两制”的关系？"},{"lv":"Ⅱ","t":"支持香港、澳门融入国家发展大局的重要举措。"},{"lv":"Ⅲ","t":"为什么说“一国两制”是香港和澳门治理的最佳制度？"},{"lv":"Ⅲ","t":"如何理解香港、澳门与祖国内地同发展、共繁荣的道路必将越走越宽广？"}]},{"ch":"第十六章 中国特色大国外交和推动构建人类命运共同体","items":[{"lv":"Ⅰ","t":"百年未有之大变局的内涵。"},{"lv":"Ⅰ","t":"人类命运共同体的内涵。"},{"lv":"Ⅰ","t":"构建新型大国关系的原则。"},{"lv":"Ⅰ","t":"全人类共同价值的内涵。"},{"lv":"Ⅰ","t":"“一带一路”倡议的核心内涵。"},{"lv":"Ⅱ","t":"为什么说当今世界百年未有之大变局在加速演进？"},{"lv":"Ⅱ","t":"为什么说构建人类命运共同体是世界各国人民前途所在？"}]},{"ch":"第十七章 全面从严治党","items":[{"lv":"Ⅰ","t":"全面从严治党的核心、基础、关键、要害。"},{"lv":"Ⅰ","t":"全面从严治党的经验。"},{"lv":"Ⅰ","t":"政治建设的首要任务。"},{"lv":"Ⅰ","t":"党的领导干部政治要求。"},{"lv":"Ⅰ","t":"纠治“四风”的内容。"},{"lv":"Ⅰ","t":"大党独有难题的内涵。"},{"lv":"Ⅰ","t":"跳出历史周期率的两个答案。"},{"lv":"Ⅱ","t":"为什么要把党的政治建设摆在首位？"},{"lv":"Ⅱ","t":"如何理解全面从严治党的“全面”？"},{"lv":"Ⅲ","t":"用所学知识阐述如何补足共产党人精神上的钙？"},{"lv":"Ⅲ","t":"结合所学知识谈谈党的自我革命何以成为跳出历史周期率的第二个答案？"}]}],"templatesTitle":"主观题模板与给分点（官方分值）","templates":[{"name":"习概","lines":[{"k":"简答 4×5","t":"①②③④ 四条，要点名＋一句解释；按 Ⅰ 类要点给分，写满 4 条。"},{"k":"论述 3选2·2×10","t":"答题前先写明选答题号；是什么（首段定性）—为什么（2~3 条）—怎么做（2~3 条）。"},{"k":"材料 2×15","t":"亮观点 → 教材原理 → 摘材料原话（有数字写数字）→ 结论句；按 Ⅱ/Ⅲ 类能力层展开。"},{"k":"通用","t":"分条标号；不确定提法改写成教材原句，宁少勿错；时间不够先写要点名占满骨架。"}]}],"traps":[{"tag":"习概","t":"<b>以老师 2026 秋要点为准：</b>要点第二章Ⅰ类仍考「全面建成小康社会的'全面'的内涵」，属历史成就表述，不要按旧讲义一律回避；现行任务与两步走（2020—2035 / 2035—本世纪中叶）分开写。"},{"tag":"习概","t":"<b>易错表述：</b>八个明确→十个明确；民主政治「三者有机统一」＝党的领导、人民当家作主、依法治国；中国式现代化 9 条本质要求首条是坚持党的领导、5 个重大原则首条是党的全面领导；四个自信并列不排序。"},{"tag":"习概","t":"<b>论述题先写题号：</b>3 选 2，卷首写明选答题号；只答 1 题按 10 分计，多答以所写题号为准。"},{"tag":"时间","t":"客观 25 分钟 / 简答 25 / 论述 30 / 材料 30 / 查 10。先保证材料最后一问写完。"}]};
+
+</script>
+<script>
+/* 冲刺模块渲染：官方卷面、45 分钟分段计时、分层考点勾选、模板与避坑 */
+(function () {
+"use strict";
+var R = window.RUSH;
+if (!R) return;
+var KEY = R.key + ".rush.v1";
+var TOTAL_PTS = R.points.reduce(function (a, c) { return a + c.items.length; }, 0);
+function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function load() { try { var x = JSON.parse(localStorage.getItem(KEY) || "{}"); return { checks: x.checks || {}, seg: x.seg || 0 }; } catch (e) { return { checks: {}, seg: 0 }; } }
+function save(st) { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+function fmtSec(s) { s = Math.max(0, Math.ceil(s)); var m = Math.floor(s / 60), x = s % 60; return (m < 10 ? "0" : "") + m + ":" + (x < 10 ? "0" : "") + x; }
+function links(list) { return (list || []).map(function (a) { return '<a class="btn ghost sm" href="' + esc(a.h) + '">' + esc(a.t) + " →</a>"; }).join(""); }
+
+window.renderRushPage = function (app, tabFn) {
+  tabFn("rush");
+  if (window.__rushTimer) { clearInterval(window.__rushTimer); window.__rushTimer = null; }
+  var st = load(), h = '<section class="page rushpage" id="rushpage">';
+  h += '<div class="kicker">考前冲刺 · 本机保存进度</div><h1>' + esc(R.paperTitle.split("（")[0]) + "，按这个打。</h1>";
+  h += '<p class="lede">四步推进，不翻整本教材。计时、考点勾选与避坑核对均保存在本机浏览器。</p>';
+
+  h += '<div class="paperbox"><div class="paperhd">' + esc(R.paperTitle) + '</div><div class="paperlines">';
+  R.paper.forEach(function (line) { h += "<div>" + esc(line) + "</div>"; });
+  h += '</div><p class="small" style="margin-top:10px">' + esc(R.paperNote) + "</p>";
+  if (R.paperLinks && R.paperLinks.length) {
+    h += '<div class="acts" style="margin-top:10px">' + links(R.paperLinks) + "</div>";
+  }
+  h += "</div>";
+
+  h += '<div class="rtimer"><div class="rclock" id="rclock">45:00</div><div class="rseg" id="rseg">';
+  R.segs.forEach(function (sec, i) {
+    h += '<button class="btn ghost sm' + (i === st.seg ? " solid" : "") + '" data-seg="' + i + '">' + esc(R.segNames[i]) + " " + Math.round(sec / 60) + "分</button>";
+  });
+  h += '</div><div class="acts" style="margin-top:10px"><button class="btn solid sm" id="rstart">开始</button><button class="btn ghost sm" id="rreset">重置本段</button><span class="small" id="rlabel"></span></div></div>';
+
+  h += "<h2>四步推进</h2>";
+  R.steps.forEach(function (s, i) {
+    var k = "s" + (i + 1);
+    h += '<div class="rstep"><label class="rcheck"><input type="checkbox" data-k="' + k + '"' + (st.checks[k] ? " checked" : "") + "><b>" + esc(s.t) + '</b> <span class="small">' + esc(s.m) + "</span></label>";
+    h += '<p class="small" style="margin:6px 0 8px 26px">' + esc(s.d) + '</p><div class="rlinks" style="margin-left:26px">' + links(s.links) + "</div></div>";
+  });
+
+  h += "<h2>" + esc(R.pointsTitle) + '</h2><div class="rpointshd"><span id="rptprog"></span><button class="btn ghost sm" id="rclear">清空冲刺进度</button></div>';
+  h += '<p class="small">' + esc(R.pointsNote) + "</p>";
+  var n = 0;
+  R.points.forEach(function (grp) {
+    var cnt = { "Ⅰ": 0, "Ⅱ": 0, "Ⅲ": 0 };
+    var rows = [];
+    grp.items.forEach(function (it) {
+      n++; cnt[it.lv] = (cnt[it.lv] || 0) + 1;
+      var k = "P" + ("0000" + n).slice(-4);
+      rows.push('<label class="rpt"><input type="checkbox" data-k="' + k + '"' + (st.checks[k] ? " checked" : "") + '><span class="rlv lv' + it.lv + '">' + esc(it.lv) + '</span><span>' + esc(it.t) + "</span></label>");
+    });
+    h += "<details><summary>" + esc(grp.ch) + " · " + grp.items.length + " 条（Ⅰ " + cnt["Ⅰ"] + " / Ⅱ " + cnt["Ⅱ"] + " / Ⅲ " + cnt["Ⅲ"] + "）</summary>" + rows.join("") + "</details>";
+  });
+
+  h += "<h2>" + esc(R.templatesTitle) + "</h2>";
+  R.templates.forEach(function (tpl) {
+    h += '<div class="rtpl"><h3>' + esc(tpl.name) + "</h3>";
+    tpl.lines.forEach(function (ln) { h += '<p><span class="rkp">' + esc(ln.k) + "</span>" + esc(ln.t) + "</p>"; });
+    h += "</div>";
+  });
+
+  h += "<h2>避坑与时间分配</h2>";
+  R.traps.forEach(function (tp, i) {
+    var k = "t" + (i + 1);
+    h += '<label class="rtrap"><input type="checkbox" data-k="' + k + '"' + (st.checks[k] ? " checked" : "") + '><span class="rtag">' + esc(tp.tag) + "</span><span>" + tp.t + "</span></label>";
+  });
+  h += '<p class="small" style="margin-top:18px">进度独立存于本科刷题站；换浏览器或清缓存会清零。</p></section>';
+  app.innerHTML = h;
+
+  var timer = { total: R.segs[st.seg], left: R.segs[st.seg], run: false, end: 0, seg: st.seg };
+  var clockEl = document.getElementById("rclock");
+  var startEl = document.getElementById("rstart");
+  var labelEl = document.getElementById("rlabel");
+  function label() { labelEl.textContent = "本段：" + R.segNames[timer.seg] + " · " + Math.round(timer.total / 60) + " 分钟"; }
+  function renderClock() { clockEl.textContent = fmtSec(timer.left); startEl.textContent = timer.run ? "暂停" : "开始"; }
+  function prog() {
+    var pc = 0, tc = 0, all = app.querySelectorAll('input[type="checkbox"]');
+    for (var i = 0; i < all.length; i++) {
+      var b = all[i], k = b.getAttribute("data-k");
+      st.checks[k] = b.checked;
+      if (/^P\d+$/.test(k)) { if (b.checked) tc++; }
+      else if (b.checked) pc++;
+    }
+    document.getElementById("rptprog").textContent = "考点 " + tc + " / " + TOTAL_PTS + " · 流程与避坑 " + pc + " / " + (R.steps.length + R.traps.length);
+    save(st);
+  }
+  prog(); label(); renderClock();
+  timer.iv = setInterval(function () {
+    if (timer.run) {
+      timer.left = Math.max(0, Math.round((timer.end - Date.now()) / 1000));
+      if (timer.left <= 0) { timer.run = false; labelEl.textContent = "本段结束，进入下一步"; }
+    }
+    renderClock();
+  }, 250);
+  window.__rushTimer = timer.iv;
+
+  app.addEventListener("change", function (e) { if (e.target.matches && e.target.matches('input[type="checkbox"]')) prog(); });
+  app.addEventListener("click", function (e) {
+    var segBtn = e.target.closest && e.target.closest("[data-seg]");
+    if (segBtn && app.contains(segBtn)) {
+      timer.seg = +segBtn.getAttribute("data-seg"); st.seg = timer.seg; save(st);
+      timer.total = timer.left = R.segs[timer.seg]; timer.run = false;
+      var btns = app.querySelectorAll("[data-seg]");
+      for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("solid", i === timer.seg);
+      label(); renderClock(); return;
+    }
+    if (e.target.id === "rstart") {
+      if (timer.run) { timer.run = false; timer.left = Math.max(0, Math.round((timer.end - Date.now()) / 1000)); }
+      else { if (timer.left <= 0) timer.left = timer.total; timer.end = Date.now() + timer.left * 1000; timer.run = true; }
+      renderClock(); return;
+    }
+    if (e.target.id === "rreset") { timer.total = timer.left = R.segs[timer.seg]; timer.run = false; renderClock(); return; }
+    if (e.target.id === "rclear") {
+      if (!confirm("清空本科冲刺勾选进度？不可恢复。")) return;
+      st.checks = {}; save(st);
+      var cs = app.querySelectorAll('input[type="checkbox"]');
+      for (var j = 0; j < cs.length; j++) cs[j].checked = false;
+      prog(); return;
+    }
+  });
+};
+})();
+
+</script>
+<script>
 /* 黑白刷题引擎 v2：选择 / 判断 / 填空 / 排序 / 连线 / 主动回忆 / 材料分析 */
 (function () {
 "use strict";
@@ -1316,6 +1480,7 @@ function render() {
   if (p[0] === "drill" && p[1]) return renderDrill(p[1], qq);
   if (p[0] === "mix") return renderMix(qq);
   if (p[0] === "wrong") return renderWrong();
+  if (p[0] === "rush" && window.renderRushPage) return window.renderRushPage(app, tab);
   if (p[0] === "stats") return renderStats();
   location.hash = "#/";
 }
@@ -1327,6 +1492,7 @@ function renderHome() {
   h += "<h1>先回忆，再核对；错了换个题型继续问。</h1>";
   h += '<p class="lede">题量按章节权重分配，不再平均用力。选择、填空、排序、连线和主动回忆交叉出现；答错后推荐同考点不同题型，并把原题排到本轮末尾再见一次。</p></div>';
   h += '<div class="stats"><div><b>' + o.total + '</b><span>题目总数</span></div><div><b>' + o.mastered + '</b><span>已掌握</span></div><div><b>' + o.wrong + '</b><span>错过的题</span></div><div><b>' + (o.attempts ? o.acc + "%" : "—") + '</b><span>总正确率</span></div></div>';
+  if (window.RUSH) h += '<div class="rushbar"><span><b>' + esc(RUSH.paperTitle) + '</b></span><a class="btn solid sm" href="#/rush">进入冲刺 →</a></div>';
   h += '<div class="acts mixbar"><a class="btn solid" href="#/mix?n=30">按重点混合 30 题</a><a class="btn" href="#/mix?n=15&amp;active=1">记忆强化 15 题</a><span class="small">核心章节出现概率更高</span></div>';
   h += '<div class="typeline">' + Object.keys(TN).filter(function (t) { return types[t]; }).map(function (t) { return "<span>" + TN[t] + " " + types[t] + "</span>"; }).join("") + "</div>";
   h += "<h2>章节</h2><div class=\"list\">";

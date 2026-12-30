@@ -192,6 +192,40 @@ hr.hair{border:0;border-top:1px solid var(--hair);margin:20px 0}
 
 .home-link{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-decoration:none;color:var(--mid);border:1px solid var(--line);padding:5px 9px;margin-right:16px;white-space:nowrap}.home-link:hover{color:var(--ink);border-color:var(--ink)}@media(max-width:560px){.home-link{font-size:10px;margin-right:8px;padding:4px 6px}}
 
+/* ---------- 冲刺模块 ---------- */
+.paperbox{border:1px solid var(--ink);padding:16px 18px;margin:22px 0 24px}
+.paperhd{font-family:var(--serif);font-size:16px;font-weight:600;border-bottom:1px solid var(--hair);padding-bottom:8px;margin-bottom:10px}
+.paperlines div{font-size:14px;padding:3px 0;font-family:var(--mono)}
+.rtimer{border:1px solid var(--ink);padding:14px 18px;margin:20px 0 6px}
+.rclock{font-family:var(--mono);font-size:38px;line-height:1.2}
+.rseg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.rseg .solid{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.rstep{border:1px solid var(--hair);padding:13px 16px;margin-bottom:10px}
+.rcheck{display:flex;align-items:baseline;gap:10px;cursor:pointer;font-family:var(--serif);font-size:16px}
+.rcheck input,.rpt input,.rtrap input{accent-color:var(--ink);cursor:pointer;flex:none}
+.rlinks{display:flex;flex-wrap:wrap;gap:8px}
+.rpointshd{display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:var(--mono);font-size:12px;color:var(--mid)}
+.rushpage details{border-top:1px solid var(--hair);padding:8px 0}
+.rushpage summary{cursor:pointer;font-family:var(--serif);font-size:15px;list-style:none}
+.rushpage summary::-webkit-details-marker{display:none}
+.rushpage summary:before{content:"\25B8 ";font-family:var(--mono)}
+.rushpage details[open] summary:before{content:"\25BE "}
+.rpt{display:flex;gap:9px;align-items:flex-start;padding:5px 0;font-size:13.5px;line-height:1.65;border-bottom:1px dotted var(--hair);cursor:pointer}
+.rpt:last-child{border-bottom:0}
+.rpt input{margin:4px 0 0}
+.rlv{font-family:var(--mono);font-size:10px;border:1px solid var(--ink);padding:0 4px;line-height:1.7;flex:none}
+.rlv.lvⅡ{border-color:var(--mid);color:var(--mid)}
+.rlv.lvⅢ{border-style:dashed;color:var(--mid)}
+.rpt input:checked + .rlv + span{text-decoration:line-through;color:var(--mid)}
+.rtpl{border:1px solid var(--hair);padding:14px 16px;margin-bottom:12px;font-size:14px}
+.rtpl p{margin:8px 0}
+.rkp{font-family:var(--mono);font-size:11px;border:1px solid var(--ink);padding:1px 6px;margin-right:8px;white-space:nowrap}
+.rtrap{display:flex;gap:10px;align-items:flex-start;border-top:1px solid var(--hair);padding:11px 0;font-size:13.5px;line-height:1.7;cursor:pointer}
+.rtrap input{margin:4px 0 0}
+.rtag{font-family:var(--mono);font-size:10px;border:1px solid var(--ink);padding:1px 5px;white-space:nowrap;flex:none}
+.rushbar{border:1px solid var(--ink);padding:11px 16px;margin:0 0 26px;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.rushbar b{font-family:var(--serif);font-size:14px}
+
 .home-link{font-family:var(--mono);font-size:11px;letter-spacing:.08em;
   text-decoration:none;color:var(--mid);border:1px solid var(--line);
   padding:5px 9px;margin-right:16px;white-space:nowrap}
@@ -202,7 +236,7 @@ hr.hair{border:0;border-top:1px solid var(--hair);margin:20px 0}
 <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
 </head>
 <body>
-<header class="top"><div class="wrap topin"><a class="home-link" href="../index.html">资料下载</a><a class="home-link" href="stem.html">理工科题库</a><a class="home-link" href="../ebbinghaus/index.html">艾宾浩斯复习</a><a class="brand" href="#/">毛概<span>刷题</span></a><nav class="tabs"><a href="#/" data-tab="ch">章节</a><a href="#/wrong" data-tab="wrong">错题</a><a href="#/stats" data-tab="stats">统计</a></nav></div></header>
+<header class="top"><div class="wrap topin"><a class="home-link" href="../index.html">资料下载</a><a class="home-link" href="stem.html">理工科题库</a><a class="home-link" href="../ebbinghaus/index.html">艾宾浩斯复习</a><a class="brand" href="#/">毛概<span>刷题</span></a><nav class="tabs"><a href="#/" data-tab="ch">章节</a><a href="#/rush" data-tab="rush">冲刺</a><a href="#/wrong" data-tab="wrong">错题</a><a href="#/stats" data-tab="stats">统计</a></nav></div></header>
 <main id="app" class="wrap"></main>
 <footer class="wrap foot"><span id="footcount">毛概 · 记忆术 + 多题型</span><span>进度存在本机浏览器</span></footer>
 <script>
@@ -558,6 +592,136 @@ CH.forEach(function(c){
 
 </script>
 <script>
+window.RUSH={"key":"mao","paperTitle":"本校 A 卷原件真实卷面（100 分 / 闭卷 120 分钟）","paper":["一、单选 10 题 × 2＝20 分","二、多选 5 题 × 2＝10 分（错选少选均不得分）","三、辨析 3 题 × 10＝30 分（判断 2＋两层理由 8）","四、论述 3 选 1＝15 分（论点 4＋论据 9＋结论 2）","五、材料分析 3 问＝25 分（依次 8 / 8 / 9 分）"],"paperNote":"主观题占 70 分，踩点给分不按字数。毛概毛泽东思想部分（第一至四章）约 49%，邓小平理论 16%、新民主主义革命理论 15%。","paperLinks":[{"t":"毛概复习讲义","h":"../files/毛概/毛概_期末复习讲义.pdf"},{"t":"毛概速记","h":"../files/快速复习/毛概_快速复习速记.html"}],"segs":[600,600,900,600],"segNames":["速记打底","背高频考点","刷题扫盲","默写限时"],"steps":[{"t":"① 速记打底","m":"10 分钟","d":"打开速记页，记住导论＋8 章骨架、八章权重与三类主观题给分规则。","links":[{"t":"毛概速记","h":"../files/快速复习/毛概_快速复习速记.html"},{"t":"习概速记","h":"../files/快速复习/习概_快速复习速记.html"}]},{"t":"② 背高频考点","m":"10 分钟","d":"默写下方 15 条高频考点，重点：总路线五要素、三大纲领、三大法宝、一化三改、社会主义本质、科学发展观四要素。","links":[{"t":"艾宾浩斯今日队列","h":"../ebbinghaus/index.html"}]},{"t":"③ 刷题扫盲","m":"15 分钟","d":"本站只刷单选、多选、判断，各约 30 题；错题回讲义对应模块看例题。","links":[{"t":"去章节练习","h":"#/"},{"t":"去错题本","h":"#/wrong"}]},{"t":"④ 默写限时","m":"10 分钟 / 考前整套","d":"照模板默写 1 道辨析 + 1 道论述 + 1 道材料，再限时做模拟卷四、五。","links":[{"t":"模拟卷四","h":"../files/毛概/毛概_模拟卷四.pdf"},{"t":"模拟卷五","h":"../files/毛概/毛概_模拟卷五.pdf"}]}],"pointsTitle":"高频考点 15 条 + 五天复习节奏","pointsNote":"下列 15 条覆盖五套卷全部命题点。考前把这张单子过三遍，比通读教材有效；按条勾选，进度存本机。","points":[{"ch":"高频考点 15 条","items":[{"lv":"Ⅰ","t":"马克思主义中国化命题的提出（1938 年六届六中全会《论新阶段》）与两次历史性飞跃的成果。"},{"lv":"Ⅰ","t":"「两个结合」的内容、提出过程与意义（同中国具体实际相结合、同中华优秀传统文化相结合）。"},{"lv":"Ⅰ","t":"毛泽东思想活的灵魂三个基本方面：实事求是、群众路线、独立自主（实事求是是精髓）。"},{"lv":"Ⅰ","t":"新民主主义革命总路线：对象、动力、领导、性质、前途五个要素。"},{"lv":"Ⅰ","t":"新民主主义革命三大纲领（政治、经济、文化）与「两没收一保护」。"},{"lv":"Ⅰ","t":"农村包围城市道路的必然性、「工农武装割据」三方面内容及其关系。"},{"lv":"Ⅰ","t":"三大法宝（统一战线、武装斗争、党的建设）的出处与相互关系。"},{"lv":"Ⅰ","t":"过渡时期总路线「一化三改」的内容及「一体两翼」关系。"},{"lv":"Ⅰ","t":"农业（三步）、手工业（三步）、资本主义工商业（三步）改造的形式与和平赎买。"},{"lv":"Ⅰ","t":"社会主义改造的历史经验三条与社会主义基本制度确立的意义。"},{"lv":"Ⅱ","t":"《论十大关系》的基本方针、《关于正确处理人民内部矛盾的问题》的两类矛盾学说。"},{"lv":"Ⅱ","t":"社会主义本质论断（1992 年南方谈话）与「三个有利于」标准。"},{"lv":"Ⅱ","t":"社会主义初级阶段的两层含义与基本路线「一个中心、两个基本点」。"},{"lv":"Ⅱ","t":"「三个代表」的三句话与「关键在坚持与时俱进、核心在坚持党的先进性、本质在坚持执政为民」。"},{"lv":"Ⅱ","t":"科学发展观的四个要素（第一要义、核心立场、基本要求、根本方法）与习思想历史地位的三个维度。"}]},{"ch":"五天复习节奏（每天约 3 小时）","items":[{"lv":"Ⅱ","t":"第 1 天：模块一至三（导论、毛泽东思想、新民主主义革命）；默写总路线五要素、三大纲领、三大法宝。"},{"lv":"Ⅱ","t":"第 2 天：模块四、五（改造理论与初步探索）；专练辨析题「判断＋两层理由」。"},{"lv":"Ⅱ","t":"第 3 天：模块六至八（邓小平理论、三个代表、科学发展观）；默写本质论断、四要素、关键核心本质。"},{"lv":"Ⅱ","t":"第 4 天：模块九、十（习思想与答题模板）；按模板各写一道论述、一道材料，掐时间。"},{"lv":"Ⅲ","t":"第 5 天：限时做模拟卷四、五，错题回讲义对应模块重做例题，只看不写的不算复习。"}]}],"templatesTitle":"三类主观题模板与给分点（A 卷原件）","templates":[{"name":"毛概","lines":[{"k":"辨析 3×10","t":"首句必须写 √ 或 ×（2 分），再两层理由：第一层概念是什么，第二层错在哪（偷换概念 / 以偏概全 / 混淆阶段 / 颠倒主次）。只写判断最多 2 分。"},{"k":"论述 3选1·15","t":"论点 4＋「第一/第二/第三」三条论据各 3＋结论 2。卷面给 3 道，多答按第一题计分，选一题写足。"},{"k":"材料 3问·25","t":"依次 8 / 8 / 9 分：是什么（史实概念）→ 为什么（理论）→ 今天怎么办（现实启示）。最后一问最易超时丢分。"},{"k":"通用","t":"分条标号；不确定的提法改写成教材原句，宁少勿错；时间不够先写要点名占满骨架。"}]}],"traps":[{"tag":"毛概","t":"<b>范围别越界：</b>「五位一体」「四个全面」各领域、国防军队、外交、党建具体部署已划归习概，不写进毛概卷。习思想只讲到「历史地位」一层。"},{"tag":"毛概","t":"<b>分值以 A 卷原件为准：</b>辨析 30 分、论述 15 分。校内流传的《千叮咛万嘱咐》写辨析 20 分、论述 30 分，与原件冲突；原配答案单选第 4、5、9 题及辨析第 1 题理由有误，本资料已重写。"},{"tag":"毛概","t":"<b>客观题必须拿满：</b>30 分全部落在教材原文表述上，属于必须拿满的部分；主观题 70 分靠踩点给分。"},{"tag":"时间","t":"客观 20 分钟 / 辨析 30（每题 10）/ 论述 25 / 材料 35 / 查 10。论述与材料一定要写完第三问的「升华」。"}]};
+
+</script>
+<script>
+/* 冲刺模块渲染：官方卷面、45 分钟分段计时、分层考点勾选、模板与避坑 */
+(function () {
+"use strict";
+var R = window.RUSH;
+if (!R) return;
+var KEY = R.key + ".rush.v1";
+var TOTAL_PTS = R.points.reduce(function (a, c) { return a + c.items.length; }, 0);
+function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function load() { try { var x = JSON.parse(localStorage.getItem(KEY) || "{}"); return { checks: x.checks || {}, seg: x.seg || 0 }; } catch (e) { return { checks: {}, seg: 0 }; } }
+function save(st) { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+function fmtSec(s) { s = Math.max(0, Math.ceil(s)); var m = Math.floor(s / 60), x = s % 60; return (m < 10 ? "0" : "") + m + ":" + (x < 10 ? "0" : "") + x; }
+function links(list) { return (list || []).map(function (a) { return '<a class="btn ghost sm" href="' + esc(a.h) + '">' + esc(a.t) + " →</a>"; }).join(""); }
+
+window.renderRushPage = function (app, tabFn) {
+  tabFn("rush");
+  if (window.__rushTimer) { clearInterval(window.__rushTimer); window.__rushTimer = null; }
+  var st = load(), h = '<section class="page rushpage" id="rushpage">';
+  h += '<div class="kicker">考前冲刺 · 本机保存进度</div><h1>' + esc(R.paperTitle.split("（")[0]) + "，按这个打。</h1>";
+  h += '<p class="lede">四步推进，不翻整本教材。计时、考点勾选与避坑核对均保存在本机浏览器。</p>';
+
+  h += '<div class="paperbox"><div class="paperhd">' + esc(R.paperTitle) + '</div><div class="paperlines">';
+  R.paper.forEach(function (line) { h += "<div>" + esc(line) + "</div>"; });
+  h += '</div><p class="small" style="margin-top:10px">' + esc(R.paperNote) + "</p>";
+  if (R.paperLinks && R.paperLinks.length) {
+    h += '<div class="acts" style="margin-top:10px">' + links(R.paperLinks) + "</div>";
+  }
+  h += "</div>";
+
+  h += '<div class="rtimer"><div class="rclock" id="rclock">45:00</div><div class="rseg" id="rseg">';
+  R.segs.forEach(function (sec, i) {
+    h += '<button class="btn ghost sm' + (i === st.seg ? " solid" : "") + '" data-seg="' + i + '">' + esc(R.segNames[i]) + " " + Math.round(sec / 60) + "分</button>";
+  });
+  h += '</div><div class="acts" style="margin-top:10px"><button class="btn solid sm" id="rstart">开始</button><button class="btn ghost sm" id="rreset">重置本段</button><span class="small" id="rlabel"></span></div></div>';
+
+  h += "<h2>四步推进</h2>";
+  R.steps.forEach(function (s, i) {
+    var k = "s" + (i + 1);
+    h += '<div class="rstep"><label class="rcheck"><input type="checkbox" data-k="' + k + '"' + (st.checks[k] ? " checked" : "") + "><b>" + esc(s.t) + '</b> <span class="small">' + esc(s.m) + "</span></label>";
+    h += '<p class="small" style="margin:6px 0 8px 26px">' + esc(s.d) + '</p><div class="rlinks" style="margin-left:26px">' + links(s.links) + "</div></div>";
+  });
+
+  h += "<h2>" + esc(R.pointsTitle) + '</h2><div class="rpointshd"><span id="rptprog"></span><button class="btn ghost sm" id="rclear">清空冲刺进度</button></div>';
+  h += '<p class="small">' + esc(R.pointsNote) + "</p>";
+  var n = 0;
+  R.points.forEach(function (grp) {
+    var cnt = { "Ⅰ": 0, "Ⅱ": 0, "Ⅲ": 0 };
+    var rows = [];
+    grp.items.forEach(function (it) {
+      n++; cnt[it.lv] = (cnt[it.lv] || 0) + 1;
+      var k = "P" + ("0000" + n).slice(-4);
+      rows.push('<label class="rpt"><input type="checkbox" data-k="' + k + '"' + (st.checks[k] ? " checked" : "") + '><span class="rlv lv' + it.lv + '">' + esc(it.lv) + '</span><span>' + esc(it.t) + "</span></label>");
+    });
+    h += "<details><summary>" + esc(grp.ch) + " · " + grp.items.length + " 条（Ⅰ " + cnt["Ⅰ"] + " / Ⅱ " + cnt["Ⅱ"] + " / Ⅲ " + cnt["Ⅲ"] + "）</summary>" + rows.join("") + "</details>";
+  });
+
+  h += "<h2>" + esc(R.templatesTitle) + "</h2>";
+  R.templates.forEach(function (tpl) {
+    h += '<div class="rtpl"><h3>' + esc(tpl.name) + "</h3>";
+    tpl.lines.forEach(function (ln) { h += '<p><span class="rkp">' + esc(ln.k) + "</span>" + esc(ln.t) + "</p>"; });
+    h += "</div>";
+  });
+
+  h += "<h2>避坑与时间分配</h2>";
+  R.traps.forEach(function (tp, i) {
+    var k = "t" + (i + 1);
+    h += '<label class="rtrap"><input type="checkbox" data-k="' + k + '"' + (st.checks[k] ? " checked" : "") + '><span class="rtag">' + esc(tp.tag) + "</span><span>" + tp.t + "</span></label>";
+  });
+  h += '<p class="small" style="margin-top:18px">进度独立存于本科刷题站；换浏览器或清缓存会清零。</p></section>';
+  app.innerHTML = h;
+
+  var timer = { total: R.segs[st.seg], left: R.segs[st.seg], run: false, end: 0, seg: st.seg };
+  var clockEl = document.getElementById("rclock");
+  var startEl = document.getElementById("rstart");
+  var labelEl = document.getElementById("rlabel");
+  function label() { labelEl.textContent = "本段：" + R.segNames[timer.seg] + " · " + Math.round(timer.total / 60) + " 分钟"; }
+  function renderClock() { clockEl.textContent = fmtSec(timer.left); startEl.textContent = timer.run ? "暂停" : "开始"; }
+  function prog() {
+    var pc = 0, tc = 0, all = app.querySelectorAll('input[type="checkbox"]');
+    for (var i = 0; i < all.length; i++) {
+      var b = all[i], k = b.getAttribute("data-k");
+      st.checks[k] = b.checked;
+      if (/^P\d+$/.test(k)) { if (b.checked) tc++; }
+      else if (b.checked) pc++;
+    }
+    document.getElementById("rptprog").textContent = "考点 " + tc + " / " + TOTAL_PTS + " · 流程与避坑 " + pc + " / " + (R.steps.length + R.traps.length);
+    save(st);
+  }
+  prog(); label(); renderClock();
+  timer.iv = setInterval(function () {
+    if (timer.run) {
+      timer.left = Math.max(0, Math.round((timer.end - Date.now()) / 1000));
+      if (timer.left <= 0) { timer.run = false; labelEl.textContent = "本段结束，进入下一步"; }
+    }
+    renderClock();
+  }, 250);
+  window.__rushTimer = timer.iv;
+
+  app.addEventListener("change", function (e) { if (e.target.matches && e.target.matches('input[type="checkbox"]')) prog(); });
+  app.addEventListener("click", function (e) {
+    var segBtn = e.target.closest && e.target.closest("[data-seg]");
+    if (segBtn && app.contains(segBtn)) {
+      timer.seg = +segBtn.getAttribute("data-seg"); st.seg = timer.seg; save(st);
+      timer.total = timer.left = R.segs[timer.seg]; timer.run = false;
+      var btns = app.querySelectorAll("[data-seg]");
+      for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("solid", i === timer.seg);
+      label(); renderClock(); return;
+    }
+    if (e.target.id === "rstart") {
+      if (timer.run) { timer.run = false; timer.left = Math.max(0, Math.round((timer.end - Date.now()) / 1000)); }
+      else { if (timer.left <= 0) timer.left = timer.total; timer.end = Date.now() + timer.left * 1000; timer.run = true; }
+      renderClock(); return;
+    }
+    if (e.target.id === "rreset") { timer.total = timer.left = R.segs[timer.seg]; timer.run = false; renderClock(); return; }
+    if (e.target.id === "rclear") {
+      if (!confirm("清空本科冲刺勾选进度？不可恢复。")) return;
+      st.checks = {}; save(st);
+      var cs = app.querySelectorAll('input[type="checkbox"]');
+      for (var j = 0; j < cs.length; j++) cs[j].checked = false;
+      prog(); return;
+    }
+  });
+};
+})();
+
+</script>
+<script>
 /* 黑白刷题引擎 v2：选择 / 判断 / 填空 / 排序 / 连线 / 主动回忆 / 材料分析 */
 (function () {
 "use strict";
@@ -649,6 +813,7 @@ function render() {
   if (p[0] === "drill" && p[1]) return renderDrill(p[1], qq);
   if (p[0] === "mix") return renderMix(qq);
   if (p[0] === "wrong") return renderWrong();
+  if (p[0] === "rush" && window.renderRushPage) return window.renderRushPage(app, tab);
   if (p[0] === "stats") return renderStats();
   location.hash = "#/";
 }
@@ -660,6 +825,7 @@ function renderHome() {
   h += "<h1>先回忆，再核对；错了换个题型继续问。</h1>";
   h += '<p class="lede">题量按章节权重分配，不再平均用力。选择、填空、排序、连线和主动回忆交叉出现；答错后推荐同考点不同题型，并把原题排到本轮末尾再见一次。</p></div>';
   h += '<div class="stats"><div><b>' + o.total + '</b><span>题目总数</span></div><div><b>' + o.mastered + '</b><span>已掌握</span></div><div><b>' + o.wrong + '</b><span>错过的题</span></div><div><b>' + (o.attempts ? o.acc + "%" : "—") + '</b><span>总正确率</span></div></div>';
+  if (window.RUSH) h += '<div class="rushbar"><span><b>' + esc(RUSH.paperTitle) + '</b></span><a class="btn solid sm" href="#/rush">进入冲刺 →</a></div>';
   h += '<div class="acts mixbar"><a class="btn solid" href="#/mix?n=30">按重点混合 30 题</a><a class="btn" href="#/mix?n=15&amp;active=1">记忆强化 15 题</a><span class="small">核心章节出现概率更高</span></div>';
   h += '<div class="typeline">' + Object.keys(TN).filter(function (t) { return types[t]; }).map(function (t) { return "<span>" + TN[t] + " " + types[t] + "</span>"; }).join("") + "</div>";
   h += "<h2>章节</h2><div class=\"list\">";
