@@ -406,8 +406,7 @@ function runJudge(pid, btn){
   fetch(JUDGE_API + "/api/run", {
     method: "POST",
     headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({code: codes[pid], files: sk.files,
-                          cases: sk.cases.map(function(c){return c.input})})
+    body: JSON.stringify({pid: pid, code: codes[pid]})
   }).then(function(r){ return r.json().then(function(j){ return {st: r.status, j: j}; }); })
   .then(function(o){
     btn.disabled = false; btn.textContent = "▶ 一键测试";
@@ -421,11 +420,13 @@ function runJudge(pid, btn){
     }
     var pass = 0, h = "";
     o.j.outputs.forEach(function(out, i){
-      var ok = normOut(out) === normOut(sk.cases[i].expect);
+      var exp = (o.j.expects && o.j.expects[i]) ? o.j.expects[i] : "";
+      var ok = o.j.oks ? !!o.j.oks[i] : (normOut(out) === normOut(exp));
+      var inp = (o.j.params && o.j.params[i] != null) ? o.j.params[i] : "";
       if(ok) pass++;
       h += '<div class="tc ' + (ok ? "ok" : "bad") + '"><b>用例 ' + (i+1) + ' ' + (ok ? "✓ 通过" : "✗ 不通过") + '</b>'
-        + '<span class="tcin">输入: ' + esc(sk.cases[i].input || "(无)") + '</span>'
-        + (ok ? "" : '<span class="tcdiff">' + esc(diffHint(sk.cases[i].expect, out) || "输出不一致") + '</span>')
+        + '<span class="tcin">参数: ' + esc(inp || "(无)") + '</span>'
+        + (ok ? "" : '<span class="tcdiff">' + esc(diffHint(exp, out) || "输出不一致") + '</span>')
         + (ok ? "" : ('<pre>实际输出:' + String.fromCharCode(10) + esc(out) + '</pre>'))
         + '</div>';
     });
@@ -472,7 +473,7 @@ function buildP(){
     var editor = sk
       ? '<div class="edbar"><button class="btn run" onclick="runJudge(\\''+p.pid+'\\',this)">▶ 一键测试</button>'
         +'<button class="btn ghost" onclick="resetCode(\\''+p.pid+'\\')">重置模板</button>'
-        +'<span class="edtip">'+(sk.cases.length)+' 个用例 · 服务器编译判题</span></div>'
+        +'<span class="edtip">'+(sk.params?sk.params.length:0)+' 个官方用例 · 服务器编译判题</span></div>'
         +'<textarea class="code" id="code_'+p.pid+'" spellcheck="false" onkeydown="taKey(event,\\''+p.pid+'\\')" onchange="saveCode(\\''+p.pid+'\\',this)">'+esc(codes[p.pid]||skeleton)+'</textarea>'
         +'<div class="jres" id="jr_'+p.pid+'"></div>'
       : '<div class="jmsg">编辑器数据未生成，可先对照右侧参考答案。</div>';
