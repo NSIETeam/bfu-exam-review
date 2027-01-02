@@ -12,7 +12,7 @@
 
 数据：SQLite wrongbook.db（脚本同目录）；判题：g++ -O1 -std=c++17 编译，逐用例运行。
 """
-import argparse, json, os, re, shutil, sqlite3, subprocess, tempfile, threading, time
+import argparse, json, os, re, resource, shutil, sqlite3, subprocess, tempfile, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
@@ -21,7 +21,11 @@ DB_PATH = os.path.join(BASE, "wrongbook.db")
 DATA_DIR = os.path.join(BASE, "data")
 CASES_DIR = os.path.join(BASE, "cases")
 _lock = threading.Lock()
-_judge_lock = threading.Lock()   # 编译/运行串行，防拖垮小服务器
+JUDGE_PARALLEL = 2               # 2 核机器：同时跑 2 份提交
+MAX_JUDGE_WAITING = 48           # 排队上限，超出直接 503，避免无限堆积
+_judge_slots = threading.BoundedSemaphore(JUDGE_PARALLEL)
+_wait_lock = threading.Lock()
+_judge_waiting = 0
 MAX_BODY = 4 * 1024 * 1024
 MAX_OUT = 1600 * 1024            # 官方案例期望输出最大约 700KB
 MAX_CODE = 200_000
@@ -48,6 +52,14 @@ def load_cases(pid):
     _cases_cache[pid] = obj
     return obj
 
+def _child_limits():
+    """限制被测程序：CPU 6s、单文件 8MB，避免拖垮主机。"""
+    try:
+        resource.setrlimit(resource.RLIMIT_CPU, (6, 6))
+        resource.setrlimit(resource.RLIMIT_FSIZE, (8 * 1024 * 1024, 8 * 1024 * 1024))
+    except Exception:
+        pass
+
 def run_one(exe, work, case, base_stocks, has_data):
     if has_data:
         with open(os.path.join(work, "stocks.txt"), "wb") as f:
@@ -59,7 +71,7 @@ def run_one(exe, work, case, base_stocks, has_data):
     with open(os.path.join(work, "input.txt"), "w", encoding="utf-8", newline="") as f:
         f.write(case.get("input") or "")
     try:
-        subprocess.run([exe], cwd=work, capture_output=True, timeout=5)
+        subprocess.run([exe], cwd=work, capture_output=True, timeout=5, preexec_fn=_child_limits)
     except subprocess.TimeoutExpired:
         return "[运行超时]", None
     rp = os.path.join(work, "result.txt")
@@ -148,8 +160,9 @@ class H(BaseHTTPRequestHandler):
         pid = str(body.get("pid") or "")
         legacy = "files" in body or "cases" in body
         if re.fullmatch(r"\d{4,5}", pid) and os.path.exists(os.path.join(CASES_DIR, pid + ".json")) and not legacy:
-            with _judge_lock:
-                out = self._run_pid(pid, code)
+            out = self._judge_guarded(lambda: self._run_pid(pid, code))
+            if out.get("busy"):
+                return self._json(503, out)
             if "error" in out:
                 return self._json(400, out)
             return self._json(200, out)
@@ -157,11 +170,33 @@ class H(BaseHTTPRequestHandler):
         files, cases = body.get("files", {}), body.get("cases", [])
         if not isinstance(cases, list) or not cases or len(cases) > 10:
             return self._json(400, {"error": "bad body"})
-        with _judge_lock:
-            out = self._run_legacy(code, files, cases)
+        out = self._judge_guarded(lambda: self._run_legacy(code, files, cases))
+        if out.get("busy"):
+            return self._json(503, out)
         if "error" in out:
             return self._json(400, out)
         return self._json(200, out)
+
+    @staticmethod
+    def _judge_guarded(fn):
+        """全局最多 JUDGE_PARALLEL 份同时编译/运行；排队超限立刻拒绝。"""
+        global _judge_waiting
+        with _wait_lock:
+            if _judge_waiting >= MAX_JUDGE_WAITING:
+                return {"error": "当前判题人数过多，请稍后重试", "busy": True}
+            _judge_waiting += 1
+        try:
+            if not _judge_slots.acquire(timeout=150):
+                return {"error": "判题排队超时，请稍后重试", "busy": True}
+            try:
+                return fn()
+            except Exception as e:
+                return {"error": "判题服务内部错误"}
+            finally:
+                _judge_slots.release()
+        finally:
+            with _wait_lock:
+                _judge_waiting -= 1
 
     @staticmethod
     def _compile(work, code):
