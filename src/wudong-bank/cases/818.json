@@ -1,0 +1,1 @@
+{"id":818,"title":"股票分时走势对比分析","test_number":5,"cases":[{"input":"A##MB##C##OD##E##\nRNA##B##OC##MD##E##","expect":"YES"},{"input":"##B##\nRB##A##","expect":"NO"},{"input":"#\nA##","expect":"YES"},{"input":"C####\nAB##C##","expect":"NO"},{"input":"##A##\nRAA###A##","expect":"YES"}]}

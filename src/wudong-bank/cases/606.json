@@ -1,0 +1,1 @@
+{"id":606,"title":"两个有序顺序表合并","test_number":3,"cases":[{"input":"3\n1 3 5\n2 4 6","expect":"3 4 5 6"},{"input":"3\n2 4 6","expect":"6"},{"input":"2\n1 1\n1 2","expect":"1 2"}]}

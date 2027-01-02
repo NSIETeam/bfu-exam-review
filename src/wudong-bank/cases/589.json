@@ -1,0 +1,1 @@
+{"id":589,"title":"删除所有值等于 x 的结点","test_number":3,"cases":[{"input":"6 1 6 6 2 3 6\n6","expect":"3"},{"input":"6 6 6 6\n6","expect":"y"},{"input":"1 2 3\n9","expect":"3"}]}

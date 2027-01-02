@@ -1,0 +1,1 @@
+{"id":41,"title":"表达式树的创建","test_number":6,"cases":[{"input":"b*c#","expect":"+"},{"input":"+b)*c#","expect":"*"},{"input":"-b)*c#","expect":"*"},{"input":"","expect":""},{"input":"(b+c)#","expect":"*"},{"input":"b+c#","expect":"+"}]}

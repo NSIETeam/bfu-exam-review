@@ -1,0 +1,1 @@
+{"id":581,"title":"同时定位正数和倒数第 k 个结点","test_number":5,"cases":[{"input":"2\n1 2 3 4 5","expect":"4\n1 4 3 2 5"},{"input":"1","expect":"PTY"},{"input":"4\n8 9 10","expect":"9 10"},{"input":"3\n1 2 3 4 5","expect":"3\n1 2 3 4 5"},{"input":"1\n-1 0 2 9","expect":" 9\n9 0 2 -1"}]}

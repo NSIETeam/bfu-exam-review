@@ -1,0 +1,1 @@
+{"id":59,"title":"二叉排序树的递归查找","test_number":6,"cases":[{"input":"5 6 7 2 1 9 8 3 4\n1","expect":""},{"input":"2 5 1 7 3 4\n5","expect":""},{"input":"22 34 90 12\n90","expect":""},{"input":"8 3 10 1\n1","expect":""},{"input":"23 45 67 89 12\n89","expect":""},{"input":"23 56 88\n65","expect":""}]}

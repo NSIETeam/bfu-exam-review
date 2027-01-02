@@ -1,0 +1,1 @@
+{"id":61,"title":"二叉排序树的插入","test_number":6,"cases":[{"input":"5 6 7 2 1 9 8 3 4\n10","expect":"3 4 5 6 7 8 9 10"},{"input":"3 1 4 2 5\n0","expect":"2 3 4 5"},{"input":"9 5 4 3 7\n77","expect":"5 7 9 77"},{"input":"5 3 7\n-1","expect":" 5 7"},{"input":"6 3 8 1 4 7 9\n5","expect":"4 5 6 7 8 9"},{"input":"34 12 56 77\n14","expect":"4 34 56 77"}]}

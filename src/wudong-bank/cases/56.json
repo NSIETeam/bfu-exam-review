@@ -1,0 +1,1 @@
+{"id":56,"title":"顺序查找","test_number":5,"cases":[{"input":"\n0 1 2 3 4 5 6 7 8 9\n7","expect":""},{"input":"21 21 21 21\n21","expect":""},{"input":"19\n20","expect":""},{"input":"18\n18","expect":""},{"input":"9 10 11 12 13\n13","expect":""}]}

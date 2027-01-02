@@ -1,0 +1,1 @@
+{"id":579,"title":"读取表尾结点","test_number":4,"cases":[{"input":"2 4 6","expect":""},{"input":"","expect":""},{"input":"-1","expect":""},{"input":"-1000000000 1000000000","expect":"00000000"}]}

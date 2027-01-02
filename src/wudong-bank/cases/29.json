@@ -1,0 +1,1 @@
+{"id":29,"title":"计算next函数的修正值","test_number":5,"cases":[{"input":"abaa","expect":"0 1 0 4"},{"input":"cabc","expect":"1 0 1 1"},{"input":"aa","expect":"0 0"},{"input":"z","expect":"1"},{"input":"","expect":""}]}

@@ -1,0 +1,1 @@
+{"id":35,"title":"统计二叉树中结点的个数","test_number":6,"cases":[{"input":"C##E##D#F##","expect":""},{"input":"C##E##D#F##","expect":""},{"input":"D###C##","expect":""},{"input":"##C##","expect":""},{"input":"###","expect":""},{"input":"","expect":""}]}

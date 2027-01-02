@@ -1,0 +1,1 @@
+{"id":46,"title":"深度优先搜索遍历非连通图","test_number":5,"cases":[{"input":"3\nA B C D E\nA B\nB C\nD E\nA","expect":"C D E"},{"input":"3\nA B C D E\nA B\nB C\nD E\nA","expect":"C D E"},{"input":"3\nA B C D E\nA B\nB C\nD E\nD","expect":"A B C"},{"input":"0\nX\nX","expect":""},{"input":"2\nA B C\nA B\nB C\nF","expect":"始顶点不存在。"}]}

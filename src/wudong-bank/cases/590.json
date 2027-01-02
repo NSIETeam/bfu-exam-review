@@ -1,0 +1,1 @@
+{"id":590,"title":"一次遍历删除倒数第 k 个结点","test_number":3,"cases":[{"input":"10 20 30 40 50\n2","expect":"0 30 50"},{"input":"1 2 3\n3","expect":""},{"input":"7\n1","expect":"y"}]}

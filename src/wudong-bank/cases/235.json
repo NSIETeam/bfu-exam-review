@@ -1,0 +1,1 @@
+{"id":235,"title":"力扣23 合并k个升序链表","test_number":5,"cases":[{"input":"3\n1 3 5\n2\n2 4","expect":"3 4 5"},{"input":"4\n10 20 30 40","expect":"0 30 40"},{"input":"3\n1 2 3\n3\n1 2 3","expect":"2 2 3 3"},{"input":"1\n5\n1\n1\n1\n3\n1\n2","expect":"3 5"},{"input":"2\n1 3\n0\n3\n2 4 6","expect":"3 4 6"}]}

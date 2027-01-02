@@ -1,0 +1,1 @@
+{"id":222,"title":"力扣6 Z字形变换","test_number":5,"cases":[{"input":"YPALISHIRING\n3","expect":"APLSIIGYIR"},{"input":"CD\n3","expect":""},{"input":"CDEFGHIJKLMNOPQRSTUVWXYZ\n4","expect":"YBFHLNRTXZCEIKOQUWDJPV"},{"input":"1","expect":""},{"input":"ETCODEISHIRING\n1","expect":"CODEISHIRING"}]}

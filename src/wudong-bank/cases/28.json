@@ -1,0 +1,1 @@
+{"id":28,"title":"计算next函数值","test_number":5,"cases":[{"input":"cabc","expect":"1 1 2 3"},{"input":"aa","expect":"2 3"},{"input":"z","expect":"1"},{"input":"","expect":""},{"input":"acabab","expect":"1 2 1 2 3 4"}]}

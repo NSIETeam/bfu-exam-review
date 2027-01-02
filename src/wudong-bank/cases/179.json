@@ -1,0 +1,1 @@
+{"id":179,"title":"基于邻接表的长度为k的简单路径的求解","test_number":5,"cases":[{"input":"2 2\nabc\nab\nbc\nac\n4 2 5\nbcsw\nbs\nsw\nbw\n0 0","expect":"NO"},{"input":"2 2\nabc\nab\nbc\nac\n4 2 5\nbcsw\nbs\nsw\nbw\n0 0 0","expect":"NO"},{"input":"2 2\nabc\nab\nbc\nac\n0 0","expect":""},{"input":"2 5\nbsw\nbs\nsw\nbw\n0 0","expect":""},{"input":"4 1\n1234\n12\n23\n34\n41\n13\n0 0","expect":""}]}

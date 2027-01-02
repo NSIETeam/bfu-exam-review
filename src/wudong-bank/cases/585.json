@@ -1,0 +1,1 @@
+{"id":585,"title":"按指定位置插入一个结点","test_number":3,"cases":[{"input":"10 20 30 40\n2 99","expect":"0 99 30 40"},{"input":"0 5","expect":""},{"input":"1 2 3\n4 9","expect":"lid position"}]}

@@ -1,0 +1,1 @@
+{"id":228,"title":"力扣547 省份的数量","test_number":5,"cases":[{"input":"1 1 0\n1 1 0\n0 0 1","expect":""},{"input":"1 1 1 1\n1 1 1 1\n1 1 1 1\n1 1 1 1","expect":""},{"input":"1 1 0 0 0\n1 1 0 0 0\n0 0 1 1 0\n0 0 1 1 0\n0 0 0 0 1","expect":""},{"input":"0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0","expect":""},{"input":"1 1 0\n1 1 0\n0 0 1","expect":""}]}

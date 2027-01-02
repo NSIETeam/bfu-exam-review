@@ -1,0 +1,1 @@
+{"id":189,"title":"砾石的交换排序","test_number":5,"cases":[{"input":"R W R B R\n3\nB W R\n0","expect":"R W B\nR W B"},{"input":"R W R B R\n3\nB W R\n0","expect":"R W B\nR W B"},{"input":"W R B R W B\n0","expect":"W W B B"},{"input":"R R W B\n0","expect":"W B"},{"input":"B B W R R\n0","expect":"W B B"}]}

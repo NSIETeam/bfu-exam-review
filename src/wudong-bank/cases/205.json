@@ -1,0 +1,1 @@
+{"id":205,"title":"力扣1249 移除无效的括号","test_number":5,"cases":[{"input":"e(t(c)o)de)","expect":"t(c)o)de"},{"input":"b(c)d","expect":")d"},{"input":"(","expect":""},{"input":"e(t(c)o)de)","expect":"t(c)o)de"},{"input":"b(c)d","expect":")d"}]}

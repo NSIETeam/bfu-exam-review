@@ -1,0 +1,1 @@
+{"id":587,"title":"有序插入并合并同类多项式项","test_number":3,"cases":[{"input":"4 3\n2 5\n-1 3\n7 0\n1 2\n-2 5","expect":"1 2 7 0"},{"input":"1 1\n-1 1","expect":""},{"input":"0 8\n5 1\n2 3\n-5 1","expect":""}]}

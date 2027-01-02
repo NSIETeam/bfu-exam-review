@@ -1,0 +1,1 @@
+{"id":45,"title":"深度优先搜索遍历连通图的递归算法","test_number":5,"cases":[{"input":"5\nA B C D\nA B\nA C\nA D\nB C\nC D\nA","expect":"C D"},{"input":"4\nA B C D\nA B\nB C\nC D\nD A\nA","expect":"C D"},{"input":"3\nA B C D E\nA B\nB C\nC D\nA","expect":"C D"},{"input":"3\nX Y Z\nX Y\nY Z\nZ X\nX","expect":"Z"},{"input":"1\nM N\nM N\nP","expect":"在顶点 P，无法进行深度优先搜索！"}]}

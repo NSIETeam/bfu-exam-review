@@ -1,0 +1,1 @@
+{"id":94,"title":"归并排序","test_number":5,"cases":[{"input":"32 45 37 16 2 87","expect":" 32 37 45 87"},{"input":"3 1 4 1 5 9","expect":"3 4 5 9"},{"input":"5 4 3 2 1","expect":"3 4 5"},{"input":"1 2 3 4","expect":"3 4"},{"input":"10 8 6 4 2 0 12","expect":"4 6 8 10 12"}]}

@@ -1,0 +1,1 @@
+{"id":191,"title":"基于快排思想的查找","test_number":5,"cases":[{"input":"1 2 43 5 6\n43\n4\n1 9 20 3\n21\n0","expect":"\nnot found"},{"input":"1 2 43 5 6\n43\n4\n1 9 20 3\n21\n7\n20 30 40 10 1 2 3\n10\n0","expect":"\nnot found\n4 10"},{"input":"5 2 8 1 9 3\n8\n0","expect":""},{"input":"10 20 30 40 50\n25\n0","expect":"found"},{"input":"7 3 5 2\n7\n0","expect":""}]}

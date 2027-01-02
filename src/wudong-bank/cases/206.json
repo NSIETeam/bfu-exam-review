@@ -1,0 +1,1 @@
+{"id":206,"title":"力扣1823 找出游戏的获胜者","test_number":5,"cases":[{"input":"2","expect":""},{"input":"5","expect":""},{"input":"1","expect":""},{"input":"0 500","expect":""},{"input":" 5","expect":""}]}

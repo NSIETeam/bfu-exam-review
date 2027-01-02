@@ -1,0 +1,1 @@
+{"id":34,"title":"计算二叉树的深度","test_number":5,"cases":[{"input":"C##E##D#F##","expect":""},{"input":"##C##","expect":""},{"input":"","expect":""},{"input":"D###C##","expect":""},{"input":"D###C##","expect":""}]}

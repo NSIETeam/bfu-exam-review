@@ -1,0 +1,1 @@
+{"id":200,"title":"并查集的初始化","test_number":5,"cases":[{"input":"","expect":"1 -1 -1 -1"},{"input":"","expect":""},{"input":"","expect":"1 -1 -1 -1 -1 -1 -1"},{"input":"","expect":""},{"input":"","expect":"1"}]}

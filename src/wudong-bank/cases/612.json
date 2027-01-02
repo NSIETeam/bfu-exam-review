@@ -1,0 +1,1 @@
+{"id":612,"title":"18.多项式的创建","test_number":4,"cases":[{"input":"7 0\n3 1\n9 8\n5 11","expect":"0+3*x^1+9*x^8+5*x^11"},{"input":"5 11\n1 2\n9 0","expect":"11+1*x^2+9*x^0"},{"input":"3 7","expect":"7"},{"input":"1 0\n1 1","expect":"0+1*x^1"}]}

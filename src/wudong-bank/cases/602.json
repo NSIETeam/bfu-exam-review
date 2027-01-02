@@ -1,0 +1,1 @@
+{"id":602,"title":"按目标值target的双向循环链表删除操作","test_number":3,"cases":[{"input":"3\n10 20 30\n20\n10\n5","expect":"0\n30\nnot found\nfinal"},{"input":"2\n1 2 3 4\n4\n1","expect":"3\n2 3\nfinal"},{"input":"1\n5 7\n7","expect":"nal"}]}

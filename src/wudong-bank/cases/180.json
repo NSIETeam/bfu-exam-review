@@ -1,0 +1,1 @@
+{"id":180,"title":"基于递归的折半查找","test_number":5,"cases":[{"input":"1 4 6 7 8\n6\n6\n1 2 5 7 9 100\n8\n0","expect":"NO"},{"input":"1 4 6 7 8\n6\n6\n1 2 5 7 9 100\n8\n0","expect":"NO"},{"input":"1 4 6 7 8\n6\n0","expect":""},{"input":"1 2 5 7 9 100\n8\n0","expect":""},{"input":"10 20 30\n10\n3\n10 20 30\n30\n0","expect":"YES"}]}

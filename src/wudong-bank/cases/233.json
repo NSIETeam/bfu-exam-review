@@ -1,0 +1,1 @@
+{"id":233,"title":"力扣769 最多能完成排序的块","test_number":5,"cases":[{"input":"1 0 2 3","expect":""},{"input":"3 2 1 0","expect":""},{"input":"2 2 1 1 0","expect":""},{"input":"1 0 2 3 4 5","expect":""},{"input":"1 2 3 4 5","expect":""}]}

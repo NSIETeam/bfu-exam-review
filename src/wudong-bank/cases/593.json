@@ -1,0 +1,1 @@
+{"id":593,"title":"浏览器浏览历史","test_number":1,"cases":[{"input":"1 2 3 2 4 3 5 1","expect":"3 4 2"}]}

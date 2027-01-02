@@ -1,0 +1,1 @@
+{"id":42,"title":"表达式树的求值","test_number":7,"cases":[{"input":"4*5#","expect":"00"},{"input":"-3)/2+5*4#","expect":"00"},{"input":"(4-2)#","expect":"0"},{"input":"4#","expect":"0"},{"input":"+4)*5#","expect":"00"},{"input":"4*5-6/2#","expect":"00"},{"input":"+(4*5))-(6/2)#","expect":"00"}]}

@@ -1,0 +1,1 @@
+{"id":223,"title":"力扣443 压缩字符串","test_number":5,"cases":[{"input":"a a b b c c","expect":"b 2 c 2\n6"},{"input":"a","expect":""},{"input":"a a b b c c a","expect":"b 2 c 2 a\n7"},{"input":"a a a a a","expect":"2"},{"input":"a b c d","expect":"c d\n4"}]}

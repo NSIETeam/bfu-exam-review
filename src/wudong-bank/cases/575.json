@@ -1,0 +1,1 @@
+{"id":575,"title":"删除值在区间 [s,t] 内的所有元素","test_number":5,"cases":[{"input":"1 5 3 7 9\n3 5","expect":"7 9"},{"input":"10 20 30 40 50 60\n0 100","expect":""},{"input":"1 2 3 4\n5 2","expect":" 2 3 4"},{"input":"2 4 6 8\n4 4","expect":"6 8"},{"input":"-6 5 -4 7 4\n-5 -4","expect":" 5 7 4"}]}

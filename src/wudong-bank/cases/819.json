@@ -1,0 +1,1 @@
+{"id":819,"title":"股票行情报文分析","test_number":5,"cases":[{"input":"a\nababa","expect":""},{"input":"c\nabd","expect":""},{"input":"c\nabc","expect":""},{"input":"aaaaa","expect":""},{"input":"b\naaab","expect":""}]}

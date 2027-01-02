@@ -1,0 +1,1 @@
+{"id":583,"title":"查找最长连续相等段","test_number":4,"cases":[{"input":"1 1 2 2 2 3","expect":"2"},{"input":"","expect":"0"},{"input":"1 1 2 2 3 3","expect":"1"},{"input":"1 1 2 3 3 3 3","expect":"3"}]}

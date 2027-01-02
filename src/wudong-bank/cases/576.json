@@ -1,0 +1,1 @@
+{"id":576,"title":"尾插法建立单链表并遍历输出","test_number":4,"cases":[{"input":"10 20 30","expect":"0 30"},{"input":"-1 0 1 2 3","expect":" 1 2 3"},{"input":"7","expect":""},{"input":"5 5 5 5","expect":"5 5"}]}

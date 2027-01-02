@@ -1,0 +1,1 @@
+{"id":572,"title":"两个有序顺序表的逐个插入","test_number":6,"cases":[{"input":"3\n1 3 5 7\n2 3 6","expect":"3 3 5 6 7"},{"input":"3\n2 4 6","expect":"6"},{"input":"0\n1 3 5","expect":"5"},{"input":"2\n2 2 2\n2 2","expect":"2 2 2"},{"input":"2\n3 4 5\n1 2","expect":"3 4 5"},{"input":"2\n1 10\n2 5","expect":"5 10"}]}

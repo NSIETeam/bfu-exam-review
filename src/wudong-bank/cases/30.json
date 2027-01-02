@@ -1,0 +1,1 @@
+{"id":30,"title":"中序遍历的递归算法","test_number":5,"cases":[{"input":"C##E##D#F##","expect":"DF"},{"input":"CDE######","expect":"A"},{"input":"B#C#D#E####","expect":"E"},{"input":"C##D##E#F##","expect":"EF"},{"input":"C###B#C##","expect":"C"}]}

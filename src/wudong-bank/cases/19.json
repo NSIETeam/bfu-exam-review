@@ -1,0 +1,1 @@
+{"id":19,"title":"多项式的相加","test_number":5,"cases":[{"input":"3 1\n9 8\n5 17\n2\n8 1\n22 7","expect":"^1+22*x^7+9*x^8+5*x^17"},{"input":"5 10\n2\n3 5\n2 10","expect":"5+7*x^10"},{"input":"2 0\n3 2\n-1 4\n7 6\n4\n-2 0\n5 2\n1 4\n-7 6","expect":"2"},{"input":"3 1\n9 8\n5 17\n2\n8 1\n22 7","expect":"^1+22*x^7+9*x^8+5*x^17"},{"input":"1 1\n2 2\n3 3\n3\n-1 1\n-2 2\n-3 3","expect":""}]}

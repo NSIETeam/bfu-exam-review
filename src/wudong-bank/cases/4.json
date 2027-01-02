@@ -1,0 +1,1 @@
+{"id":4,"title":"顺序表的查找","test_number":5,"cases":[{"input":"1 2 3 4 5\n3","expect":""},{"input":"61 -95 18\n53","expect":""},{"input":"89 74 -42 11 23 16 51 64 -90\n19","expect":""},{"input":"86 53 48 -54\n31","expect":""},{"input":"-10 87 60 -65\n-10","expect":""}]}

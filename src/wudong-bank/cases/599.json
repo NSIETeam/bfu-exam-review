@@ -1,0 +1,1 @@
+{"id":599,"title":"已知节点定位的O(1)前插操作","test_number":3,"cases":[{"input":"2\n10 20 30\n20\n30","expect":"0 20 60 30"},{"input":"1\n10 30\n10","expect":"0 30"},{"input":"2\n3 5 7\n5\n7","expect":" 5 14 7"}]}

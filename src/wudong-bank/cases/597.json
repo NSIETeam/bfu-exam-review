@@ -1,0 +1,1 @@
+{"id":597,"title":"带头节点双向循环链表的尾插构建与正向遍历","test_number":3,"cases":[{"input":"10 20 30","expect":"0 30"},{"input":"1 2 3 4 5","expect":"3 4 5"},{"input":"42","expect":""}]}

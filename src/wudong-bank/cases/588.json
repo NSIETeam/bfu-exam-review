@@ -1,0 +1,1 @@
+{"id":588,"title":"删除第一个指定值的结点","test_number":3,"cases":[{"input":"3 7 3 9 3\n3","expect":"9 3"},{"input":"3","expect":"y"},{"input":"1 2 3\n9","expect":"3"}]}

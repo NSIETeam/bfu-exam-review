@@ -1,0 +1,1 @@
+{"id":71,"title":"求循环队列的长度","test_number":5,"cases":[{"input":"\n1 2 3 4 5 6 7 8 9 10 11 12","expect":""},{"input":"27 99 27","expect":""},{"input":"43 68 11 9 11","expect":""},{"input":"\n51 72 79 100 80 70 88 17 17 77 75 93","expect":""},{"input":"92 88 42 55 80","expect":""}]}

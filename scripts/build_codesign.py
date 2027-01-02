@@ -250,6 +250,28 @@ for p in problems:
 data = {"problems": problems, "handwritten": HANDWRITTEN, "groups": [list(g) for g in GROUPS],
         "quiz": quiz, "judge": judge}
 
+# ---- 舞动公开题库：课设 18 题 / 手写 14 题的相似题映射（只嵌 id+标题，题面按需加载）----
+WD_DIR = os.path.join(ROOT, "src", "wudong-bank")
+wd_titles = {}
+try:
+    for _t in json.load(open(os.path.join(WD_DIR, "topics.json"), encoding="utf-8")):
+        wd_titles[_t["id"]] = _t["title"]
+except Exception:
+    pass
+wdrel = {"code": {}, "hw": []}
+try:
+    _r = json.load(open(os.path.join(WD_DIR, "related.json"), encoding="utf-8"))
+    for _pid, _ids in (_r.get("design") or {}).items():
+        wdrel["code"][_pid] = [[i, wd_titles[i]] for i in _ids if i in wd_titles]
+    wdrel["hw"] = [[[i, wd_titles[i]] for i in _ids if i in wd_titles] for _ids in (_r.get("hw") or [])]
+    wdrel["learn"] = _r.get("learn") or {"code": {}, "hw": [], "quiz": {}}
+except Exception:
+    pass
+data["wdrel"] = wdrel
+for _q in quiz:
+    _q["la"] = int((wdrel.get("learn") or {}).get("quiz", {}).get(_q["id"]) or 0)
+WD_N = len(wd_titles)
+
 html = """<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -365,7 +387,37 @@ textarea.code:focus{outline:2px solid var(--ink)}
 .rec-label{display:inline-block;background:var(--ink);color:#fff;font-size:11px;padding:1px 7px;margin-right:6px}
 .rectitle{font-weight:700}
 .recreason{color:var(--mid);font-size:12.5px;margin-left:6px}
+/* ---- 公开题库 + 相似题推荐 ---- */
+.tabs{flex-wrap:wrap}
+.bdg{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:var(--mid);border:1px solid var(--line);padding:1px 6px;white-space:nowrap}
+.bhead{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 4px}
+.bhead input{border:1px solid var(--line);padding:7px 10px;font-size:13px;min-height:32px;min-width:140px;flex:1;font-family:inherit;background:#fff;color:#111}
+.bhead input:focus{outline:2px solid var(--ink);outline-offset:-1px}
+.simbox{border:1px dashed #b36b00;background:#fffdf5;padding:9px 11px;margin:10px 0;font-size:12.5px}
+.simbox .st{font-weight:700;color:#8a4b00;margin-bottom:6px;font-size:12.5px}
+.simchip{display:inline-block;border:1px solid #b36b00;color:#5a3200;background:#fff;font-size:12px;padding:5px 9px;margin:3px 5px 3px 0;cursor:pointer;font-family:inherit;min-height:30px;text-align:left}
+.simchip:hover{background:#ffe2a8}
+.sec{margin:8px 0;font-size:13px}
+.sec-t{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:var(--mid);letter-spacing:.08em;margin-bottom:2px}
+.sec pre{margin:0;font-size:12.5px}
+.modal{display:none;position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,.45);z-index:100;padding:16px;overflow:auto}
+.modal.on{display:block}
+.modal-body{max-width:680px;margin:24px auto;background:#fff;border:1px solid var(--ink);padding:18px 16px 16px;position:relative}
+.modal-x{position:absolute;right:6px;top:6px;border:none;background:none;font-size:20px;cursor:pointer;color:var(--mid);min-width:32px;min-height:32px}
+.learnbtn{display:inline-block;border:1px dashed #1f4e8c;background:#f4f8ff;color:#1f4e8c;font-size:12.5px;padding:6px 11px;margin:4px 0 8px;cursor:pointer;font-family:inherit;min-height:32px;letter-spacing:.02em}
+.learnbtn:hover{background:#1f4e8c;color:#fff}
+.lname{font-size:18px;font-weight:700;margin:8px 0 10px;padding-right:28px}
+.lsec{border-top:1px solid var(--line);padding:10px 0 4px;margin-top:6px}
+.lsec-t{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;letter-spacing:.1em;color:var(--mid);margin-bottom:6px}
+.lh{font-weight:700;font-size:14px;margin:10px 0 4px}
+.lp{font-size:13.5px;line-height:1.85;margin:4px 0 8px;word-break:break-word}
+.lcode{background:var(--soft);border:1px solid var(--line);padding:10px 12px;font-size:12px;line-height:1.55;overflow:auto;max-height:340px;white-space:pre;font-family:Consolas,"Courier New",monospace;margin:6px 0 8px}
+.limg{margin:8px 0;text-align:center}
+.limg img{max-width:100%;height:auto;border:1px solid var(--line);background:#fff}
+.lfoot{margin-top:14px;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lfoot a{font-size:12px;color:var(--mid)}
 @media(max-width:640px){
+ .tabs button{flex:1 1 44%}
  .actionbar{position:static}
  .actionbar .go{flex:1 1 100%}
  .wrap{padding:16px 12px 60px}
@@ -394,23 +446,27 @@ textarea.code:focus{outline:2px solid var(--ink)}
 </header>
 <h1>数据结构刷题 · 课设代码 ＋ 选择问答</h1>
 <div class="sub">课设 18 题模板（原提交 80/80）· 期末手写代码冲刺 · 五套模拟卷 135 道选择/判断/填空/解答 · 老师确认考「代码填空和问答」</div>
-<div class="warn">三种刷法：① 课设/手写题先自己写再对答案；② 问答刷题即点即判，答错自动进错题本；③ 错题重练只刷错题，<b>连对 2 次自动消灭</b>，直到全部会为止。进度先存本机；在「问答刷题」里填同一个<b>同步ID</b>可跨设备同步错题本、已掌握和代码草稿（同步ID 即账号凭证，别用学号等易猜字符串）。</div>
+<div class="warn">四种刷法：① 课设/手写题先自己写再对答案；② 问答刷题即点即判，答错自动进错题本；③ 错题重练只刷错题，<b>连对 2 次自动消灭</b>，直到全部会为止；④ 公开题库（舞动 285 题，含官方测试用例，可直接在线判题），每题都带<b>相似题推荐</b>，不会做随时点「<b>我不会这个知识点，马上学</b>」看步骤 / 分析 / 代码 / 流程图。进度先存本机；登录账号（密码）后跨设备同步错题本、已掌握和代码草稿。</div>
 <div class="prog">进度：<b id="stat"></b></div>
 <div class="actionbar">
   <button class="go" onclick="startPractice('code')">▶ 一键刷题 · 课设代码</button>
   <button class="go" onclick="startPractice('hw')">▶ 一键刷题 · 手写代码</button>
   <button class="go" onclick="startPractice('quiz')">▶ 一键刷题 · 问答刷题</button>
+  <button class="go" onclick="startPractice('bank')">▶ 一键刷题 · 公开题库</button>
 </div>
 <div class="tabs" id="tabs">
   <button id="tab-p" class="on" onclick="tab('p')">课设代码 18 题</button>
   <button id="tab-w" onclick="tab('w')">手写代码冲刺</button>
   <button id="tab-q" onclick="tab('q')">问答刷题 135 题</button>
+  <button id="tab-b" onclick="tab('b')">公开题库 """ + str(WD_N) + """ 题</button>
 </div>
 <div id="list-p"></div>
 <div id="list-w" style="display:none"></div>
 <div id="quiz" style="display:none"></div>
+<div id="list-b" style="display:none"></div>
 <div id="practice" style="display:none"></div>
 </div>
+<div id="modal" class="modal" onclick="if(event.target===this)closeModal()"><div id="modal-body" class="modal-body"></div></div>
 <script>
 var DATA = """ + js(data) + """;
 var KEY = "bfu_codesign_v1";
@@ -449,7 +505,153 @@ function saveObj(base, obj){
 }
 var done = loadObj(KEY);
 var codes = loadObj(CK);
-var MODE = "", CUR_CODE = null, CUR_HW = -1;
+var MODE = "", CUR_CODE = null, CUR_HW = -1, CUR_BANK = -1;
+/* ===== 舞动公开题库（285 题）：按需加载 quiz/wudong-bank.js ===== */
+var WD = null, BMAP = {}, BCAT = "全部", BKW = "";
+var BANK_TPL = "#include <bits/stdc++.h>\\nusing namespace std;\\n\\nint main() {\\n    \\n    return 0;\\n}\\n";
+function ensureBank(cb){
+  if(window.WD_BANK){ WD = window.WD_BANK; if(!BMAP.__init){ WD.list.forEach(function(t){ BMAP[t.id] = t; }); BMAP.__init = 1; } cb(); return; }
+  if(window.__wdLoading){ window.__wdCbs.push(cb); return; }
+  window.__wdLoading = 1; window.__wdCbs = [cb];
+  var s = document.createElement("script"); s.src = "wudong-bank.js";
+  s.onload = function(){
+    WD = window.WD_BANK; WD.list.forEach(function(t){ BMAP[t.id] = t; }); BMAP.__init = 1;
+    window.__wdLoading = 0; var cbs = window.__wdCbs || []; window.__wdCbs = [];
+    cbs.forEach(function(f){ try{ f(); }catch(e){} });
+  };
+  s.onerror = function(){
+    window.__wdLoading = 0;
+    var el = document.getElementById("list-b");
+    if(el){ el.style.display = ""; el.innerHTML = '<div class="warn">公开题库数据加载失败，请检查网络后刷新重试。</div>'; }
+  };
+  document.head.appendChild(s);
+}
+function bankDoneN(){ var n = 0; if(WD) WD.list.forEach(function(t){ if(done["b" + t.id]) n++; }); return n; }
+function bankWrongKeys(){ return Object.keys(codeWrong).filter(function(k){ return k.charAt(0) === "w" && codeWrong[k] && codeWrong[k].w > 0; }); }
+function simChipsInner(ids, skipId){
+  var h = "";
+  (ids || []).forEach(function(id){
+    if(skipId && Number(id) === Number(skipId)) return;
+    var t = BMAP[id]; if(!t) return;
+    h += '<button class="simchip" onclick="simChipClick(' + id + ')">' + esc(t.title) + ' <span style="color:var(--mid)">· ' + esc(t.cat) + '</span></button>';
+  });
+  return h;
+}
+function simChipClick(id){
+  if(MODE === "bank"){ if(!BMAP[id]) return; renderBankPractice({t: BMAP[id], reason: "相似题推荐：与刚做过的题同考点"}); window.scrollTo(0, 0); return; }
+  openBankTopic(id);
+}
+function openBankTopic(id){
+  tab("b");
+  ensureBank(function(){
+    var el = document.getElementById("bt" + id);
+    if(!el){
+      BCAT = "全部"; BKW = ""; var kw = document.getElementById("bkw"); if(kw) kw.value = "";
+      renderBList(); el = document.getElementById("bt" + id);
+    }
+    if(el){ el.classList.add("open"); if(el.scrollIntoView) el.scrollIntoView({block: "start"}); }
+  });
+}
+function simRelCode(pid){
+  var arr = (DATA.wdrel && DATA.wdrel.code) ? DATA.wdrel.code[pid] : null;
+  if(!arr || !arr.length) return "";
+  var h = "";
+  arr.forEach(function(x){ h += '<button class="simchip" onclick="openBankTopic(' + x[0] + ')">' + esc(x[1]) + '</button>'; });
+  return '<div class="simbox"><div class="st">相似题推荐（舞动公开题库，同考点，点一下直接去做，可在线判题）</div>' + h + '</div>';
+}
+function simRelHw(i){
+  var arr = (DATA.wdrel && DATA.wdrel.hw) ? DATA.wdrel.hw[i] : null;
+  if(!arr || !arr.length) return "";
+  var h = "";
+  arr.forEach(function(x){ h += '<button class="simchip" onclick="openBankTopic(' + x[0] + ')">' + esc(x[1]) + '</button>'; });
+  return '<div class="simbox"><div class="st">相似题巩固（舞动公开题库）</div>' + h + '</div>';
+}
+
+/* ===== 知识点讲解：我不会这个知识点，马上学（按需加载 quiz/wudong-learn.js） ===== */
+var LEARN = null, LMAP = {}, __learnLoading = 0, __learnCbs = [];
+function ensureLearn(cb){
+  if(LEARN){ cb(); return; }
+  if(__learnLoading){ __learnCbs.push(cb); return; }
+  __learnLoading = 1; __learnCbs = [cb];
+  var s = document.createElement("script"); s.src = "wudong-learn.js";
+  s.onload = function(){
+    LEARN = window.WD_LEARN || {list: []}; LMAP = {};
+    (LEARN.list || []).forEach(function(x){ LMAP[x.id] = x; });
+    __learnLoading = 0; var cbs = __learnCbs || []; __learnCbs = [];
+    cbs.forEach(function(f){ try{ f(); }catch(e){} });
+  };
+  s.onerror = function(){
+    __learnLoading = 0; __learnCbs = [];
+    alert("知识点讲解加载失败，请检查网络后重试");
+  };
+  document.head.appendChild(s);
+}
+function learnBtn(aid){
+  if(!aid) return "";
+  return '<div class="learnrow"><button class="learnbtn" onclick="openLearn(' + aid + ')">我不会这个知识点，马上学 →</button></div>';
+}
+function learnEsc(s){ return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+function learnInline(s){
+  s = String(s || "").replace(/&emsp;/g, "\\u3000\\u3000").replace(/&nbsp;/g, " ");
+  s = learnEsc(s);
+  s = s.replace(/\\*\\*([^*]+)\\*\\*/g, "<b>$1</b>");
+  return s;
+}
+/* 把舞动返回的讲解文本（#### 标题 / ``` 代码块 / &emsp; 段落）渲染成 HTML */
+function learnMdBlocks(txt){
+  var chunks = String(txt || "").replace(/\\r\\n/g, "\\n").split("```");
+  var h = "";
+  chunks.forEach(function(ch, idx){
+    if(idx % 2 === 1){
+      var code = ch.replace(/^[A-Za-z0-9_+#\\-]*\\s*\\n/, "").replace(/\\s+$/, "");
+      h += '<pre class="lcode">' + learnEsc(code) + '</pre>';
+      return;
+    }
+    var lines = ch.split("\\n"), buf = [];
+    function flush(){
+      if(!buf.length) return;
+      h += '<div class="lp">' + learnInline(buf.join("\\n")).replace(/\\n/g, "<br>") + '</div>';
+      buf = [];
+    }
+    lines.forEach(function(ln){
+      var t = ln.trim();
+      if(!t){ flush(); return; }
+      var hm = t.match(/^#{2,6}\\s*(.+)$/);
+      if(hm){ flush(); h += '<div class="lh">' + learnEsc(hm[1]) + '</div>'; return; }
+      var im = t.match(/^!\\[[^\\]]*\\]\\(([^)]+)\\)$/);
+      if(im){ flush(); return; }
+      if(/^[-*]\\s+/.test(t)){ buf.push("· " + t.replace(/^[-*]\\s+/, "")); return; }
+      buf.push(t);
+    });
+    flush();
+  });
+  return h;
+}
+function openLearn(aid){
+  ensureLearn(function(){
+    var L = LMAP[aid];
+    if(!L) return;
+    var h = '<button class="modal-x" onclick="closeModal()">×</button>'
+      + '<div class="qmeta"><span class="badge">知识点 · 马上学</span>' + (L.cat ? '<span class="badge">' + learnEsc(L.cat) + '</span>' : '') + '</div>'
+      + '<div class="lname">' + learnEsc(L.name) + '</div>';
+    if(L.desc) h += '<div class="lsec"><div class="lsec-t">题目 / 算法描述</div>' + learnMdBlocks(L.desc) + '</div>';
+    if(L.steps) h += '<div class="lsec"><div class="lsec-t">算法步骤</div>' + learnMdBlocks(L.steps) + '</div>';
+    if(L.ana) h += '<div class="lsec"><div class="lsec-t">算法分析（时间 / 空间复杂度）</div>' + learnMdBlocks(L.ana) + '</div>';
+    if(L.sample && L.sample.indexOf("```") >= 0){
+      h += '<div class="lsec"><div class="lsec-t">算法代码（C++）</div>' + learnMdBlocks(L.sample) + '</div>';
+    } else if(L.code){
+      h += '<div class="lsec"><div class="lsec-t">算法代码（C++）</div><pre class="lcode">' + learnEsc(L.code) + '</pre></div>';
+    }
+    if(L.imgs && L.imgs.length){
+      h += '<div class="lsec"><div class="lsec-t">算法流程图</div>' + L.imgs.map(function(im){
+        return '<div class="limg"><img loading="lazy" alt="' + learnEsc(im[0]) + '" src="' + learnEsc(im[1]) + '"></div>';
+      }).join("") + '</div>';
+    }
+    h += '<div class="lfoot"><button class="btn run" onclick="closeModal()">看完了，回去继续刷题</button><a href="https://dancingalgo.cn/" target="_blank" rel="noopener">去舞动看动画演示 ↗</a></div>';
+    document.getElementById("modal-body").innerHTML = h;
+    var m = document.getElementById("modal"); m.className = "modal on"; m.scrollTop = 0;
+  });
+}
 
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 /* ================= 在线编辑器 + 一键测试 ================= */
@@ -468,12 +670,14 @@ function saveCode(pid, ta){
   syncPush();
 }
 function resetCode(pid){
-  codes[pid] = DATA.judge[pid].skeleton || "";
+  var j = DATA.judge[pid];
+  codes[pid] = j ? (j.skeleton || "") : BANK_TPL;
   saveObj(CK, codes);
   syncPush();
   var ta = document.getElementById("code_" + pid);
-  ta.value = codes[pid];
-  document.getElementById("jr_" + pid).innerHTML = "";
+  if(ta) ta.value = codes[pid];
+  var jr = document.getElementById("jr_" + pid);
+  if(jr) jr.innerHTML = "";
 }
 function normOut(s){
   var CR = String.fromCharCode(13), LF = String.fromCharCode(10), T = String.fromCharCode(9);
@@ -491,15 +695,16 @@ function diffHint(expect, got){
 }
 function runJudge(pid, btn){
   var res = document.getElementById("jr_" + pid);
-  var sk = DATA.judge[pid];
-  if(!sk){ res.innerHTML = '<div class="jmsg">该题暂无测试数据</div>'; return; }
+  var isBank = pid.charAt(0) === "w";
+  var sk = isBank ? null : DATA.judge[pid];
+  if(!isBank && !sk){ res.innerHTML = '<div class="jmsg">该题暂无测试数据</div>'; return; }
   var tries = parseInt(btn.getAttribute("data-tries") || "0", 10);
   btn.disabled = true; btn.textContent = "编译运行中…";
   res.innerHTML = '<div class="jmsg">发送代码到判题服务器…</div>';
   fetch(JUDGE_API + "/api/run", {
     method: "POST",
     headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({pid: pid, code: codes[pid]})
+    body: JSON.stringify({pid: pid, code: codes[pid] || ""})
   }).then(function(r){ return r.json().then(function(j){ return {st: r.status, j: j}; }); })
   .then(function(o){
     if(o.st === 503 && o.j && o.j.busy && tries < 2){
@@ -544,13 +749,122 @@ function tab(w){
   document.getElementById("tab-p").className = w==="p"?"on":"";
   document.getElementById("tab-w").className = w==="w"?"on":"";
   document.getElementById("tab-q").className = w==="q"?"on":"";
+  document.getElementById("tab-b").className = w==="b"?"on":"";
   document.getElementById("tabs").style.display = "";
   var pr = document.getElementById("practice");
   if(pr && w !== "practice"){ pr.style.display = "none"; }
   document.getElementById("list-p").style.display = w==="p"?"":"none";
   document.getElementById("list-w").style.display = w==="w"?"":"none";
   document.getElementById("quiz").style.display = w==="q"?"":"none";
+  var lb = document.getElementById("list-b");
+  if(lb) lb.style.display = w==="b"?"":"none";
   if(!(w === "q" && MODE === "quiz")) MODE = "";
+  if(w === "b") buildB();
+}
+/* ===== 公开题库列表 ===== */
+function buildB(){
+  ensureBank(function(){
+    var el = document.getElementById("list-b"); if(!el || el.getAttribute("data-built") === "1") { if(el) updateBankStat(); return; }
+    el.setAttribute("data-built", "1");
+    el.innerHTML = bankShell();
+    renderBList();
+  });
+}
+function bChipsHTML(){
+  var chips = '<button class="chip' + (BCAT === "全部" ? " on" : "") + '" onclick="setBCat(\\'全部\\')">全部 ' + WD.list.length + '</button>';
+  WD.cats.forEach(function(c){
+    var n = 0; WD.list.forEach(function(t){ if(t.cat === c) n++; });
+    if(n) chips += '<button class="chip' + (BCAT === c ? " on" : "") + '" onclick="setBCat(\\'' + c + '\\')">' + c + ' ' + n + '</button>';
+  });
+  return chips;
+}
+function bankShell(){
+  return '<div class="warn">舞动公开题库 ' + WD.list.length + ' 题（含官方测试用例，可直接在线写代码判题）。每题都带<b>相似题推荐</b>（按考点 + 题面文本相似度计算）和「<b>我不会这个知识点，马上学</b>」按钮；点标题展开题目 → 右侧写代码 → 「▶ 一键测试」。</div>'
+    + '<div class="bhead" id="bstat"></div>'
+    + '<div class="qfilters" id="bchips">' + bChipsHTML() + '</div>'
+    + '<div class="bhead"><input id="bkw" placeholder="搜标题 / 题面关键词，如：链表 逆置、KMP、哈夫曼" oninput="BKW=this.value.trim();renderBList()"></div>'
+    + '<div id="blist"></div>';
+}
+function setBCat(c){
+  BCAT = c;
+  var el = document.getElementById("bchips"); if(el) el.innerHTML = bChipsHTML();
+  renderBList();
+}
+function updateBankStat(){
+  var st = document.getElementById("bstat");
+  if(st && WD) st.innerHTML = '<span style="font-size:12px;color:var(--mid)">' + bankStatText() + '</span>';
+}
+function bankStatText(){
+  if(!WD) return "";
+  return "已掌握 " + bankDoneN() + " / " + WD.list.length + " 题 · 错题 " + bankWrongKeys().length + " 题";
+}
+function renderBList(){
+  var el = document.getElementById("blist"); if(!el || !WD) return;
+  var list = WD.list.filter(function(t){
+    if(BCAT !== "全部" && t.cat !== BCAT) return false;
+    if(BKW){
+      var s = (t.title + " " + t.kn + " " + t.desc + " " + t.cat).toLowerCase();
+      if(s.indexOf(BKW.toLowerCase()) < 0) return false;
+    }
+    return true;
+  });
+  var h = "";
+  if(!list.length) h = '<div class="warn">没有匹配的题目，换个关键词或分类试试。</div>';
+  list.forEach(function(t){ h += bankItemHTML(t, false); });
+  el.innerHTML = h;
+  saveObj(CK, codes);
+  list.forEach(function(t){ var e = document.getElementById("bt" + t.id); if(e && done["b" + t.id]) e.classList.add("done"); });
+  var st = document.getElementById("bstat");
+  if(st) st.innerHTML = '<span style="font-size:12px;color:var(--mid)">' + bankStatText() + ' · 当前筛选 ' + list.length + ' 题</span>';
+}
+function bankItemHTML(t, openInPractice){
+  var pid = "w" + t.id, key = "bt" + t.id;
+  if(!codes[pid]) codes[pid] = BANK_TPL;
+  var acc = t.sub ? Math.round(t.acc * 100 / t.sub) : 0;
+  var open = openInPractice ? " open" : "";
+  return '<div class="item' + open + '" id="' + key + '">'
+    + '<div class="item-head" onclick="toggle(\\'' + key + '\\')"><span class="no">' + t.id + '</span><span class="it-title">' + esc(t.title) + '</span>'
+    + '<span class="bdg">' + esc(t.cat) + '</span><span class="bdg">' + stars(t.deg + 1) + '</span><span class="bdg">' + (t.sub ? ("通过 " + acc + "%") : "暂无提交") + '</span>'
+    + '<span class="done-tag">已掌握</span><span class="arrow">▾</span></div>'
+    + '<div class="item-body"><div class="work"><div class="work-l">'
+    + (t.kn ? '<div class="hint">知识点：' + esc(t.kn) + '</div>' : '<div class="hint">分类：' + esc(t.cat) + '</div>')
+    + learnBtn(t.la)
+    + '<div class="desc">' + esc(t.desc) + '</div>'
+    + (t.inf ? '<div class="sec"><div class="sec-t">输入格式</div><div style="white-space:pre-wrap;font-size:13px">' + esc(t.inf) + '</div></div>' : '')
+    + (t.outf ? '<div class="sec"><div class="sec-t">输出格式</div><div style="white-space:pre-wrap;font-size:13px">' + esc(t.outf) + '</div></div>' : '')
+    + (t.ie ? '<div class="sec"><div class="sec-t">样例输入</div><pre>' + esc(t.ie) + '</pre></div>' : '')
+    + (t.oe ? '<div class="sec"><div class="sec-t">样例输出</div><pre>' + esc(t.oe) + '</pre></div>' : '')
+    + (t.nr && t.nr !== "无" ? '<div class="sec"><div class="sec-t">数据范围</div><div style="font-size:12.5px;color:var(--mid)">' + esc(t.nr) + '</div></div>' : '')
+    + '<div class="sec" style="color:var(--mid);font-size:12px">时间限制 ' + esc(t.tl) + ' · 内存限制 ' + esc(t.ml) + ' · <a href="https://dancingalgo.cn/detail/' + t.id + '" target="_blank" rel="noopener" style="color:inherit">在舞动打开原题 ↗</a></div>'
+    + '<div class="simbox"><div class="st">相似题推荐（同考点，点一下跳到那题）</div>' + simChipsInner(t.sim, t.id) + '</div>'
+    + '</div><div class="work-r">'
+    + '<div class="edbar"><button class="btn run" ' + (t.nc ? '' : 'disabled ') + 'onclick="runJudge(\\'' + pid + '\\',this)">▶ 一键测试</button><button class="btn ghost" onclick="resetCode(\\'' + pid + '\\')">重置模板</button><span class="edtip">' + (t.nc ? (t.nc + ' 个官方用例 · 服务器编译判题') : '平台未配置官方用例，暂不可在线判题') + '</span></div>'
+    + '<textarea class="code" id="code_' + pid + '" spellcheck="false" onkeydown="taKey(event,\\'' + pid + '\\')" onchange="saveCode(\\'' + pid + '\\',this)">' + esc(codes[pid] || BANK_TPL) + '</textarea>'
+    + '<div class="jres" id="jr_' + pid + '"></div>'
+    + '</div></div></div></div>';
+}
+function recommendBank(excludeId){
+  if(!WD) return null;
+  var ws = bankWrongKeys().filter(function(k){ return k !== "w" + excludeId; });
+  ws.sort(function(a, b){ return (codeWrong[b].w || 0) - (codeWrong[a].w || 0); });
+  for(var i = 0; i < ws.length; i++){ var t0 = BMAP[parseInt(ws[i].slice(1), 10)]; if(t0) return {t: t0, reason: "错题优先：这题你之前错了 " + codeWrong[ws[i]].w + " 次"}; }
+  if(excludeId && BMAP[excludeId]){
+    var cur = BMAP[excludeId], sims = cur.sim || [];
+    for(var j = 0; j < sims.length; j++){ var s = BMAP[sims[j]]; if(s && !done["b" + s.id]) return {t: s, reason: "相似题巩固：与《" + cur.title + "》同考点（相似度第 " + (j + 1) + "）"}; }
+  }
+  for(var k = 0; k < WD.list.length; k++){ var t = WD.list[k]; if(!done["b" + t.id] && t.id !== excludeId) return {t: t, reason: "按顺序推进：下一道还没掌握的题"}; }
+  var any = WD.list.filter(function(t){ return t.id !== excludeId; })[0];
+  return any ? {t: any, reason: "全部已掌握，巩固一题"} : null;
+}
+function renderBankPractice(rec){
+  if(!rec){ document.getElementById("practice").innerHTML = practiceHead("一键刷题 · 公开题库", bankDoneN(), WD ? WD.list.length : 0, bankWrongKeys().length) + '<div class="reccard">没有可推荐的题。</div>'; return; }
+  var t = rec.t; CUR_BANK = t.id; CUR_CODE = "w" + t.id;
+  document.getElementById("practice").innerHTML =
+    practiceHead("一键刷题 · 公开题库", bankDoneN(), WD.list.length, bankWrongKeys().length)
+    + '<div class="recline"><b>下一步推荐：</b>《' + esc(t.title) + '》· ' + esc(rec.reason) + '</div>'
+    + bankItemHTML(t, true)
+    + '<div id="nextbox" class="reccard">在右侧写好代码，点「▶ 一键测试」。全部用例通过会自动标为已掌握，并优先推荐同考点的相似题。</div>';
+  var pr = document.getElementById("practice"); if(pr.scrollIntoView) pr.scrollIntoView({block: "start"});
 }
 function stars(n){var s="";for(var i=0;i<n;i++)s+="★";return s}
 function toggle(id){var el=document.getElementById(id);el.classList.toggle("open")}
@@ -585,12 +899,12 @@ function problemHTML(p, openInPractice){
     ? `<div class="edbar"><button class="btn run" onclick="runJudge('${p.pid}',this)">▶ 一键测试</button><button class="btn ghost" onclick="resetCode('${p.pid}')">重置模板</button><span class="edtip">${sk.params?sk.params.length:0} 个官方用例 · 服务器编译判题</span></div><textarea class="code" id="code_${p.pid}" spellcheck="false" onkeydown="taKey(event,'${p.pid}')" onchange="saveCode('${p.pid}',this)">${esc(codes[p.pid] || skeleton)}</textarea><div class="jres" id="jr_${p.pid}"></div>`
     : `<div class="jmsg">编辑器数据未生成，可先对照右侧参考答案。</div>`;
   var open = openInPractice ? " open" : "";
-  return `<div class="item${open}" id="${key}"><div class="item-head" onclick="toggle('${key}')"><span class="no">${p.order<10?"0":""}${p.order}</span><span class="it-title">${esc(p.title)}</span><span class="done-tag">已掌握</span><span class="arrow">▾</span></div><div class="item-body"><div class="work"><div class="work-l"><div class="hint">考点：${esc(p.hint)}</div>${blankBox(p)}<div class="desc">${esc(p.desc)}</div>${fns}<div class="mark"><label><input type="checkbox" ${done[key]?"checked":""} onchange="mark('${key}',this)"> 已掌握（能独立写出来）</label></div></div><div class="work-r">${editor}</div></div></div></div>`;
+  return `<div class="item${open}" id="${key}"><div class="item-head" onclick="toggle('${key}')"><span class="no">${p.order<10?"0":""}${p.order}</span><span class="it-title">${esc(p.title)}</span><span class="done-tag">已掌握</span><span class="arrow">▾</span></div><div class="item-body"><div class="work"><div class="work-l"><div class="hint">考点：${esc(p.hint)}</div>${learnBtn(((DATA.wdrel || {}).learn || {}).code ? DATA.wdrel.learn.code[p.pid] : 0)}${blankBox(p)}${simRelCode(p.pid)}<div class="desc">${esc(p.desc)}</div>${fns}<div class="mark"><label><input type="checkbox" ${done[key]?"checked":""} onchange="mark('${key}',this)"> 已掌握（能独立写出来）</label></div></div><div class="work-r">${editor}</div></div></div></div>`;
 }
 function hwHTML(q, i, openInPractice){
   var key = "w" + i;
   var open = openInPractice ? " open" : "";
-  return `<div class="item${open}" id="${key}"><div class="item-head" onclick="toggle('${key}')"><span class="no">${i+1<10?"0":""}${i+1}</span><span class="it-title">${esc(q.t)} <span class="stars">${stars(q.star)}</span></span><span class="done-tag">已掌握</span><span class="arrow">▾</span></div><div class="item-body"><div class="hint">${esc(q.k)}</div><div class="desc">${esc(q.q)}</div><button class="btn" onclick="reveal('a${key}')">参考答案</button><pre id="a${key}" style="display:none">${esc(q.a)}</pre><div class="tip">易错点：${esc(q.tip)}</div><div class="mark"><label><input type="checkbox" ${done[key]?"checked":""} onchange="mark('${key}',this)"> 已掌握</label></div></div></div>`;
+  return `<div class="item${open}" id="${key}"><div class="item-head" onclick="toggle('${key}')"><span class="no">${i+1<10?"0":""}${i+1}</span><span class="it-title">${esc(q.t)} <span class="stars">${stars(q.star)}</span></span><span class="done-tag">已掌握</span><span class="arrow">▾</span></div><div class="item-body"><div class="hint">${esc(q.k)}</div>${learnBtn((((DATA.wdrel || {}).learn || {}).hw || [])[i])}${simRelHw(i)}<div class="desc">${esc(q.q)}</div><button class="btn" onclick="reveal('a${key}')">参考答案</button><pre id="a${key}" style="display:none">${esc(q.a)}</pre><div class="tip">易错点：${esc(q.tip)}</div><div class="mark"><label><input type="checkbox" ${done[key]?"checked":""} onchange="mark('${key}',this)"> 已掌握</label></div></div></div>`;
 }
 function updateStat(){
   var t=0;
@@ -668,7 +982,7 @@ function startWrongReview(){
 }
 function startPractice(type){
   if(type === "quiz"){
-    MODE = "quiz"; CUR_CODE = null; CUR_HW = -1;
+    MODE = "quiz"; CUR_CODE = null; CUR_HW = -1; CUR_BANK = -1;
     document.getElementById("practice").style.display = "none";
     document.getElementById("practice").innerHTML = "";
     pool = []; renderQ();
@@ -678,14 +992,36 @@ function startPractice(type){
     window.scrollTo(0, 0);
     return;
   }
-  MODE = type; CUR_CODE = null; CUR_HW = -1;
+  if(type === "bank"){
+    ensureBank(function(){
+      MODE = "bank"; CUR_CODE = null; CUR_HW = -1; CUR_BANK = -1;
+      document.getElementById("tabs").style.display = "none";
+      document.getElementById("list-p").style.display = "none";
+      document.getElementById("list-w").style.display = "none";
+      document.getElementById("list-b").style.display = "none";
+      document.getElementById("quiz").style.display = "none";
+      document.getElementById("list-p").innerHTML = "";
+      document.getElementById("list-w").innerHTML = "";
+      document.getElementById("quiz").innerHTML = "";
+      var lb = document.getElementById("list-b"); lb.innerHTML = ""; lb.removeAttribute("data-built");
+      var pr0 = document.getElementById("practice");
+      pr0.style.display = "";
+      renderBankPractice(recommendBank(-1));
+      if(pr0.scrollIntoView) pr0.scrollIntoView({block: "start"});
+      window.scrollTo(0, 0);
+    });
+    return;
+  }
+  MODE = type; CUR_CODE = null; CUR_HW = -1; CUR_BANK = -1;
   document.getElementById("tabs").style.display = "none";
   document.getElementById("list-p").style.display = "none";
   document.getElementById("list-w").style.display = "none";
+  document.getElementById("list-b").style.display = "none";
   document.getElementById("quiz").style.display = "none";
   document.getElementById("list-p").innerHTML = "";
   document.getElementById("list-w").innerHTML = "";
   document.getElementById("quiz").innerHTML = "";
+  var lb2 = document.getElementById("list-b"); lb2.innerHTML = ""; lb2.removeAttribute("data-built");
   var pr = document.getElementById("practice");
   pr.style.display = "";
   if(type === "code") renderCodePractice(recommendCode(null));
@@ -693,12 +1029,12 @@ function startPractice(type){
   if(pr.scrollIntoView) pr.scrollIntoView({block:"start"});
 }
 function exitPractice(){
-  MODE = ""; CUR_CODE = null; CUR_HW = -1;
+  var wasBank = (MODE === "bank"), wasHw = (MODE === "hw");
+  MODE = ""; CUR_CODE = null; CUR_HW = -1; CUR_BANK = -1;
   document.getElementById("practice").style.display = "none";
   document.getElementById("practice").innerHTML = "";
-  tab("p");
-  render();
-  buildPool();
+  if(wasBank){ tab("b"); }
+  else { tab(wasHw ? "w" : "p"); render(); buildPool(); }
   window.scrollTo(0, 0);
 }
 function practiceHead(title, doneN, totalN, wrongN){
@@ -730,11 +1066,39 @@ function renderHwPractice(rec){
 function showNextBox(msg, rec, type){
   var box = document.getElementById("nextbox"); if(!box) return;
   if(!rec){ box.innerHTML = `<b>${esc(msg)}</b><div class="recnext">全部题目已掌握 🎉</div> <button class="btn ghost" onclick="exitPractice()">返回题目列表</button>`; return; }
-  var label = type === "code" ? ("第 " + rec.p.order + " 题《" + rec.p.title + "》") : ("第 " + (rec.i+1) + " 题《" + DATA.handwritten[rec.i].t + "》");
-  var call = type === "code" ? "renderCodePractice(recommendCode(CUR_CODE))" : "renderHwPractice(recommendHw(CUR_HW))";
+  var label = type === "code" ? ("第 " + rec.p.order + " 题《" + rec.p.title + "》")
+    : type === "bank" ? ("《" + rec.t.title + "》")
+    : ("第 " + (rec.i+1) + " 题《" + DATA.handwritten[rec.i].t + "》");
+  var call = type === "code" ? "renderCodePractice(recommendCode(CUR_CODE))"
+    : type === "bank" ? "renderBankPractice(recommendBank(CUR_BANK))"
+    : "renderHwPractice(recommendHw(CUR_HW))";
   box.innerHTML = `<b>${esc(msg)}</b><div class="recnext"><span class="rec-label">下一步推荐</span><span class="rectitle">${esc(label)}</span><span class="recreason">${esc(rec.reason)}</span></div><button class="btn run" onclick="${call}">▶ 刷下一题（推荐）</button> <button class="btn ghost" onclick="exitPractice()">返回列表</button>`;
 }
+function onBankJudgeDone(pid, allPass){
+  var id = parseInt(pid.slice(1), 10), t = BMAP[id]; if(!t) return;
+  var key = "b" + id, msg;
+  if(allPass){
+    done[key] = true; delete codeWrong[pid];
+    msg = "✓ 全部用例通过，已自动标记「" + t.title + "」为已掌握";
+  } else {
+    codeWrong[pid] = {w: ((codeWrong[pid] && codeWrong[pid].w) || 0) + 1};
+    msg = "✗ 还有用例没过，已记入错题本（这题错 " + codeWrong[pid].w + " 次）";
+  }
+  saveObj(KEY, done); saveObj(CWKEY, codeWrong); syncPush();
+  var el = document.getElementById(key);
+  if(el){ el.classList.toggle("done", !!done[key]); }
+  var res = document.getElementById("jr_" + pid);
+  if(res && res.innerHTML.indexOf("simbox") < 0){
+    var h = allPass
+      ? '<div class="simbox"><div class="st">已掌握 → 相似题巩固（同考点，点一下跳到那题）</div>' + simChipsInner(t.sim, id) + '</div>'
+      : '<div class="simbox"><div class="st">这题没过 → 先刷同考点相似题（点一下跳到那题）</div>' + simChipsInner(t.sim, id) + '</div>';
+    res.innerHTML += h;
+  }
+  updateBankStat();
+  if(MODE === "bank" && pid === CUR_CODE){ showNextBox(msg, recommendBank(id), "bank"); }
+}
 function onJudgeDone(pid, allPass){
+  if(pid.charAt(0) === "w"){ onBankJudgeDone(pid, allPass); return; }
   if(MODE !== "code" || pid !== CUR_CODE) return;
   var p = DATA.problems.filter(function(x){ return x.pid === pid; })[0]; if(!p) return;
   var key = "p" + p.order, msg;
@@ -765,6 +1129,54 @@ function hwAnswer(ok){
 }
 /* ================= 问答刷题 + 错题本 ================= */
 var QZ = DATA.quiz;
+/* ===== 舞动公开选择题 846（按需加载 quiz/wudong-mc.js）===== */
+var WMC = null, MCMAP = {}, MC_SYNCED = false, __mcLoading = 0, __mcCbs = [];
+function ensureMc(cb){
+  if(WMC){ cb(); return; }
+  if(__mcLoading){ __mcCbs.push(cb); return; }
+  __mcLoading = 1; __mcCbs = [cb];
+  var s = document.createElement("script"); s.src = "wudong-mc.js";
+  s.onload = function(){
+    WMC = window.WD_MC || []; MCMAP = {};
+    WMC.forEach(function(m){ MCMAP[m.id] = m; });
+    __mcLoading = 0; var cbs = __mcCbs; __mcCbs = [];
+    cbs.forEach(function(f){ try{ f(); }catch(e){} });
+  };
+  s.onerror = function(){ __mcLoading = 0; __mcCbs = []; alert("公开选择题库加载失败，请检查网络后重试"); };
+  document.head.appendChild(s);
+}
+function syncMcIntoQZ(){
+  if(MC_SYNCED || !WMC) return;
+  MC_SYNCED = true;
+  WMC.forEach(function(m){ QZ.push({id: "m" + m.id, paper: "舞动", tn: "单选", q: m.q, o: m.o, a: m.a, e: m.e, topic: m.c, sim: m.sim, la: m.la || 0}); });
+}
+function mcSimBox(simIds){
+  if(!WMC) return "";
+  var h = "", n = 0;
+  (simIds || []).forEach(function(id){ var m = MCMAP[id]; if(!m || n >= 3) return; n++; h += '<button class="simchip" onclick="openMcModal(' + id + ')">' + esc(m.title) + '</button>'; });
+  if(!h) return "";
+  return '<div class="simbox"><div class="st">相似题推荐（同考点，点开直接练）</div>' + h + '</div>';
+}
+function openMcModal(id){
+  var m = MCMAP[id]; if(!m) return;
+  var h = '<button class="modal-x" onclick="closeModal()">×</button>'
+    + '<div class="qmeta"><span class="badge">相似题 · 舞动题库</span><span class="badge">' + esc(m.c || "") + '</span><span class="badge">' + esc(m.d || "") + '</span>' + (m.k ? '<span class="badge">' + esc(m.k) + '</span>' : '') + '</div>'
+    + '<div class="qtext">' + esc(m.q) + '</div>' + learnBtn(m.la) + '<div id="mcopts">';
+  m.o.forEach(function(o, i){ h += '<button class="opt" onclick="mcPick(' + id + ',' + i + ')">' + String.fromCharCode(65 + i) + '. ' + esc(o) + '</button>'; });
+  h += '</div><div id="mcres"></div>';
+  document.getElementById("modal-body").innerHTML = h;
+  document.getElementById("modal").className = "modal on";
+}
+function mcPick(id, i){
+  var m = MCMAP[id]; if(!m) return;
+  var btns = document.querySelectorAll("#mcopts .opt");
+  for(var k = 0; k < btns.length; k++){ btns[k].disabled = true; if(k === m.a) btns[k].className = "opt right"; else if(k === i) btns[k].className = "opt wrong"; }
+  var ok = i === m.a;
+  var h = '<div class="qexp">' + (ok ? "✓ 答对了" : "✗ 答错了，正确答案是 " + String.fromCharCode(65 + m.a)) + (m.e ? '　解析：' + esc(m.e) : '') + '</div>';
+  h += mcSimBox(m.sim);
+  document.getElementById("mcres").innerHTML = h;
+}
+function closeModal(){ document.getElementById("modal").className = "modal"; }
 var wrong = loadObj(WKEY); // id -> {w:错次, s:连对}
 var codeWrong = loadObj(CWKEY);
 var hwWrong = loadObj(HWKEY);
@@ -1035,6 +1447,7 @@ function selChip(kind, val){
   if(kind==="paper") F.paper = (F.paper===val?"all":val);
   else if(kind==="tn") F.tn = (F.tn===val?"all":val);
   else F.onlyW = !F.onlyW;
+  if(F.paper === "舞动" && !WMC){ ensureMc(function(){ syncMcIntoQZ(); buildPool(); }); return; }
   buildPool();
 }
 function toggleRnd(){ F.rnd=!F.rnd; buildPool(); }
@@ -1082,6 +1495,7 @@ function filterHTML(){
   h+='<div class="qfilters"><span style="font-size:12px;color:var(--mid);align-self:center">卷：</span>';
   h+='<button class="chip '+(F.paper==="all"?"on":"")+'" onclick="selChip(\\'paper\\',\\'all\\')">全部</button>';
   papers.forEach(function(p){ h+='<button class="chip '+(F.paper===p?"on":"")+'" onclick="selChip(\\'paper\\',\\''+p+'\\')">卷'+p+'</button>'; });
+  h+='<button class="chip '+(F.paper==="舞动"?"on":"")+'" onclick="selChip(\\'paper\\',\\'舞动\\')">舞动题库 846</button>';
   h+='<span style="font-size:12px;color:var(--mid);align-self:center;margin-left:8px">题型：</span>';
   h+='<button class="chip '+(F.tn==="all"?"on":"")+'" onclick="selChip(\\'tn\\',\\'all\\')">全部</button>';
   tns.forEach(function(t){ h+='<button class="chip '+(F.tn===t?"on":"")+'" onclick="selChip(\\'tn\\',\\''+t+'\\')">'+t+'</button>'; });
@@ -1118,10 +1532,11 @@ function renderQ(){
   var qtext = esc(q.q);
   if(q.tn === "填空") qtext = qtext.replace(/_{2,}/g, function(m){ return '<span class="blankmark">'+m+'</span>'; });
   h+='<div class="qcard">'
-    +'<div class="qmeta"><span class="badge">卷'+q.paper+'</span><span class="badge">'+q.tn+'</span>'
+    +'<div class="qmeta">'+(q.paper==="舞动"?'<span class="badge">舞动题库</span>':'<span class="badge">卷'+q.paper+'</span>')+'<span class="badge">'+q.tn+'</span>'
     +(q.topic?'<span class="badge">'+esc(q.topic)+'</span>':'')
     +(wr?'<span class="badge bad">已错 '+wr.w+' 次</span>':'')
     +'<span style="margin-left:auto">第 '+(qi+1)+' / '+pool.length+' 题</span></div>'
+    +learnBtn(q.la)
     +'<div class="qtext">'+qtext+'</div>';
   if(q.o){ // 单选/判断：即点即判
     q.o.forEach(function(o,i){
@@ -1136,6 +1551,7 @@ function renderQ(){
     if(picked!==null){
       var ok = picked===q.a;
       h+='<div class="qexp">'+(ok?"✓ 答对了":"✗ 答错了，已记入错题本")+(q.e?'　解析：'+esc(q.e):'')+'</div>';
+      if(!ok && q.sim) h += mcSimBox(q.sim);
       h+='<div class="qbtns"><button class="btn" onclick="nextQ()">'+(qi+1<pool.length?"下一题 →":"看结果")+'</button></div>';
     }
   } else { // 填空/解答：自评

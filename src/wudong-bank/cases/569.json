@@ -1,0 +1,1 @@
+{"id":569,"title":"查找指定元素的位置和次数","test_number":6,"cases":[{"input":"3 5 2 5 7 5 9 5\n5","expect":"4"},{"input":"1 2 3 4 6\n9","expect":"0"},{"input":"7 1 2 3 4 5\n7","expect":"1"},{"input":"5 5 5 5\n5","expect":"4"},{"input":"9\n9","expect":"1"},{"input":"9\n8","expect":"0"}]}

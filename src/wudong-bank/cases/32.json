@@ -1,0 +1,1 @@
+{"id":32,"title":"按照先序遍历的顺序建立二叉链表","test_number":5,"cases":[{"input":"C##E##D#F##","expect":"DF"},{"input":"#","expect":""},{"input":"##C##","expect":""},{"input":"D##E##CF##G##","expect":"FCG"},{"input":"#C##D##","expect":""}]}

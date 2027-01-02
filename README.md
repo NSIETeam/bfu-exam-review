@@ -20,6 +20,7 @@
 | 记忆卡 | 口诀速记、章节主线、必背要点、公式速记、真题记忆 | 637 张 |
 | 快速复习 | 六科考前 1 小时单页速记（自包含 HTML） | 6 份 |
 | 数电补充包 | 合并原稿 Word、68 张矢量 SVG、实验照片、一键 ZIP | 81 文件 |
+| 舞动公开题库 | 数据结构编程题 285（官方用例 1,399）+ 选择题 843 + 算法知识点讲解 156（步骤/分析/代码/流程图 161 张） | 1,284 题 |
 
 ### 在线工具（均为单文件、离线可用，进度存本机 localStorage）
 
@@ -28,6 +29,7 @@
 - `quiz/mao.html` — 毛概刷题站：导论 + 8 章、7 类题型、错题变式复习（279 题）；**「冲刺」页内置 A 卷真实卷面、15 条高频考点与五天节奏、分段计时与主观题模板；「图谱」页按章→考点显示掌握度并支持只刷单个考点**
 - `files/习概/习概_2026秋答题纸.pdf`、`files/习概/习概_2026秋各章知识要点.docx` — 官方答题纸（单选 20×1＋多选 5×2＋简答 4×5＋论述 3选2×10＋材料 2×15）与老师 168 条Ⅰ/Ⅱ/Ⅲ分层考点原件
 - `quiz/stem.html` — 理工科题库：概率论 65 / 数据结构 135 / 计组 157 / 数电 105，支持章节筛选、套卷实战、错题本、快捷键（462 题）
+- `quiz/codesign.html` — 数据结构刷题站（四种刷法）：课设 18 题（原提交 80/80 模板 + 官方用例在线判题）、手写代码冲刺 14 题、五套模拟卷问答 135 题、**舞动公开题库 285 编程题（官方用例 1,399 个，可直接在线判题）**；每题带**相似题推荐**（同考点，点一下跳过去做）、**「我不会这个知识点，马上学」**（弹层看算法步骤 / 复杂度分析 / C++ 代码 / 流程图）、**舞动公开选择题 846 题**并入问答筛选；错题本、已掌握、代码草稿支持账号同步
 - `ebbinghaus/index.html` — 艾宾浩斯遗忘曲线复习套件：5 分钟 → 30 分钟 → 12 小时 → 1 / 2 / 4 / 7 / 15 / 30 天九次间隔，三档自评（忘了 / 模糊 / 记住）、今日队列、30 天打印打卡表、进度 JSON 导入导出（637 张卡）
 - `ebbinghaus/30天打卡表.html` — 可单独打印的纸质打卡表
 - `ebbinghaus/艾宾浩斯复习套件.zip` — 套件离线打包下载
@@ -39,16 +41,19 @@
 .
 ├── index.html                 # 资料下载首页（含适用范围声明）
 ├── files/                     # 42 份 PDF + 六科快速复习 + 数电原稿/矢量图/ZIP
-├── quiz/                      # 4 个单文件刷题页（xi / mao / stem）
+├── quiz/                      # 刷题页：xi / mao / stem / codesign（+ 按需加载的 wudong-bank/mc/learn.js、wd-flow/ 流程图）
 ├── ebbinghaus/                # 艾宾浩斯复习套件、打卡表、卡片数据、ZIP
 ├── src/
 │   ├── xi-quiz/               # 习概刷题站源码与题库
 │   ├── mao-quiz/              # 毛概刷题站源码与题库
 │   ├── stem-quiz/data/bank.json  # 理工科 462 题结构化题库
+│   ├── wudong-bank/           # 舞动公开题库：topics / mc / learn / experiments / related / cases
 │   └── ebbinghaus/data/       # 口诀章节数据、速记页、卡片数据
 └── scripts/
     ├── build_quiz.py          # 重建习概/毛概单文件刷题站
     ├── build_stem_quiz.py     # 重建理工科刷题页
+    ├── wudong_bank_build.py   # 舞动题库整理：分类 + TF-IDF 相似题 + 知识点关联 + wudong-*.js
+    ├── build_codesign.py      # 重建数据结构刷题站 quiz/codesign.html
     ├── build_ebbinghaus.py    # 从题库与速记生成记忆卡
     └── build_ebbinghaus_html.py # 生成套件页面、打卡表与 ZIP
 ```
@@ -90,6 +95,8 @@ python3 scripts/build_ebbinghaus_html.py
 - `server/wrongbook_server.py`：单文件 Python 标准库服务：注册/登录（`/api/auth/*`）、条目级 LWW 同步（`/api/wb`，删除留墓碑）、主站整包同步（`/api/cloud`）与 C++ 判题（`/api/run`）。
 - `src/cloud/cloud-config.js` 的 `window.BFU_CLOUD.api` 指向同步地址；留空则退化为纯本地。
 - 判题数据（股票数据集 `data/` 与官方用例 `cases/<pid>.json`）只部署在服务器 `/opt/bfu-judge/`，不进仓库；编译与运行子进程降权到 `nobody` 并限制 CPU / 内存 / 文件大小。
+- 判题支持两种模式：课设 18 题为「文件读写 + result.txt」模式（`cases/<4位pid>.json`），舞动公开题库 285 题为 ACM 标准输入输出模式（`cases/w<id>.json`，`{"mode":"acm","cases":[{input,expect}]}`），输出比较去行尾空白、单用例输出截断 600 字。
+- 题库数据来源为舞动算法公开接口（题目、选择题、官方用例回显、算法知识点讲解），整理脚本 `scripts/wudong_bank_build.py` 只读本机原始采集目录，原始响应不入库。
 
 ## 许可
 

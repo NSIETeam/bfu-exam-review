@@ -1,0 +1,1 @@
+{"id":160,"title":"猴子选大王问题","test_number":5,"cases":[{"input":" 4\n8 3\n0 0","expect":"2 7 3 10 9 1 6 5\n3 6 1 5 2 8 4 7"},{"input":" 4\n8 3\n9 2\n3 1\n3 4\n0 0","expect":"2 7 3 10 9 1 6 5\n3 6 1 5 2 8 4 7\n2 4 6 8 1 5 9 7 3\n1 2 3\n1 3 2"},{"input":"2\n0 0","expect":"1 5 3"},{"input":"1\n0 0","expect":"3 4"},{"input":"7\n0 0","expect":"3"}]}

@@ -1,0 +1,1 @@
+{"id":582,"title":"在有序单链表中查找下界","test_number":5,"cases":[{"input":"4\n1 3 3 7","expect":""},{"input":"5","expect":""},{"input":"3\n1 3 3 7","expect":""},{"input":"-2\n1 3 3 7","expect":""},{"input":"8\n1 3 3 7","expect":""}]}

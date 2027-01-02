@@ -1,0 +1,1 @@
+{"id":146,"title":"基于二叉链表的二叉树最长路径的求解","test_number":5,"cases":[{"input":"cd00e00f00ig00h00\nabd00e00cf00g00\n0","expect":"cd\n3\nabd"},{"input":"cd00e00f00ig00h00\nabd00e00cf00g00\nab00c00\nabcd00000\nab00ca0b000\n0","expect":"cd\n3\nabd\n2\nab\n4\nabcd\n4\nacab"},{"input":"Y000N00\n0","expect":"Y"},{"input":"00M0A00\n0","expect":"A"},{"input":"A000LM000\n0","expect":"A"}]}

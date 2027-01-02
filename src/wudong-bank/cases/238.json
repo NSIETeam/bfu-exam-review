@@ -1,0 +1,1 @@
+{"id":238,"title":"递归查找最近公共祖先","test_number":5,"cases":[{"input":"0C00D00\nB C\nFBA00DC00E00G0IH000\nA E\n0","expect":""},{"input":"A00DC00E00G0IH000\nA E\n0","expect":""},{"input":"C00D00E00\nA D\n0","expect":""},{"input":"Z0000\nY Z\n0","expect":""},{"input":"N0P00\nN P\n0","expect":""}]}

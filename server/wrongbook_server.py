@@ -332,6 +332,49 @@ def run_one(exe, work, case, base_stocks, has_data):
     return out, ok
 
 
+def run_acm(exe, work, case):
+    """ACM 模式（公开题库）：stdin 喂入输入，捕获 stdout 与期望输出比较。"""
+    data = (case.get("input") or "").encode("utf-8")
+    kw = dict(cwd=work, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+              env=_child_env(work), preexec_fn=lambda: _set_limits(6, 512, 8))
+    if hasattr(os, "geteuid"):
+        kw["process_group"] = 0
+    if DROP_IDS is not None:
+        kw["user"] = DROP_IDS[0]
+        kw["group"] = DROP_IDS[1]
+        kw["extra_groups"] = []
+    p = subprocess.Popen([exe], **kw)
+    try:
+        out, _ = p.communicate(input=data, timeout=5)
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(p.pid, signal.SIGKILL)
+        except Exception:
+            try:
+                p.kill()
+            except Exception:
+                pass
+        try:
+            p.communicate(timeout=2)
+        except Exception:
+            pass
+        return "[运行超时]", False
+    s = (out or b"")[:MAX_OUT * 2].decode("utf-8", "replace")
+    ok = norm(s) == norm(case.get("expect") or "")
+    return s, ok
+
+
+def _clip(s, n=600):
+    s = s or ""
+    return s if len(s) <= n else s[:n] + "\n…（已截断）"
+
+
+def _acm_param(case):
+    """ACM 用例的预览：输入首行（截到 40 字）。"""
+    first = (case.get("input") or "").split("\n", 1)[0].strip()
+    return (first[:40] + ("…" if len(first) > 40 else "")) or "(空)"
+
+
 class H(BaseHTTPRequestHandler):
 
     def _cors(self):
@@ -570,7 +613,7 @@ class H(BaseHTTPRequestHandler):
             return self._json(400, {"error": "bad code"})
         pid = str(body.get("pid") or "")
         legacy = "files" in body or "cases" in body
-        if re.fullmatch(r"\d{4,5}", pid) and os.path.exists(os.path.join(CASES_DIR, pid + ".json")) and not legacy:
+        if re.fullmatch(r"(?:w\d{1,5}|\d{4,5})", pid) and os.path.exists(os.path.join(CASES_DIR, pid + ".json")) and not legacy:
             out = self._judge_guarded(lambda: self._run_pid(pid, code))
             if out.get("busy"):
                 return self._json(503, out)
@@ -703,32 +746,40 @@ class H(BaseHTTPRequestHandler):
         if not os.path.isdir(DATA_DIR):
             return {"error": "服务端题库数据未部署"}
         prob = load_cases(pid)
+        acm = prob.get("mode") == "acm"
         cases = prob.get("cases") or []
         work = tempfile.mkdtemp(prefix="judge_")
         try:
-            shutil.copytree(DATA_DIR, work, dirs_exist_ok=True)
-            _own_work(work)
+            if acm:
+                _own_work(work)
+            else:
+                shutil.copytree(DATA_DIR, work, dirs_exist_ok=True)
+                _own_work(work)
             c = H._compile(work, code)
             if "compile_err" in c or "error" in c:
                 return c
-            base_stocks = open(os.path.join(DATA_DIR, "stocks.txt"), "rb").read()
-            outputs, expects, oks = [], [], []
+            base_stocks = b"" if acm else open(os.path.join(DATA_DIR, "stocks.txt"), "rb").read()
+            outputs, expects, oks, params = [], [], [], []
             timed_out = False
             for case in cases:
                 if timed_out:
                     # 同一程序前面用例已死循环超时，后续不再重复等超时
                     outputs.append("[运行超时]")
                     oks.append(False)
-                    expects.append(case.get("expect") or "")
+                    expects.append(_clip(case.get("expect") or "") if acm else (case.get("expect") or ""))
+                    params.append(_acm_param(case) if acm else case.get("param", ""))
                     continue
-                out, ok = run_one(c["exe"], work, case, base_stocks, True)
+                if acm:
+                    out, ok = run_acm(c["exe"], work, case)
+                else:
+                    out, ok = run_one(c["exe"], work, case, base_stocks, True)
                 if out == "[运行超时]":
                     timed_out = True
-                outputs.append(out)
+                outputs.append(_clip(out) if acm else out)
                 oks.append(bool(ok))
-                expects.append("" if ok else (case.get("expect") or ""))
-            return {"outputs": outputs, "expects": expects, "oks": oks,
-                    "params": [x.get("param", "") for x in cases]}
+                expects.append("" if ok else (_clip(case.get("expect") or "") if acm else (case.get("expect") or "")))
+                params.append(_acm_param(case) if acm else case.get("param", ""))
+            return {"outputs": outputs, "expects": expects, "oks": oks, "params": params}
         finally:
             shutil.rmtree(work, ignore_errors=True)
 

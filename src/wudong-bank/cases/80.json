@@ -1,0 +1,1 @@
+{"id":80,"title":"括号的匹配","test_number":5,"cases":[{"input":")]#","expect":"h"},{"input":"([))[[[))[#","expect":"ot match"},{"input":"]()((]](((#[)#","expect":"ot match"},{"input":"[(]]([)([([#","expect":"ot match"},{"input":")))]])#]]]#","expect":"ot match"}]}

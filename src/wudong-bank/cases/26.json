@@ -1,0 +1,1 @@
+{"id":26,"title":"BF算法","test_number":5,"cases":[{"input":"cNcteWBiPTbJnUBexWmtJFjQbc\noYrIrrcPSta\n4","expect":"配的子串"},{"input":"cdefg\ncde\n3","expect":""},{"input":"lloworld\nworld\n7","expect":"配的子串"},{"input":"ple banana\npear\n1","expect":"配的子串"},{"input":"aaabbaba\nabb\n1","expect":""}]}

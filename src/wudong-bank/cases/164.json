@@ -1,0 +1,1 @@
+{"id":164,"title":"基于二叉链表的二叉树高度的计算","test_number":5,"cases":[{"input":"cd00e00f00ig00h00\nabd00e00cf00g00\n0","expect":""},{"input":"cd00e00f00ig00h00\nabd00e00cf00g00\nab00c00\nabcd00000\nab00ca0b000\n0","expect":"2\n4\n4"},{"input":"00N00\n0","expect":""},{"input":"M0000\n0","expect":""},{"input":"C00G00L00\n0","expect":""}]}

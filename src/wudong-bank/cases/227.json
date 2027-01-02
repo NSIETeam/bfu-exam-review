@@ -1,0 +1,1 @@
+{"id":227,"title":"力扣743 网络延迟时间","test_number":5,"cases":[{"input":"2\n3\n2 1 1\n2 3 1\n3 4 1","expect":""},{"input":"1\n5\n1 2 1\n2 3 1\n1 4 1\n4 5 1\n3 5 1","expect":""},{"input":"2\n6\n1 2 1\n1 3 2\n1 4 3\n2 1 1\n2 3 1\n2 4 1","expect":""},{"input":"3\n2\n3 1 2\n3 2 1","expect":""},{"input":"1\n3\n1 2 1\n2 3 1\n3 4 1","expect":""}]}

@@ -1,0 +1,1 @@
+{"id":14,"title":"双向链表的删除","test_number":6,"cases":[{"input":"1 2 3 4 5\n2","expect":"4 5"},{"input":"51 85 4 88\n3","expect":"5 88"},{"input":"24 82 27 89 21 55 10 100 33\n3","expect":"2 89 21 55 10 100 33"},{"input":"14 1 29 59 67\n2","expect":"9 59 67"},{"input":"69 71 71\n2","expect":"1"},{"input":"1 2 3 4 5\n6","expect":""}]}

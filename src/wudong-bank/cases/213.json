@@ -1,0 +1,1 @@
+{"id":213,"title":"力扣25 K个一组翻转链表","test_number":5,"cases":[{"input":"1 2 3 4 5\n2","expect":"4 3 5"},{"input":"1 2 3 4 5\n3","expect":"1 4 5"},{"input":"5\n1","expect":""},{"input":"1 2 3\n4","expect":"3"},{"input":"1 2 3 4\n4","expect":"2 1"}]}

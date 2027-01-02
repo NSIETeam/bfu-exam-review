@@ -1,0 +1,1 @@
+{"id":84,"title":"直接插入排序","test_number":7,"cases":[{"input":"1 5 4 6 8 9 7 2 3","expect":"3 4 5 6 7 8 9"},{"input":"5 4 3 2 1","expect":"3 4 5"},{"input":"6 5 4 3 2 1","expect":"3 4 5 6"},{"input":"2 1","expect":""},{"input":"3 1 2","expect":"3"},{"input":"2 3 5 4","expect":"4 5"},{"input":"2 3 5 4","expect":"4 5"}]}

@@ -1,0 +1,1 @@
+{"id":40,"title":"根据哈夫曼树求哈夫曼编码","test_number":5,"cases":[{"input":"s6\nt6\nu6","expect":"\nt 11\nu 0"},{"input":"a5\nb7\nc8\nd9\ne15","expect":"0\nb 101\nc 00\nd 01\ne 11"},{"input":"m2\nn2\np3\nq3","expect":"\nn 01\np 10\nq 11"},{"input":"x1\ny2\nz4","expect":"\ny 01\nz 1"},{"input":"b3\nc5","expect":"c 1"}]}
