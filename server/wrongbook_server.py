@@ -37,7 +37,7 @@ def norm(s):
     """与前端 normOut 一致：去 CR，去每行行尾空格/Tab，去整体行尾空白。"""
     s = s.replace("\r", "")
     lines = [re.sub(r"[ \t]+$", "", x) for x in s.split("\n")]
-    return re.sub(r"[ \t]+$", "", "\n".join(lines))
+    return "\n".join(lines).strip(" \t\n")
 
 def load_cases(pid):
     with _lock:
