@@ -1,0 +1,365 @@
+# -*- coding: utf-8 -*-
+"""构建 数据结构课程设计练习站 quiz/codesign.html
+数据源：
+  舞动算法导出/scrape/desc_01..18.txt  题面
+  舞动算法导出/数据结构26秋-课程设计_提交包/.../编程_*.cpp  参考答案（已通过 80/80）
+"""
+import re, os, json, glob
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(os.path.dirname(ROOT), "舞动算法导出")
+CPP_DIR = os.path.join(SRC, "数据结构26秋-课程设计_提交包", "数据结构26秋", "240205606_瞿铭")
+SCRAPE = os.path.join(SRC, "scrape")
+
+# (order, pid, 题目文件名关键, 组, 一句话考点)
+PROBLEMS = [
+    (1,  "2063", "股票基本信息的存储",       "list",  "顺序表初始化＋文件解析（# 分段、冒号取值、\\r 清理）"),
+    (2,  "2064", "股票基本信息的删除",       "list",  "顺序表删除＋元素前移＋深拷贝 detail"),
+    (3,  "2065", "股票基本信息的修改",       "list",  "顺序表按简称定位＋字段修改＋回写文件"),
+    (4,  "2137", "基于顺序查找的股票信息查找", "search", "顺序查找＋ ASL 计算"),
+    (5,  "2127", "基于折半查找的股票信息查找", "search", "先排序再折半＋递归折半＋ASL"),
+    (6,  "2128", "基于二叉排序树的股票信息查找","search", "BST 插入/查找＋平均查找长度"),
+    (7,  "1953", "基于B树的股票信息查找",    "search", "B-树查找＋插入分裂＋ASL"),
+    (8,  "2129", "基于字典树的股票信息查找",  "search", "Trie 建树＋前缀定位＋ASL"),
+    (9,  "2130", "基于开放地址法的股票信息散列查找","search","散列函数＋线性探测插入/查找＋ASL"),
+    (10, "2131", "基于链地址法的股票信息散列查找","search","链地址法插入/查找＋ASL"),
+    (11, "2139", "基于直接插入排序的股票成交量统计","sort","筛选＋直接插入排序"),
+    (12, "2140", "基于快速排序的股票交易量统计", "sort", "Partition＋递归快排"),
+    (13, "2132", "基于堆排序的股票成交量统计",  "sort",  "筛调整 HeapAdjust＋自底向上建堆"),
+    (14, "2133", "基于归并排序的股票成交量统计", "sort", "Merge＋二路归并递归"),
+    (15, "2066", "基于规则的股票信息实体识别",  "graph", "BF 串匹配＋规则实体识别"),
+    (16, "2067", "基于规则的股票信息关系抽取",  "graph", "多位置 BF 匹配＋关系抽取"),
+    (17, "2068", "基于邻接表的股票知识图谱构建","graph", "顶点定位＋邻接表建图＋输出"),
+    (18, "2069", "基于知识图谱的股票推荐",     "graph", "图中定位实体＋邻接关系推荐"),
+]
+
+FNS = {
+    "2063": ["InitList", "ReadDetail", "ReadFile"],
+    "2064": ["DeleteStock"],
+    "2065": ["ModifyStock"],
+    "2137": ["SequentialSearch", "GetASL"],
+    "2127": ["BubbleSort", "BinarySearch", "GetASL"],
+    "2128": ["InsertBST", "SearchBST", "GetASL"],
+    "2129": ["BuildTree", "SearchPrefixNode", "GetASL"],
+    "1953": ["SearchBTree", "InsertBTree", "GetASL"],
+    "2130": ["Hash", "HTInsert", "SearchHash", "GetASL"],
+    "2131": ["Hash", "ListInsert", "SearchHL", "GetASL"],
+    "2139": ["FilterStocksByDate", "InsertSort"],
+    "2140": ["FilterStocksByCityAndDate", "Partition", "QuickSort"],
+    "2132": ["FilterStocks", "HeapAdjust", "CreatHeap"],
+    "2133": ["Merge", "MergeSort"],
+    "2066": ["BF", "EntityRecognition"],
+    "2067": ["BF", "findAllMatches", "RelationExtraction"],
+    "2068": ["LocateVex", "CreateAdjList", "CreateUDG", "PrintGraph"],
+    "2069": ["findVex", "SearchByEntity"],
+}
+
+def find_cpp(pid):
+    fs = glob.glob(os.path.join(CPP_DIR, f"编程_{pid}_*.cpp"))
+    assert fs, pid
+    return fs[0]
+
+def extract_fn(src, name):
+    """同名函数的全部定义（递归版+包装版都收），按出现顺序拼接。"""
+    out = []
+    pat = re.compile(r'^[ \t]*(?:[\w:<>*&\s]+?)\b' + re.escape(name) +
+                     r'\s*\([^;{]*\)\s*(?:const\s*)?\{', re.M)
+    for m in pat.finditer(src):
+        i = m.end() - 1
+        depth = 0
+        for j in range(i, len(src)):
+            if src[j] == '{': depth += 1
+            elif src[j] == '}':
+                depth -= 1
+                if depth == 0:
+                    start = m.start()
+                    while start > 0 and src[start-1] != '\n': start -= 1
+                    out.append(src[start:j+1])
+                    break
+    if not out:
+        return None
+    seen, uniq = set(), []
+    for x in out:
+        if x not in seen:
+            seen.add(x); uniq.append(x)
+    return "\n\n".join(uniq)
+
+# 包装函数依赖的文件内部辅助函数，拼到对应题答案末尾
+EXTRA = {
+    ("2140", "QuickSort"): "static void quickRec(SortList& SL, int low, int high, int& kcn, int& rmn) {\n    if (low >= high) return;\n    int p = Partition(SL, low, high, kcn, rmn);\n    quickRec(SL, low, p - 1, kcn, rmn);\n    quickRec(SL, p + 1, high, kcn, rmn);\n}",
+}
+
+CHROME = ("编程题", "简单", "中等", "困难", "实验已结束", "算法小精灵",
+          "问题描述", "填入测试用例", "测试用例", "测试结果", "用例 1", "用例 2",
+          "清空", "填一组关键参数，点「运行」会依次跑完所有用例",
+          "代码", "语言", "重置", "题目", "我的提交", "返回")
+
+def parse_desc(n):
+    txt = open(os.path.join(SCRAPE, f"desc_{n:02d}.txt"), encoding="utf-8-sig").read()
+    lines = [l.rstrip() for l in txt.splitlines()]
+    # 标题 = 第一个非空行
+    title = next(l for l in lines if l.strip())
+    body, keep = [], False
+    for l in lines:
+        s = l.strip()
+        if s == "任务描述": keep = True
+        if s.startswith("代码") or s == "测试用例": keep = False
+        if keep and s and s not in CHROME and s not in ("示例 1", "示例 2"):
+            body.append(l)
+    # 去尾部杂项
+    while body and (body[-1].strip() in ("", "参数", "返回值", "+")): body.pop()
+    return title, "\n".join(body).strip()
+
+problems = []
+for order, pid, fname, group, hint in PROBLEMS:
+    title, desc = parse_desc(order)
+    assert fname in title, (order, fname, title)
+    src = open(find_cpp(pid), encoding="utf-8").read()
+    fns = []
+    for name in FNS[pid]:
+        sol = extract_fn(src, name)
+        assert sol, (pid, name)
+        ex = EXTRA.get((pid, name))
+        if ex and ex not in sol:
+            sol = sol + "\n\n" + ex
+        # 签名行 = 函数定义首行到 ')' （可能跨行，取定义文本首行至第一处 '{' 前）
+        head = sol.split("{", 1)[0].rstrip()
+        fns.append({"name": name, "sig": head, "solution": sol})
+    problems.append({"order": order, "pid": pid, "title": fname,
+                     "group": group, "hint": hint, "desc": desc, "fns": fns})
+
+problems.sort(key=lambda p: p["order"])
+
+# ---------------- 手写代码冲刺（期末最后一道大题重点） ----------------
+HANDWRITTEN = [
+ {"t":"二叉树三连：结点数 / 叶子数 / 深度（递归）","k":"二叉树·递归","star":3,
+  "q":"设二叉链表结点为 BiTNode{data, lchild, rchild}。分别写出：①统计结点总数；②统计叶子结点数；③求二叉树深度的递归算法。北林明确要求：递归不写记零分。",
+  "a":"int Count(BiTree T){\n    if(!T) return 0;\n    return Count(T->lchild)+Count(T->rchild)+1;\n}\nint Leaf(BiTree T){\n    if(!T) return 0;\n    if(!T->lchild && !T->rchild) return 1;\n    return Leaf(T->lchild)+Leaf(T->rchild);\n}\nint Depth(BiTree T){\n    if(!T) return 0;\n    int l=Depth(T->lchild), r=Depth(T->rchild);\n    return (l>r?l:r)+1;\n}",
+  "tip":"三题同一个骨架：空树返回边界值，否则『左 + 右 + 当前』。叶子数多写一个判左右子树均空的边界。深度取 max 后别忘了 +1。"},
+ {"t":"交换左右子树（镜像）＋ 先序输出","k":"二叉树·递归","star":2,
+  "q":"写递归算法将二叉树所有结点的左右子树互换，并给出镜像后的先序遍历序列与原序列的关系。",
+  "a":"void Swap(BiTree &T){\n    if(!T) return;\n    Swap(T->lchild); Swap(T->rchild);\n    BiTree t=T->lchild; T->lchild=T->rchild; T->rchild=t;\n}",
+  "tip":"参数用引用 BiTree &T（教材用指针型 &）。镜像后先序序列 = 原树的中序逆序？不对——镜像后先序 = 原树『根右左』序列。常考笔答。"},
+ {"t":"单链表逆置（就地，带头结点）","k":"链表","star":3,
+  "q":"对带头结点的单链表 L 写出就地逆置算法（不申请新结点），并说明算法复杂度。",
+  "a":"void Reverse(LinkList &L){\n    LNode *p=L->next, *q;\n    L->next=NULL;\n    while(p){\n        q=p->next;        // 暂存后继\n        p->next=L->next;  // 头插\n        L->next=p;\n        p=q;\n    }\n}",
+  "tip":"核心是『摘下→头插』三步。手写时先画 3 个结点模拟一遍再落笔。O(n) 时间 O(1) 空间。"},
+ {"t":"两个有序链表合并为一个有序链表","k":"链表","star":3,
+  "q":"已知 La、Lb 递增有序（带头结点），合并成 Lc 仍递增有序，要求不申请新结点、利用原表空间。",
+  "a":"void Merge(LinkList &La, LinkList &Lb, LinkList &Lc){\n    LNode *pa=La->next,*pb=Lb->next,*pc=La;\n    Lc=La; free(Lb->node_unused=0); // Lb 头结点可释放\n    while(pa && pb){\n        if(pa->data<=pb->data){pc->next=pa;pc=pa;pa=pa->next;}\n        else{pc->next=pb;pc=pb;pb=pb->next;}\n    }\n    pc->next = pa?pa:pb;\n}",
+  "tip":"对比归并排序的 Merge：同样的双指针比较。注意最后把剩余链整体挂上，别逐个搬。"},
+ {"t":"顺序表：逆置 ＋ 删除第 i 个元素","k":"顺序表","star":2,
+  "q":"①就地逆置顺序表 SqList{elem[], length}；②删除第 i 个元素并由后向前移动补齐。给出最坏比较/移动次数。",
+  "a":"void Reverse(SqList &L){\n    for(int i=0;i<L.length/2;i++){\n        int t=L.elem[i]; L.elem[i]=L.elem[L.length-1-i]; L.elem[L.length-1-i]=t;\n    }\n}\nbool Delete_i(SqList &L, int i, int &e){\n    if(i<1||i>L.length) return false;\n    e=L.elem[i-1];\n    for(int j=i;j<L.length;j++) L.elem[j-1]=L.elem[j];\n    L.length--;\n    return true;\n}",
+  "tip":"北林卷 2026 春考过顺序表插入/删除+最坏移动次数：删除第 1 个移动 n−1 个，插入到第 1 位移动 n 个。注意教材 1-based 下标与循环起点的对应。"},
+ {"t":"折半查找：迭代 ＋ 递归","k":"查找","star":3,
+  "q":"对升序顺序表写折半查找，返回位置（0 表示失败），要求给出迭代版和递归版。",
+  "a":"int BinSearch(SqList L, int key){\n    int low=1, high=L.length;\n    while(low<=high){\n        int mid=(low+high)/2;\n        if(L.elem[mid]==key) return mid;\n        if(L.elem[mid]>key) high=mid-1; else low=mid+1;\n    }\n    return 0;\n}\nint BinRec(SqList L, int key, int low, int high){\n    if(low>high) return 0;\n    int mid=(low+high)/2;\n    if(L.elem[mid]==key) return mid;\n    if(L.elem[mid]>key) return BinRec(L,key,low,mid-1);\n    return BinRec(L,key,mid+1,high);\n}",
+  "tip":"两个易错点：循环条件是 <= 不是 <；失败返回 0（教材 1-based）。手算 ASL：成功查找最多 ⌊log2 n⌋+1 次。"},
+ {"t":"BST 插入与查找","k":"查找","star":3,
+  "q":"写出 BST 的插入算法（递归）与查找算法，并说明对同一序列不同插入顺序得到不同树形。",
+  "a":"BSTNode* Insert(BSTree &T, int k){\n    if(!T){ T=new BSTNode{k,NULL,NULL}; return T; }\n    if(k<T->key) Insert(T->lchild,k);\n    else if(k>T->key) Insert(T->rchild,k);\n    return T;\n}\nBSTNode* Search(BSTree T, int k){\n    if(!T || T->key==k) return T;\n    return k<T->key ? Search(T->lchild,k) : Search(T->rchild,k);\n}",
+  "tip":"插入必发生在叶子上（新结点总是叶子）。2026 春卷考了 BST 查找路径与比较次数。"},
+ {"t":"快排：一趟 Partition 手写","k":"排序","star":3,
+  "q":"写出快排的一次划分 Partition（以 low 元素为枢轴），并手算序列 {49,38,65,97,13,27} 一趟后的结果。",
+  "a":"int Partition(int a[], int low, int high){\n    int pivot=a[low];\n    while(low<high){\n        while(low<high && a[high]>=pivot) high--;\n        a[low]=a[high];\n        while(low<high && a[low]<=pivot) low++;\n        a[high]=a[low];\n    }\n    a[low]=pivot;\n    return low;\n}",
+  "tip":"严蔚敏版用『挖坑填坑』：先保存 pivot，右找小填左坑，左找大填右坑，最后枢轴入位。手算 49,38,65,97,13,27 一趟 → {27,38,13,49,97,65}。"},
+ {"t":"堆排序：建大根堆 ＋ 一次筛选","k":"排序","star":3,
+  "q":"写出大根堆的筛选算法 HeapAdjust，并说明建堆从哪个结点开始、对 n=8 需调用多少次。",
+  "a":"void HeapAdjust(int a[], int s, int m){ // a[1..m]，s 为待筛结点\n    int rc=a[s];\n    for(int j=2*s; j<=m; j*=2){\n        if(j<m && a[j]<a[j+1]) j++;      // 取较大孩子\n        if(rc>=a[j]) break;\n        a[s]=a[j]; s=j;\n    }\n    a[s]=rc;\n}\n// 建堆：for(i=n/2; i>=1; i--) HeapAdjust(a,i,n);",
+  "tip":"建堆从最后一个非叶子 ⌊n/2⌋ 开始逆序筛选。2026 春卷考了『建堆后前两趟输出』的手算。数组下标从 1 开始是教材口径。"},
+ {"t":"串：BF 匹配 ＋ KMP next 手算","k":"串","star":3,
+  "q":"①写出 BF 算法 Index；②手算 T=\"abaabcac\" 的 next 与 nextval 数组。",
+  "a":"int BF(SString S, SString T, int pos){\n    int i=pos, j=1;\n    while(i<=S[0] && j<=T[0]){\n        if(S[i]==T[j]){i++;j++;}\n        else {i=i-j+2; j=1;}   // i 回退到本趟起点下一格\n    }\n    if(j>T[0]) return i-T[0];\n    return 0;\n}\n// next(教材口径)：next[1]=0, next[j]=P[1..j-1]的border+1\n// abaabcac -> next: 0 1 1 2 3 3 1 2 / nextval: 0 1 0 1 0 3 0 2",
+  "tip":"BF 核心一行 i=i-j+2。next 手算逐位写『前 j−1 个字符的最长相等前后缀+1』，next[2] 恒为 1。"},
+ {"t":"稀疏矩阵三元组快速转置","k":"数组","star":2,
+  "q":"写出三元组表稀疏矩阵的快速转置算法，说明引入 num[]/cpot[] 的作用。",
+  "a":"void FastTranspose(TSMatrix M, TSMatrix &T){\n    T.mu=M.nu; T.nu=M.mu; T.tu=M.tu;\n    if(!T.tu) return;\n    for(int col=1;col<=M.nu;col++) num[col]=0;\n    for(int p=1;p<=M.tu;p++) num[M.data[p].j]++;\n    cpot[1]=1;\n    for(int col=2;col<=M.nu;col++) cpot[col]=cpot[col-1]+num[col-1];\n    for(int p=1;p<=M.tu;p++){\n        int col=M.data[p].j, q=cpot[col]++;\n        T.data[q].i=M.data[p].j;\n        T.data[q].j=M.data[p].i;\n        T.data[q].e=M.data[p].e;\n    }\n}",
+  "tip":"num[col]=第 col 列非零元个数；cpot=该列第一个非零元在转置结果中的位置。O(nu+tu)。"},
+ {"t":"循环队列：判满判空 ＋ 入队出队","k":"栈与队列","star":2,
+  "q":"循环队列 SqQueue{base[], front, rear}，写出判空、判满、入队、出队（牺牲一个单元法）。",
+  "a":"bool Empty(SqQueue Q){ return Q.front==Q.rear; }\nbool Full(SqQueue Q){ return (Q.rear+1)%MAXQSIZE==Q.front; }\nbool EnQueue(SqQueue &Q, int e){\n    if(Full(Q)) return false;\n    Q.base[Q.rear]=e; Q.rear=(Q.rear+1)%MAXQSIZE; return true;\n}\nbool DeQueue(SqQueue &Q, int &e){\n    if(Empty(Q)) return false;\n    e=Q.base[Q.front]; Q.front=(Q.front+1)%MAXQSIZE; return true;\n}",
+  "tip":"判满两种方法：牺牲一单元 (rear+1)%M==front，或设 size 字段。手算题常给 front/rear 让你算元素个数 (rear-front+M)%M。"},
+ {"t":"图：邻接表 DFS 递归 ＋ BFS 队列","k":"图","star":2,
+  "q":"对邻接表存储的图，写出从 v 出发的深度优先（递归）和广度优先（借助队列）遍历算法。",
+  "a":"bool visited[MAX_V];\nvoid DFS(ALGraph G, int v){\n    visited[v]=true; visit(v);\n    for(ArcNode *p=G.vertices[v].first; p; p=p->nextarc)\n        if(!visited[p->adjvex]) DFS(G,p->adjvex);\n}\nvoid BFS(ALGraph G, int v){\n    InitQueue(Q); visited[v]=true; visit(v); EnQueue(Q,v);\n    while(!QueueEmpty(Q)){\n        DeQueue(Q,u);\n        for(ArcNode *p=G.vertices[u].first; p; p=p->nextarc)\n            if(!visited[p->adjvex]){visited[p->adjvex]=true; visit(p->adjvex); EnQueue(Q,p->adjvex);}\n    }\n}",
+  "tip":"2026 春卷考了给图手写 DFS/BFS 序列：按邻接点编号从小到大。BFS 一定要『访问即标记即入队』，防止重复入队。"},
+ {"t":"中缀表达式转后缀（栈的应用）","k":"栈与队列","star":2,
+  "q":"借助运算符栈，手算将 A+B*C-(D-E)# 转为后缀表达式，给出每步栈与输出变化。",
+  "a":"规则：操作数直接输出；'(' 入栈；')' 弹栈输出至 '('；运算符与栈顶比较，栈顶优先级>=当前则弹栈输出，当前符入栈；# 弹空全栈。\nA+B*C-(D-E)# => ABC*+DE--\n步骤要点：* 先于 + 输出；-( 时 D-E 先输出，再弹 -。",
+  "tip":"手算表格三列：当前符号 / 运算符栈 / 输出串。考试最常见坑：'-' 与栈顶同优先级要先弹再入。"},
+]
+
+# ---------------- 生成 HTML ----------------
+def esc(s): return s.replace("&","&amp;").replace("<","&lt;").replace(">","&gt;")
+def js(s): return json.dumps(s, ensure_ascii=False)
+
+GROUPS = [("list","顺序表与文件"),("search","查找"),("sort","排序"),("graph","规则与图")]
+
+data = {"problems": problems, "handwritten": HANDWRITTEN, "groups": [list(g) for g in GROUPS]}
+
+html = """<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数据结构课程设计 · 代码填空练习</title>
+<style>
+:root{--ink:#111;--mid:#666;--line:#ddd;--bg:#fff;--soft:#f6f6f6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+.wrap{max-width:960px;margin:0 auto;padding:24px 18px 80px}
+header{border-bottom:2px solid var(--ink);padding:14px 0 12px;margin-bottom:6px}
+.brand{font-family:ui-monospace,Consolas,monospace;letter-spacing:.1em;font-weight:700;font-size:18px;text-decoration:none;color:var(--ink);display:inline-block;min-height:32px;padding:4px 0}
+.brand span{color:var(--mid);font-weight:400;margin-left:.5em;font-size:13px}
+.top-links{float:right;font-family:ui-monospace,Consolas,monospace;font-size:11px}
+.top-links a{color:var(--mid);text-decoration:none;margin-left:14px;display:inline-block;min-height:32px;padding:8px 0;line-height:1.2}
+.top-links a:hover{color:var(--ink)}
+h1{font-size:22px;margin:18px 0 4px}
+.sub{color:var(--mid);font-size:13px;margin-bottom:14px}
+.tabs{display:flex;border-bottom:1px solid var(--line);margin:18px 0}
+.tabs button{flex:1;padding:12px 6px;border:none;background:none;font-size:14px;cursor:pointer;color:var(--mid);border-bottom:2px solid transparent;font-family:inherit}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
+.prog{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--mid);margin:8px 0 0}
+.prog b{color:var(--ink)}
+.group-h{font-family:ui-monospace,Consolas,monospace;font-size:12px;letter-spacing:.15em;color:var(--mid);margin:26px 0 8px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.item{border:1px solid var(--line);margin:10px 0;background:var(--bg)}
+.item-head{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;user-select:none}
+.item-head:hover{background:var(--soft)}
+.no{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--mid);min-width:26px}
+.it-title{flex:1;font-size:15px;font-weight:600}
+.done-tag{font-size:11px;font-family:ui-monospace,Consolas,monospace;color:var(--mid);border:1px solid var(--line);padding:2px 8px;display:none}
+.item.done .done-tag{display:inline}
+.arrow{color:var(--mid);font-size:12px}
+.item-body{display:none;border-top:1px solid var(--line);padding:16px 14px}
+.item.open .item-body{display:block}
+.hint{font-size:13px;color:var(--mid);margin:8px 0 12px;padding-left:10px;border-left:3px solid var(--ink)}
+.desc{background:var(--soft);padding:12px 14px;font-size:13.5px;white-space:pre-wrap;margin:10px 0;overflow-x:auto}
+.fn{margin:16px 0}
+.fn-name{font-family:ui-monospace,Consolas,monospace;font-size:13px;font-weight:700;letter-spacing:.05em}
+pre{background:#111;color:#eee;padding:12px 14px;font-size:12.5px;line-height:1.55;overflow-x:auto;font-family:ui-monospace,Consolas,monospace;white-space:pre}
+.btn{display:inline-block;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font-size:12px;padding:7px 14px;cursor:pointer;font-family:ui-monospace,Consolas,monospace;letter-spacing:.08em;margin:4px 6px 4px 0;min-height:32px}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.ghost{border-color:var(--line);color:var(--mid)}
+.mark{margin-top:12px;font-size:13px}
+.mark label{cursor:pointer;user-select:none;color:var(--mid)}
+.item.done .mark label{color:var(--ink)}
+.tip{font-size:13px;color:var(--mid);border-left:3px solid var(--line);padding-left:10px;margin-top:10px}
+.stars{color:var(--ink);font-size:12px;letter-spacing:2px}
+.warn{background:var(--soft);border:1px solid var(--line);padding:10px 14px;font-size:13px;color:var(--mid);margin:14px 0}
+@media(max-width:640px){
+ .wrap{padding:16px 12px 60px}
+ .top-links{float:none;margin:8px 0 0}
+ .top-links a{margin:0 14px 0 0}
+ h1{font-size:20px}
+ .item-head{padding:11px 10px}
+ .it-title{font-size:14px}
+ .item-body{padding:13px 10px}
+ pre{font-size:12px}
+ .tabs button{padding:11px 4px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="../index.html">BFU EXAM REVIEW<span>期末复习</span></a>
+  <div class="top-links"><a href="../index.html">首页</a><a href="../quiz/stem.html">题库</a><a href="../map.html">图谱</a></div>
+</header>
+<h1>数据结构课程设计 · 代码填空练习</h1>
+<div class="sub">舞动算法平台「数据结构26秋-课程设计」18 题 · 题面 + 模板 + 参考答案（原提交已 80/80）· 另附期末手写代码冲刺</div>
+<div class="warn">用法：先读题面 → 只看函数签名，在纸上/IDE 自己写 → 展开「参考答案」逐行对照 → 写得出就勾「已掌握」。进度保存在本机。</div>
+<div class="prog">进度：<b id="stat"></b></div>
+<div class="tabs">
+  <button id="tab-p" class="on" onclick="tab('p')">课程设计 18 题</button>
+  <button id="tab-w" onclick="tab('w')">手写代码冲刺</button>
+</div>
+<div id="list-p"></div>
+<div id="list-w" style="display:none"></div>
+</div>
+<script>
+var DATA = """ + js(data) + """;
+var KEY = "bfu_codesign_v1";
+var done = JSON.parse(localStorage.getItem(KEY) || "{}");
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function tab(w){
+  document.getElementById("tab-p").className = w==="p"?"on":"";
+  document.getElementById("tab-w").className = w==="w"?"on":"";
+  document.getElementById("list-p").style.display = w==="p"?"":"none";
+  document.getElementById("list-w").style.display = w==="w"?"":"none";
+}
+function stars(n){var s="";for(var i=0;i<n;i++)s+="★";return s}
+function toggle(id){var el=document.getElementById(id);el.classList.toggle("open")}
+function reveal(id){var el=document.getElementById(id);el.style.display=el.style.display===""||el.style.display==="none"?"block":"none"}
+function mark(key,box){
+  done[key]=box.checked;
+  localStorage.setItem(KEY,JSON.stringify(done));
+  render();
+}
+var GROUPNAME={list:"顺序表与文件",search:"查找",sort:"排序",graph:"规则与图"};
+
+function buildP(){
+  var h="",g=null;
+  DATA.problems.forEach(function(p){
+    if(p.group!==g){g=p.group;h+='<div class="group-h">'+GROUPNAME[g]+'</div>'}
+    var key="p"+p.order;
+    var fns=p.fns.map(function(f,i){
+      return '<div class="fn"><div class="fn-name">'+esc(f.name)+'</div>'
+        +'<pre>'+esc(f.sig+" {\\n    // TODO: 自己先写，写完再对答案\\n}")+'</pre>'
+        +'<button class="btn" onclick="reveal(\\'a'+key+'_'+i+'\\')">参考答案 · '+esc(f.name)+'</button>'
+        +'<pre id="a'+key+'_'+i+'" style="display:none">'+esc(f.solution)+'</pre></div>';
+    }).join("");
+    h+='<div class="item" id="'+key+'">'
+      +'<div class="item-head" onclick="toggle(\\''+key+'\\')">'
+      +'<span class="no">'+(p.order<10?"0":"")+p.order+'</span>'
+      +'<span class="it-title">'+esc(p.title)+'</span>'
+      +'<span class="done-tag">已掌握</span><span class="arrow">▾</span></div>'
+      +'<div class="item-body">'
+      +'<div class="hint">考点：'+esc(p.hint)+'</div>'
+      +'<div class="desc">'+esc(p.desc)+'</div>'+fns
+      +'<div class="mark"><label><input type="checkbox" '+(done[key]?"checked":"")+' onchange="mark(\\''+key+'\\',this)"> 已掌握（能独立写出来）</label></div>'
+      +'</div></div>';
+  });
+  document.getElementById("list-p").innerHTML=h;
+}
+function buildW(){
+  var h='<div class="group-h">期末最后一道大题 · 手写算法</div>';
+  DATA.handwritten.forEach(function(q,i){
+    var key="w"+i;
+    h+='<div class="item" id="'+key+'">'
+      +'<div class="item-head" onclick="toggle(\\''+key+'\\')">'
+      +'<span class="no">'+(i+1<10?"0":"")+(i+1)+'</span>'
+      +'<span class="it-title">'+esc(q.t)+' <span class="stars">'+stars(q.star)+'</span></span>'
+      +'<span class="done-tag">已掌握</span><span class="arrow">▾</span></div>'
+      +'<div class="item-body">'
+      +'<div class="hint">'+esc(q.k)+'</div>'
+      +'<div class="desc">'+esc(q.q)+'</div>'
+      +'<button class="btn" onclick="reveal(\\'a'+key+'\\')">参考答案</button>'
+      +'<pre id="a'+key+'" style="display:none">'+esc(q.a)+'</pre>'
+      +'<div class="tip">易错点：'+esc(q.tip)+'</div>'
+      +'<div class="mark"><label><input type="checkbox" '+(done[key]?"checked":"")+' onchange="mark(\\''+key+'\\',this)"> 已掌握</label></div>'
+      +'</div></div>';
+  });
+  document.getElementById("list-w").innerHTML=h;
+}
+function render(){
+  buildP();buildW();
+  Object.keys(done).forEach(function(k){
+    var el=document.getElementById(k);
+    if(el && done[k]) el.classList.add("done");
+  });
+  var t=0,a=0;
+  Object.keys(done).forEach(function(k){if(done[k])t++});
+  a=DATA.problems.length+DATA.handwritten.length;
+  document.getElementById("stat").innerHTML=t+" / "+a+" 项已掌握";
+}
+render();
+</script>
+</body>
+</html>
+"""
+out = os.path.join(ROOT, "quiz", "codesign.html")
+os.makedirs(os.path.dirname(out), exist_ok=True)
+open(out, "w", encoding="utf-8").write(html)
+print("written", out, len(html), "chars,", len(problems), "problems,", len(HANDWRITTEN), "handwritten")

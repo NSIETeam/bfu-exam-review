@@ -1,6 +1,309 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+<!--BFU_CLOUD_START-->
+<script>
+/* Supabase 公开配置：填入 Project URL 与 anon public key 即启用云端登录与进度同步。
+   anon key 可公开（RLS 按 user_id 严格隔离），切勿填 service_role key。 */
+window.BFU_CLOUD = {
+  url: "",
+  anonKey: ""
+};
+
+/* 极简云端进度同步（Supabase Auth OTP + 单行 JSONB）
+   未配置 window.BFU_CLOUD 时直接返回，不影响原有离线 localStorage 行为。 */
+(function () {
+  'use strict';
+  var cfg = window.BFU_CLOUD;
+  if (!cfg || !cfg.url || !cfg.anonKey) return;
+
+  var BASE = String(cfg.url).replace(/\/+$/, '');
+  var SESS_KEY = 'bfu.cloud.session';
+  var SYNCED_KEY = 'bfu.cloud.syncedAt';
+  var BACKUP_KEY = 'bfu.cloud.localBackup';
+  var KEYS = [
+    'xigai.v2', 'maogai.v2', 'xigai.rush.v1', 'maogai.rush.v1',
+    'bfu_stem_quiz_v1', 'bfu_ebbinghaus_v1'
+  ];
+  var applying = false, timer = null, msg = null;
+  var render = function () {};
+
+  if (sessionStorage.getItem('bfu.cloud.reloaded')) {
+    sessionStorage.removeItem('bfu.cloud.reloaded');
+  }
+
+  function readSession() {
+    try {
+      var s = JSON.parse(localStorage.getItem(SESS_KEY) || 'null');
+      return s && s.access_token && s.user_id ? s : null;
+    } catch (e) { return null; }
+  }
+  var session = readSession();
+
+  function api(path, method, body, token, extra) {
+    var h = { 'apikey': cfg.anonKey, 'Content-Type': 'application/json' };
+    if (token) h['Authorization'] = 'Bearer ' + token;
+    if (extra) for (var k in extra) if (Object.prototype.hasOwnProperty.call(extra, k)) h[k] = extra[k];
+    return fetch(BASE + path, {
+      method: method || 'GET', headers: h,
+      body: body ? JSON.stringify(body) : undefined
+    }).then(function (r) {
+      return r.text().then(function (t) {
+        var j = null;
+        try { j = t ? JSON.parse(t) : null; } catch (e) {}
+        if (!r.ok) {
+          var err = new Error((j && (j.msg || j.message || j.error_description)) || ('HTTP ' + r.status));
+          err.status = r.status;
+          throw err;
+        }
+        return j;
+      });
+    });
+  }
+
+  function collect() {
+    var d = {};
+    for (var i = 0; i < KEYS.length; i++) {
+      try { var v = localStorage.getItem(KEYS[i]); if (v !== null) d[KEYS[i]] = v; } catch (e) {}
+    }
+    return d;
+  }
+  function apply(d) {
+    if (!d || typeof d !== 'object') return;
+    for (var i = 0; i < KEYS.length; i++) {
+      var k = KEYS[i];
+      if (Object.prototype.hasOwnProperty.call(d, k) && d[k] !== null && d[k] !== undefined) {
+        try { localStorage.setItem(k, String(d[k])); } catch (e) {}
+      }
+    }
+  }
+  function hasLocalData() {
+    var d = collect(), n = 0;
+    for (var k in d) n++;
+    return n > 0;
+  }
+
+  var rawSet = Storage.prototype.setItem;
+  Storage.prototype.setItem = function (k, v) {
+    rawSet.call(this, k, v);
+    if (this === localStorage && !applying && KEYS.indexOf(k) >= 0 && session) schedulePush();
+  };
+
+  function push(sess) {
+    sess = sess || session;
+    if (!sess) return Promise.resolve();
+    return api('/rest/v1/progress', 'POST', {
+      user_id: sess.user_id, data: collect(), updated_at: new Date().toISOString()
+    }, sess.access_token, { 'Prefer': 'resolution=merge-duplicates,return=minimal' });
+  }
+  function schedulePush() {
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(function () {
+      timer = null;
+      push().catch(function (e) { if (e.status === 401) expire(); else setStatus('同步失败：' + e.message, true); });
+    }, 1200);
+  }
+  function setStatus(text, isErr) {
+    if (!msg) return;
+    msg.textContent = text || '';
+    msg.className = 'msg' + (isErr ? ' err' : '');
+  }
+  function expire() {
+    session = null;
+    try { localStorage.removeItem(SESS_KEY); } catch (e) {}
+    setStatus('登录已过期，请重新登录', true);
+    render();
+  }
+
+  function pull(sess) {
+    sess = sess || session;
+    if (!sess) return Promise.resolve();
+    return api('/rest/v1/progress?user_id=eq.' + encodeURIComponent(sess.user_id) + '&select=data,updated_at',
+      'GET', null, sess.access_token).then(function (rows) {
+      var row = rows && rows[0];
+      var local = collect();
+      if (!row || !row.data) {
+        return push(sess).then(function () { setStatus('已同步本机进度到云端'); });
+      }
+      var same = JSON.stringify(local) === JSON.stringify(row.data);
+      if (!same) {
+        try { sessionStorage.setItem(BACKUP_KEY, JSON.stringify(local)); } catch (e) {}
+        applying = true;
+        apply(row.data);
+        applying = false;
+        try { localStorage.setItem(SYNCED_KEY, row.updated_at); } catch (e) {}
+        setStatus('已载入云端进度');
+        if (!sessionStorage.getItem('bfu.cloud.reloaded')) {
+          sessionStorage.setItem('bfu.cloud.reloaded', '1');
+          location.reload();
+        }
+      } else {
+        setStatus('已同步');
+      }
+      return row;
+    }).catch(function (e) {
+      if (e.status === 401) expire();
+      else setStatus('云端连接失败，进度仍保存在本机', true);
+    });
+  }
+
+  /* ---------- 极简黑白 UI ---------- */
+  function initUI() {
+  var style = document.createElement('style');
+  style.textContent = [
+    '#bfu-cloud-btn{position:fixed;right:14px;bottom:14px;z-index:9998;border:1px solid #111;',
+    'background:#fff;color:#111;padding:8px 12px;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;',
+    'cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.12);min-height:36px;max-width:calc(100vw - 28px)}',
+    '#bfu-cloud-btn:hover{background:#111;color:#fff}',
+    '#bfu-cloud-panel{position:fixed;right:14px;bottom:60px;z-index:9999;width:min(330px,calc(100vw - 28px));',
+    'border:1px solid #111;background:#fff;color:#111;padding:16px;box-shadow:0 6px 24px rgba(0,0,0,.18);',
+    'font:13px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;display:none}',
+    '#bfu-cloud-panel.open{display:block}',
+    '#bfu-cloud-panel h4{margin:0 0 6px;font-size:15px;font-weight:600;letter-spacing:.02em}',
+    '#bfu-cloud-panel p{margin:0 0 10px;font-size:12px;color:#6b6b6b}',
+    '#bfu-cloud-panel input{width:100%;box-sizing:border-box;border:1px solid #bdbdbd;padding:8px 9px;',
+    'font:13px inherit;margin-bottom:8px;min-height:36px;background:#fff;color:#111}',
+    '#bfu-cloud-panel .row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}',
+    '#bfu-cloud-panel button.b{display:inline-block;border:1px solid #111;background:#fff;color:#111;',
+    'padding:7px 11px;font:12px inherit;cursor:pointer;min-height:34px}',
+    '#bfu-cloud-panel button.b:hover{background:#111;color:#fff}',
+    '#bfu-cloud-panel button.b.solid{background:#111;color:#fff}',
+    '#bfu-cloud-panel button.b:disabled{opacity:.4;cursor:default}',
+    '#bfu-cloud-panel .msg{font-size:12px;color:#6b6b6b;min-height:18px;margin:4px 0 8px;word-break:break-word}',
+    '#bfu-cloud-panel .msg.err{color:#b00020}',
+    '#bfu-cloud-panel .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}',
+    '#bfu-cloud-panel .x{border:0;background:none;cursor:pointer;font:16px/1 monospace;padding:4px 6px}',
+    '@media(max-width:400px){#bfu-cloud-btn{right:10px;bottom:10px;padding:8px 10px}#bfu-cloud-panel{right:10px;bottom:56px}}'
+  ].join('');
+  document.head.appendChild(style);
+
+  var btn = document.createElement('button');
+  btn.id = 'bfu-cloud-btn';
+  btn.type = 'button';
+  var panel = document.createElement('div');
+  panel.id = 'bfu-cloud-panel';
+  panel.innerHTML = '<div class="hd"><h4>学习进度云同步</h4><button type="button" class="x" aria-label="关闭">×</button></div>' +
+    '<p>登录后自动同步六科刷题、记忆卡与冲刺进度；数据仅本人可见。</p>' +
+    '<div class="msg" id="bfu-cloud-msg"></div>' +
+    '<div id="bfu-cloud-body"></div>';
+  document.body.appendChild(btn);
+  document.body.appendChild(panel);
+  var body = panel.querySelector('#bfu-cloud-body');
+  msg = panel.querySelector('#bfu-cloud-msg');
+
+  render = function () {
+    if (!session) {
+      btn.textContent = '云同步 · 登录';
+      body.innerHTML = '<input id="bfu-c-mail" type="email" placeholder="邮箱" autocomplete="email">' +
+        '<div class="row"><button type="button" class="b solid" id="bfu-c-send">发送验证码</button></div>' +
+        '<input id="bfu-c-code" type="text" inputmode="numeric" placeholder="6 位验证码" style="display:none">' +
+        '<div class="row" id="bfu-c-verify-row" style="display:none">' +
+        '<button type="button" class="b solid" id="bfu-c-login">登录并同步</button></div>';
+      var mail = body.querySelector('#bfu-c-mail');
+      var code = body.querySelector('#bfu-c-code');
+      body.querySelector('#bfu-c-send').onclick = function () {
+        var email = mail.value.trim();
+        if (!email || email.indexOf('@') < 1) { setStatus('请输入有效邮箱', true); return; }
+        setStatus('发送中…');
+        api('/auth/v1/otp', 'POST', { email: email, create_user: true })
+          .then(function () {
+            code.style.display = '';
+            body.querySelector('#bfu-c-verify-row').style.display = '';
+            setStatus('验证码已发送，查收邮件后输入');
+            code.focus();
+          }).catch(function (e) { setStatus('发送失败：' + e.message, true); });
+      };
+      body.querySelector('#bfu-c-login').onclick = function () {
+        var email = mail.value.trim(), token = code.value.trim();
+        if (!token) { setStatus('请输入验证码', true); return; }
+        setStatus('登录中…');
+        api('/auth/v1/verify', 'POST', { email: email, token: token, type: 'email' })
+          .then(function (r) {
+            var at = r && (r.access_token || (r.session && r.session.access_token));
+            var u = r && (r.user || (r.session && r.session.user));
+            if (!at || !u || !u.id) throw new Error('未获取到登录会话，请重新获取验证码');
+            session = { access_token: at, user_id: u.id, email: u.email || email };
+            try { localStorage.setItem(SESS_KEY, JSON.stringify(session)); } catch (e) {}
+            render();
+            setStatus('登录成功，正在同步…');
+            return pull(session);
+          }).catch(function (e) { setStatus('登录失败：' + e.message, true); });
+      };
+    } else {
+      btn.textContent = '✓ 已同步 · ' + (session.email || '账号').split('@')[0];
+      var backup = false;
+      try { backup = !!sessionStorage.getItem(BACKUP_KEY); } catch (e) {}
+      body.innerHTML = '<p style="margin-bottom:10px">账号：<b>' + (session.email || '') + '</b></p>' +
+        '<div class="row">' +
+        '<button type="button" class="b solid" id="bfu-c-now">立即同步</button>' +
+        (backup ? '<button type="button" class="b" id="bfu-c-restore">用本机覆盖云端</button>' : '') +
+        '<button type="button" class="b" id="bfu-c-out">退出登录</button></div>';
+      body.querySelector('#bfu-c-now').onclick = function () {
+        setStatus('同步中…');
+        push().then(function () { setStatus('已同步到云端'); })
+          .catch(function (e) { if (e.status === 401) expire(); else setStatus('同步失败：' + e.message, true); });
+      };
+      if (backup) body.querySelector('#bfu-c-restore').onclick = function () {
+        try {
+          applying = true;
+          apply(JSON.parse(sessionStorage.getItem(BACKUP_KEY) || '{}'));
+          applying = false;
+          sessionStorage.removeItem(BACKUP_KEY);
+        } catch (e) { applying = false; }
+        setStatus('正在上传本机进度…');
+        push().then(function () { setStatus('已用本机进度覆盖云端'); location.reload(); })
+          .catch(function (e) { setStatus('上传失败：' + e.message, true); });
+      };
+      body.querySelector('#bfu-c-out').onclick = function () {
+        session = null;
+        try { localStorage.removeItem(SESS_KEY); } catch (e) {}
+        setStatus('已退出，进度仍保存在本机');
+        render();
+      };
+    }
+  };
+
+  btn.onclick = function () { panel.classList.toggle('open'); };
+  panel.querySelector('.x').onclick = function () { panel.classList.remove('open'); };
+  document.addEventListener('click', function (e) {
+    if (panel.classList.contains('open') && !panel.contains(e.target) && e.target !== btn) {
+      panel.classList.remove('open');
+    }
+  });
+  window.addEventListener('storage', function (e) {
+    if (KEYS.indexOf(e.key) >= 0 && session) schedulePush();
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && session && timer) { clearTimeout(timer); timer = null; push().catch(function () {}); }
+  });
+
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      initUI();
+      render();
+      if (session) {
+        setStatus('正在校验云端会话…');
+        api('/auth/v1/user', 'GET', null, session.access_token)
+          .then(function () { return pull(session); })
+          .catch(function (e) { if (e.status === 401) expire(); else setStatus('云端连接失败，进度仍保存在本机', true); });
+      }
+    });
+  } else {
+    initUI();
+    render();
+    if (session) {
+      setStatus('正在校验云端会话…');
+      api('/auth/v1/user', 'GET', null, session.access_token)
+        .then(function () { return pull(session); })
+        .catch(function (e) { if (e.status === 401) expire(); else setStatus('云端连接失败，进度仍保存在本机', true); });
+    }
+  }
+})();
+
+</script>
+<!--BFU_CLOUD_END-->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>北京林业大学 · 期末考试与转专业考试复习资料库（bfu-exam-review）</title>
@@ -185,6 +488,7 @@
       <a class="unit" href="files/数据结构/数据结构_模拟卷四.pdf" download>模拟卷四<span>5 页</span></a>
       <a class="unit" href="files/数据结构/数据结构_模拟卷五.pdf" download>模拟卷五<span>5 页</span></a>
     </div>
+    <p class="desc" style="margin-top:14px"><b>课程设计练习：</b><a href="quiz/codesign.html">代码填空练习站 →</a>　舞动算法平台「数据结构26秋-课程设计」18 题的题面、模板与参考答案，按顺序表 / 查找 / 排序 / 图谱分组；另附期末最后一道大题的 14 道手写算法冲刺（递归不写记零分那种）。</p>
   </section>
 
   <!-- 计算机组成原理 -->
