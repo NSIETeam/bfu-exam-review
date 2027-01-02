@@ -190,20 +190,37 @@ HANDWRITTEN = [
   "tip":"手算表格三列：当前符号 / 运算符栈 / 输出串。考试最常见坑：'-' 与栈顶同优先级要先弹再入。"},
 ]
 
+# ---------------- 理论问答（题库 bank.json 数据结构 135 题） ----------------
+TYPE_NAME = {"single": "单选", "tf": "判断", "fill": "填空", "solve": "解答"}
+bank = json.load(open(os.path.join(ROOT, "src", "stem-quiz", "data", "bank.json"), encoding="utf-8"))
+quiz = []
+for q in bank:
+    if q.get("sub") != "数据结构":
+        continue
+    quiz.append({
+        "id": "q%s_%s_%d" % (q["paper"], q["sec"], q["n"]),
+        "paper": q["paper"], "tn": TYPE_NAME[q["type"]],
+        "q": q["q"],
+        "o": q.get("o"),
+        "a": q["a"],
+        "e": (q.get("e") or "").strip(),
+        "topic": q.get("topic", ""),
+    })
+
 # ---------------- 生成 HTML ----------------
 def esc(s): return s.replace("&","&amp;").replace("<","&lt;").replace(">","&gt;")
 def js(s): return json.dumps(s, ensure_ascii=False)
 
 GROUPS = [("list","顺序表与文件"),("search","查找"),("sort","排序"),("graph","规则与图")]
 
-data = {"problems": problems, "handwritten": HANDWRITTEN, "groups": [list(g) for g in GROUPS]}
+data = {"problems": problems, "handwritten": HANDWRITTEN, "groups": [list(g) for g in GROUPS], "quiz": quiz}
 
 html = """<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>数据结构课程设计 · 代码填空练习</title>
+<title>数据结构刷题 · 课设代码 + 选择问答</title>
 <style>
 :root{--ink:#111;--mid:#666;--line:#ddd;--bg:#fff;--soft:#f6f6f6}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -247,16 +264,43 @@ pre{background:#111;color:#eee;padding:12px 14px;font-size:12.5px;line-height:1.
 .tip{font-size:13px;color:var(--mid);border-left:3px solid var(--line);padding-left:10px;margin-top:10px}
 .stars{color:var(--ink);font-size:12px;letter-spacing:2px}
 .warn{background:var(--soft);border:1px solid var(--line);padding:10px 14px;font-size:13px;color:var(--mid);margin:14px 0}
+/* ---- 问答刷题 ---- */
+.qfilters{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 6px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--mid);font-size:12px;padding:6px 12px;cursor:pointer;font-family:ui-monospace,Consolas,monospace;min-height:30px}
+.chip.on{border-color:var(--ink);color:var(--ink);font-weight:600}
+.chip.warn-c.on{border-color:#a11;color:#a11}
+.qcard{border:1px solid var(--ink);padding:18px 16px;margin:12px 0}
+.qmeta{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:var(--mid);margin-bottom:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.badge{border:1px solid var(--line);padding:1px 8px}
+.badge.bad{border-color:#a11;color:#a11}
+.badge.ok{border-color:#161;color:#161}
+.qtext{font-size:15px;white-space:pre-wrap;margin:6px 0 14px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);font-size:14px;padding:11px 13px;margin:7px 0;cursor:pointer;font-family:inherit;line-height:1.5;min-height:42px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default;color:var(--mid)}
+.opt.right{border-color:#161;background:#f2f8f2;color:#161;font-weight:600}
+.opt.wrong{border-color:#a11;background:#fbf2f2;color:#a11}
+.qans{background:var(--soft);border-left:3px solid var(--ink);padding:12px 14px;font-size:13.5px;white-space:pre-wrap;margin:12px 0}
+.qexp{font-size:13px;color:var(--mid);margin:10px 0}
+.qbtns{margin-top:12px}
+.qfoot{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--mid);margin:14px 0;display:flex;flex-wrap:wrap;gap:10px}
+.qfoot b{color:var(--ink)}
+.qdone{text-align:center;padding:26px 10px}
+.qdone .big{font-size:17px;font-weight:700;margin-bottom:8px}
 @media(max-width:640px){
  .wrap{padding:16px 12px 60px}
  .top-links{float:none;margin:8px 0 0}
- .top-links a{margin:0 14px 0 0}
+ .top-links a{margin:0 6px 0 0;padding:8px 12px}
  h1{font-size:20px}
  .item-head{padding:11px 10px}
  .it-title{font-size:14px}
  .item-body{padding:13px 10px}
  pre{font-size:12px}
  .tabs button{padding:11px 4px;font-size:13px}
+ .qcard{padding:14px 11px}
+ .qtext{font-size:14px}
+ .opt{padding:10px 11px;font-size:13.5px}
+ .chip{padding:6px 10px}
 }
 </style>
 </head>
@@ -266,16 +310,18 @@ pre{background:#111;color:#eee;padding:12px 14px;font-size:12.5px;line-height:1.
   <a class="brand" href="../index.html">BFU EXAM REVIEW<span>期末复习</span></a>
   <div class="top-links"><a href="../index.html">首页</a><a href="../quiz/stem.html">题库</a><a href="../map.html">图谱</a></div>
 </header>
-<h1>数据结构课程设计 · 代码填空练习</h1>
-<div class="sub">舞动算法平台「数据结构26秋-课程设计」18 题 · 题面 + 模板 + 参考答案（原提交已 80/80）· 另附期末手写代码冲刺</div>
-<div class="warn">用法：先读题面 → 只看函数签名，在纸上/IDE 自己写 → 展开「参考答案」逐行对照 → 写得出就勾「已掌握」。进度保存在本机。</div>
+<h1>数据结构刷题 · 课设代码 ＋ 选择问答</h1>
+<div class="sub">课设 18 题模板（原提交 80/80）· 期末手写代码冲刺 · 五套模拟卷 135 道选择/判断/填空/解答 · 老师确认考「代码填空和问答」</div>
+<div class="warn">三种刷法：① 课设/手写题先自己写再对答案；② 问答刷题即点即判，答错自动进错题本；③ 错题重练只刷错题，<b>连对 2 次自动消灭</b>，直到全部会为止。进度保存在本机。</div>
 <div class="prog">进度：<b id="stat"></b></div>
 <div class="tabs">
-  <button id="tab-p" class="on" onclick="tab('p')">课程设计 18 题</button>
+  <button id="tab-p" class="on" onclick="tab('p')">课设代码 18 题</button>
   <button id="tab-w" onclick="tab('w')">手写代码冲刺</button>
+  <button id="tab-q" onclick="tab('q')">问答刷题 135 题</button>
 </div>
 <div id="list-p"></div>
 <div id="list-w" style="display:none"></div>
+<div id="quiz" style="display:none"></div>
 </div>
 <script>
 var DATA = """ + js(data) + """;
@@ -286,8 +332,10 @@ function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g
 function tab(w){
   document.getElementById("tab-p").className = w==="p"?"on":"";
   document.getElementById("tab-w").className = w==="w"?"on":"";
+  document.getElementById("tab-q").className = w==="q"?"on":"";
   document.getElementById("list-p").style.display = w==="p"?"":"none";
   document.getElementById("list-w").style.display = w==="w"?"":"none";
+  document.getElementById("quiz").style.display = w==="q"?"":"none";
 }
 function stars(n){var s="";for(var i=0;i<n;i++)s+="★";return s}
 function toggle(id){var el=document.getElementById(id);el.classList.toggle("open")}
@@ -354,6 +402,125 @@ function render(){
   a=DATA.problems.length+DATA.handwritten.length;
   document.getElementById("stat").innerHTML=t+" / "+a+" 项已掌握";
 }
+/* ================= 问答刷题 + 错题本 ================= */
+var QZ = DATA.quiz;
+var WKEY = "bfu_codesign_wrong_v1";
+var wrong = JSON.parse(localStorage.getItem(WKEY) || "{}"); // id -> {w:错次, s:连对}
+function saveWrong(){ localStorage.setItem(WKEY, JSON.stringify(wrong)); }
+
+var F = {paper:"all", tn:"all", onlyW:false, rnd:false};
+var pool = [], qi = 0, picked = null, revealed = false;
+
+function buildPool(){
+  pool = QZ.filter(function(q){
+    if(F.paper!=="all" && q.paper!==F.paper) return false;
+    if(F.tn!=="all" && q.tn!==F.tn) return false;
+    if(F.onlyW && !wrong[q.id]) return false;
+    return true;
+  });
+  if(F.rnd) pool.sort(function(){return Math.random()-.5});
+  qi = 0; picked = null; revealed = false;
+  renderQ();
+}
+function selChip(kind, val){
+  if(kind==="paper") F.paper = (F.paper===val?"all":val);
+  else if(kind==="tn") F.tn = (F.tn===val?"all":val);
+  else F.onlyW = !F.onlyW;
+  buildPool();
+}
+function toggleRnd(){ F.rnd=!F.rnd; buildPool(); }
+function nextQ(){ qi++; picked=null; revealed=false; renderQ(); }
+
+function recWrong(id){
+  var r = wrong[id] || {w:0,s:0};
+  r.w++; r.s = 0; wrong[id] = r; saveWrong();
+}
+function recRight(id){
+  if(!wrong[id]) return;
+  wrong[id].s++;
+  if(wrong[id].s >= 2){ delete wrong[id]; } // 连对2次 → 消灭
+  saveWrong();
+}
+function answerQ(i){
+  if(picked!==null) return;
+  picked = i;
+  var q = pool[qi];
+  if(i === q.a){ recRight(q.id); } else { recWrong(q.id); }
+  renderQ();
+}
+function selfJudge(ok){
+  var q = pool[qi];
+  if(ok){ recRight(q.id); } else { recWrong(q.id); }
+  renderQ();
+}
+function filterHTML(){
+  var papers=["一","二","三","四","五"], tns=["单选","判断","填空","解答"];
+  var h='<div class="qfilters"><span style="font-size:12px;color:var(--mid);align-self:center">卷：</span>';
+  h+='<button class="chip '+(F.paper==="all"?"on":"")+'" onclick="selChip(\\'paper\\',\\'all\\')">全部</button>';
+  papers.forEach(function(p){ h+='<button class="chip '+(F.paper===p?"on":"")+'" onclick="selChip(\\'paper\\',\\''+p+'\\')">卷'+p+'</button>'; });
+  h+='<span style="font-size:12px;color:var(--mid);align-self:center;margin-left:8px">题型：</span>';
+  h+='<button class="chip '+(F.tn==="all"?"on":"")+'" onclick="selChip(\\'tn\\',\\'all\\')">全部</button>';
+  tns.forEach(function(t){ h+='<button class="chip '+(F.tn===t?"on":"")+'" onclick="selChip(\\'tn\\',\\''+t+'\\')">'+t+'</button>'; });
+  h+='<button class="chip warn-c '+(F.onlyW?"on":"")+'" onclick="selChip(\\'w\\')">错题重练 '+Object.keys(wrong).length+'</button>';
+  h+='<button class="chip '+(F.rnd?"on":"")+'" onclick="toggleRnd()">乱序</button>';
+  h+='</div>';
+  return h;
+}
+function renderQ(){
+  var nw = Object.keys(wrong).length;
+  var h = filterHTML();
+  h+='<div class="qfoot"><span>本组 <b>'+pool.length+'</b> 题</span><span>错题本 <b>'+nw+'</b> 题</span><span>已完成 <b>'+(qi)+'</b> / '+pool.length+'</span></div>';
+  if(!pool.length){
+    h+='<div class="qdone"><div class="big">'+(F.onlyW ? "🎉 错题全部消灭！" : "该筛选条件下没有题目")+'</div>'
+      +'<button class="btn" onclick="selChip(\\'w\\')">返回全部刷题</button></div>';
+    document.getElementById("quiz").innerHTML=h;
+    return;
+  }
+  if(qi >= pool.length){
+    h+='<div class="qdone"><div class="big">本组刷完 ✓</div><div class="qexp">答错的已自动进错题本；去「错题重练」把错题连对 2 次即可消灭。</div>'
+      +'<button class="btn" onclick="buildPool()">再刷一遍</button>'
+      +(nw?'<button class="btn" onclick="F={paper:\\'all\\',tn:\\'all\\',onlyW:true,rnd:false};buildPool()">只刷错题（'+nw+'）</button>':'')
+      +'</div>';
+    document.getElementById("quiz").innerHTML=h;
+    return;
+  }
+  var q = pool[qi];
+  var wr = wrong[q.id];
+  h+='<div class="qcard">'
+    +'<div class="qmeta"><span class="badge">卷'+q.paper+'</span><span class="badge">'+q.tn+'</span>'
+    +(q.topic?'<span class="badge">'+esc(q.topic)+'</span>':'')
+    +(wr?'<span class="badge bad">已错 '+wr.w+' 次</span>':'')
+    +'<span style="margin-left:auto">第 '+(qi+1)+' / '+pool.length+' 题</span></div>'
+    +'<div class="qtext">'+esc(q.q)+'</div>';
+  if(q.o){ // 单选/判断：即点即判
+    q.o.forEach(function(o,i){
+      var cls="opt", dis="";
+      if(picked!==null){
+        dis="disabled";
+        if(i===q.a) cls+=" right";
+        else if(i===picked) cls+=" wrong";
+      }
+      h+='<button class="'+cls+'" '+dis+' onclick="answerQ('+i+')">'+String.fromCharCode(65+i)+'. '+esc(o)+'</button>';
+    });
+    if(picked!==null){
+      var ok = picked===q.a;
+      h+='<div class="qexp">'+(ok?"✓ 答对了":"✗ 答错了，已记入错题本")+(q.e?'　解析：'+esc(q.e):'')+'</div>';
+      h+='<div class="qbtns"><button class="btn" onclick="nextQ()">'+(qi+1<pool.length?"下一题 →":"看结果")+'</button></div>';
+    }
+  } else { // 填空/解答：自评
+    if(!revealed){
+      h+='<div class="qbtns"><button class="btn" onclick="revealed=true;renderQ()">先想好/写好，再对答案 →</button></div>';
+    } else {
+      h+='<div class="qans">'+esc(String(q.a))+(q.e?'<br><br>要点：'+esc(q.e):'')+'</div>'
+        +'<div class="qbtns"><button class="btn" onclick="selfJudge(true)">✓ 会了</button>'
+        +'<button class="btn" style="border-color:#a11;color:#a11" onclick="selfJudge(false)">✗ 不会（进错题本）</button></div>';
+    }
+  }
+  h+='</div>';
+  document.getElementById("quiz").innerHTML=h;
+}
+buildPool();
+
 render();
 </script>
 </body>
@@ -362,4 +529,4 @@ render();
 out = os.path.join(ROOT, "quiz", "codesign.html")
 os.makedirs(os.path.dirname(out), exist_ok=True)
 open(out, "w", encoding="utf-8").write(html)
-print("written", out, len(html), "chars,", len(problems), "problems,", len(HANDWRITTEN), "handwritten")
+print("written", out, len(html), "chars,", len(problems), "problems,", len(HANDWRITTEN), "handwritten,", len(quiz), "quiz")
