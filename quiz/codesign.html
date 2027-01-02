@@ -41,6 +41,12 @@ pre{background:#fff;color:var(--ink);border:1px solid var(--line);padding:12px 1
 .btn{display:inline-block;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font-size:12px;padding:7px 14px;cursor:pointer;font-family:ui-monospace,Consolas,monospace;letter-spacing:.08em;margin:4px 6px 4px 0;min-height:32px}
 .btn:hover{background:var(--ink);color:#fff}
 .btn.ghost{border-color:var(--line);color:var(--mid)}
+.qsync{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 10px;padding:8px 10px;border:1px solid var(--line);background:#fff;font-size:12px;color:var(--mid);line-height:1.6}
+.qsync input{border:1px solid var(--line);background:#fff;color:#111;padding:6px 8px;font-size:12px;min-height:30px;width:118px;max-width:38vw;font-family:inherit}
+.qsync input:focus{outline:2px solid var(--ink);outline-offset:-1px}
+.qsync .btn{margin:0}
+.qsync b{color:var(--ink)}
+@media(max-width:480px){.qsync input{max-width:44vw}.qsync{gap:4px}}
 .mark{margin-top:12px;font-size:13px}
 .mark label{cursor:pointer;user-select:none;color:var(--mid)}
 .item.done .mark label{color:var(--ink)}
@@ -158,14 +164,37 @@ var DATA = {"problems": [{"order": 1, "pid": "2063", "title": "股票基本信�
 var KEY = "bfu_codesign_v1";
 var CK = "bfu_codesign_code_v1";
 var WKEY = "bfu_codesign_wrong_v1";
-var UIDKEY = "bfu_wb_uid";
-var uid = "";
-try { uid = localStorage.getItem(UIDKEY) || ""; } catch(e){}
+var CWKEY = "bfu_codesign_codewrong_v1", HWKEY = "bfu_codesign_hwwrong_v1";
+var UIDKEY = "bfu_wb_uid", TKEY = "bfu_wb_token", NKEY = "bfu_wb_name";
+var uid = "", token = "", uname = "";
+try { uid = localStorage.getItem(UIDKEY) || ""; token = localStorage.getItem(TKEY) || ""; uname = localStorage.getItem(NKEY) || ""; } catch(e){}
 function skey(base){ return uid ? base + "::" + uid : base; }
 function loadObj(base){
   try { var v = JSON.parse(localStorage.getItem(skey(base)) || "{}"); return (v && typeof v === "object") ? v : {}; } catch(e){ return {}; }
 }
-function saveObj(base, obj){ try { localStorage.setItem(skey(base), JSON.stringify(obj)); } catch(e){} }
+/* 条目级时间戳（LWW 同步）：saveObj 自动为发生变化的 key 打时间戳；被删掉的 key 保留旧时间戳作墓碑 */
+function tsKey(base){ return base + "_ts"; }
+function loadTs(base){
+  try { var v = JSON.parse(localStorage.getItem(skey(tsKey(base))) || "{}"); return (v && typeof v === "object") ? v : {}; } catch(e){ return {}; }
+}
+function saveTs(base, ts){ try { localStorage.setItem(skey(tsKey(base)), JSON.stringify(ts)); } catch(e){} }
+function saveObj(base, obj){
+  var nk = skey(base), nv;
+  try { nv = JSON.stringify(obj); } catch(e){ return; }
+  var ov = null;
+  try { ov = localStorage.getItem(nk); } catch(e){}
+  if(ov === nv) return;
+  var old = {};
+  if(ov){ try { old = JSON.parse(ov) || {}; } catch(e){} }
+  var ts = loadTs(base), now = Date.now(), hit = false, keys = {};
+  Object.keys(obj || {}).forEach(function(k){ keys[k] = 1; });
+  Object.keys(old || {}).forEach(function(k){ keys[k] = 1; });
+  Object.keys(keys).forEach(function(k){
+    if(JSON.stringify(old[k]) !== JSON.stringify(obj[k])){ ts[k] = now; hit = true; }
+  });
+  if(hit) saveTs(base, ts);
+  try { localStorage.setItem(nk, nv); } catch(e){}
+}
 var done = loadObj(KEY);
 var codes = loadObj(CK);
 var MODE = "", CUR_CODE = null, CUR_HW = -1;
@@ -212,6 +241,7 @@ function runJudge(pid, btn){
   var res = document.getElementById("jr_" + pid);
   var sk = DATA.judge[pid];
   if(!sk){ res.innerHTML = '<div class="jmsg">该题暂无测试数据</div>'; return; }
+  var tries = parseInt(btn.getAttribute("data-tries") || "0", 10);
   btn.disabled = true; btn.textContent = "编译运行中…";
   res.innerHTML = '<div class="jmsg">发送代码到判题服务器…</div>';
   fetch(JUDGE_API + "/api/run", {
@@ -220,7 +250,15 @@ function runJudge(pid, btn){
     body: JSON.stringify({pid: pid, code: codes[pid]})
   }).then(function(r){ return r.json().then(function(j){ return {st: r.status, j: j}; }); })
   .then(function(o){
+    if(o.st === 503 && o.j && o.j.busy && tries < 2){
+      btn.disabled = true; btn.textContent = "排队中…";
+      btn.setAttribute("data-tries", String(tries + 1));
+      res.innerHTML = '<div class="jmsg">当前判题人数较多，自动排队中，约 ' + (3 * (tries + 1)) + ' 秒后重试（第 ' + (tries + 1) + ' 次）…</div>';
+      setTimeout(function(){ runJudge(pid, btn); }, 3000 * (tries + 1));
+      return;
+    }
     btn.disabled = false; btn.textContent = "▶ 一键测试";
+    btn.removeAttribute("data-tries");
     if(o.st !== 200){
       res.innerHTML = '<div class="jmsg err">服务器错误 ' + o.st + ': ' + esc(String(o.j.error || "")) + '</div>';
       return;
@@ -250,7 +288,6 @@ function runJudge(pid, btn){
     res.innerHTML = '<div class="jmsg err">判题服务器连不上：' + esc(String(e)) + '<br>可以直接本地 IDE 写完再对照参考答案。</div>';
   });
 }
-
 function tab(w){
   document.getElementById("tab-p").className = w==="p"?"on":"";
   document.getElementById("tab-w").className = w==="w"?"on":"";
@@ -267,7 +304,7 @@ function stars(n){var s="";for(var i=0;i<n;i++)s+="★";return s}
 function toggle(id){var el=document.getElementById(id);el.classList.toggle("open")}
 function reveal(id){var el=document.getElementById(id);el.style.display=el.style.display===""||el.style.display==="none"?"block":"none"}
 function mark(key,box){
-  done[key]=box.checked;
+  if(box.checked) done[key] = true; else delete done[key];
   saveObj(KEY, done);
   syncPush();
   if(MODE){
@@ -454,7 +491,7 @@ function onJudgeDone(pid, allPass){
     var el = document.getElementById(key);
     if(el){ el.classList.add("done"); var cb = el.querySelector("input[type=checkbox]"); if(cb) cb.checked = true; }
   } else {
-    if(!codeWrong[pid]) codeWrong[pid] = {w: 1};
+    codeWrong[pid] = {w: ((codeWrong[pid] && codeWrong[pid].w) || 0) + 1};
     msg = "✗ 还有用例没过，已记入错题本（这题错 " + codeWrong[pid].w + " 次）";
   }
   saveObj(KEY, done); saveObj(CWKEY, codeWrong); syncPush(); updateStat();
@@ -476,7 +513,6 @@ function hwAnswer(ok){
 }
 /* ================= 问答刷题 + 错题本 ================= */
 var QZ = DATA.quiz;
-var CWKEY = "bfu_codesign_codewrong_v1", HWKEY = "bfu_codesign_hwwrong_v1";
 var wrong = loadObj(WKEY); // id -> {w:错次, s:连对}
 var codeWrong = loadObj(CWKEY);
 var hwWrong = loadObj(HWKEY);
@@ -490,107 +526,243 @@ function saveWrong(){
    注意：同步ID 即凭证，请勿使用学号/姓名等容易被猜到的字符串。 */
 var WB_API = JUDGE_API;
 var syncTimer = null, syncing = false, syncDirty = false, pullSeq = 0;
+var SYNC_BASES = {wrong: WKEY, done: KEY, codes: CK, cw: CWKEY, hw: HWKEY};
 
-function syncable(){ return !!(WB_API && uid); }
+function syncable(){ return !!(WB_API && token && uid); }
+function authHeaders(){
+  var h = {"Content-Type": "application/json"};
+  if(token) h["Authorization"] = "Bearer " + token;
+  return h;
+}
+function secMem(){ return {wrong: wrong, done: done, codes: codes, cw: codeWrong, hw: hwWrong}; }
+/* 同步包 v3：{v:3, data:{sec:{k:v|null}}, ts:{sec:{k:毫秒}}}，null = 删除墓碑 */
 function packData(){
-  return {v:2, wrong: wrong, done: done, codes: codes, cw: codeWrong, hw: hwWrong};
+  var mem = secMem(), out = {}, outT = {};
+  ["wrong","done","codes","cw","hw"].forEach(function(s){
+    var d = mem[s] || {}, t = loadTs(SYNC_BASES[s]), od = {}, ot = {}, keys = {};
+    Object.keys(d).forEach(function(k){ keys[k] = 1; });
+    Object.keys(t).forEach(function(k){ keys[k] = 1; });
+    Object.keys(keys).forEach(function(k){
+      od[k] = Object.prototype.hasOwnProperty.call(d, k) ? d[k] : null;
+      ot[k] = t[k] || 0;
+    });
+    out[s] = od; outT[s] = ot;
+  });
+  return {v: 3, data: out, ts: outT};
 }
 function syncPush(){
   if(!syncable()) return;
   clearTimeout(syncTimer);
   syncTimer = setTimeout(pushNow, 1200);
 }
+function refreshBySync(){
+  if(MODE === "code" || MODE === "hw"){ updateStat(); }
+  else if(!MODE){ buildPool(); render(); }
+}
 function pushNow(){
   syncTimer = null;
   if(!syncable()) return;
   if(syncing){ syncDirty = true; return; }
   syncing = true;
-  var my = uid;
-  fetch(WB_API + "/api/wb?uid=" + encodeURIComponent(my), {
+  var my = uid, myTok = token;
+  fetch(WB_API + "/api/wb", {
     method: "PUT",
-    headers: {"Content-Type": "application/json"},
+    headers: authHeaders(),
     body: JSON.stringify({data: packData()})
   }).then(function(r){
-    if(r.ok){ syncStatus("✓ 已同步 " + new Date().toLocaleTimeString()); }
-    else { syncStatus("同步失败 " + r.status + (r.status === 400 ? "（数据过大）" : ""), 1); }
-  }).catch(function(){ syncStatus("服务器连不上，已存本机", 1); })
-  .then(function(){
+    return r.json().catch(function(){ return {}; }).then(function(j){ return {ok: r.ok, st: r.status, j: j}; });
+  }).then(function(o){
+    if(!o.ok){
+      if(o.st === 401){ authExpired(); return; }
+      syncStatus("同步失败 " + o.st + (o.st === 413 ? "（数据过大）" : ""), 1);
+      return;
+    }
+    var ch = 0;
+    if(o.j && o.j.v === 3){ ch = mergeData(o.j); }   // 服务端按时间戳合并后的权威结果
+    if(ch) refreshBySync();
+    if(uid === my && token === myTok) syncStatus("✓ 已同步 " + new Date().toLocaleTimeString(), 0);
+  }).catch(function(){
+    syncStatus("服务器连不上，已存本机", 1);
+  }).then(function(){
     syncing = false;
     if(syncDirty && uid === my){ syncDirty = false; syncPush(); }
   });
 }
-function mergeData(data){
-  var changed = 0, rw, rd, rc, rcw, rhw;
-  if(!data || typeof data !== "object") return 0;
-  if(data.v === 2 && data.wrong && typeof data.wrong === "object"){
-    rw = data.wrong; rd = data.done || {}; rc = data.codes || {}; rcw = data.cw || {}; rhw = data.hw || {};
-  } else {
-    rw = data; rd = {}; rc = {}; rcw = {}; rhw = {}; // 兼容旧格式：远端只存了错题表
-  }
-  Object.keys(rw).forEach(function(k){
-    var r = rw[k], l = wrong[k];
-    if(!r || typeof r !== "object") return;
-    if(!l){ wrong[k] = {w: r.w || 0, s: r.s || 0}; changed++; }
-    else if((r.w || 0) > (l.w || 0) || ((r.w || 0) === (l.w || 0) && (r.s || 0) > (l.s || 0))){
-      wrong[k] = {w: Math.max(r.w || 0, l.w || 0), s: Math.max(r.s || 0, l.s || 0)}; changed++;
+function mergeV3(d){
+  var changed = 0, mem = secMem();
+  ["wrong","done","codes","cw","hw"].forEach(function(s){
+    var rd = (d.data && d.data[s]) || {}, rt = (d.ts && d.ts[s]) || {};
+    var base = SYNC_BASES[s], obj = mem[s] || {}, ts = loadTs(base), hit = false, keys = {};
+    Object.keys(rd).forEach(function(k){ keys[k] = 1; });
+    Object.keys(rt).forEach(function(k){ keys[k] = 1; });
+    Object.keys(keys).forEach(function(k){
+      var rts = Number(rt[k] || 0), lts = Number(ts[k] || 0);
+      if(rts > lts){
+        if(rd[k] === null || rd[k] === undefined){ if(Object.prototype.hasOwnProperty.call(obj, k)) delete obj[k]; }
+        else { obj[k] = rd[k]; }
+        ts[k] = rts; hit = true; changed++;
+      }
+    });
+    if(hit){
+      mem[s] = obj;
+      try { localStorage.setItem(skey(base), JSON.stringify(obj)); } catch(e){}
+      saveTs(base, ts);
     }
   });
-  Object.keys(rd).forEach(function(k){
-    if(rd[k] && !done[k]){ done[k] = true; changed++; }
+  if(changed){ wrong = mem.wrong; done = mem.done; codes = mem.codes; codeWrong = mem.cw; hwWrong = mem.hw; }
+  return changed;
+}
+function mergeData(d){
+  if(!d || typeof d !== "object") return 0;
+  if(d.v === 3 && d.data && d.ts) return mergeV3(d);
+  /* 兼容旧格式（v1 错题表 / v2 整包）：只补本地空缺，时间戳记为 1（低于任何本机新写入） */
+  var changed = 0, rw, rd, rc, rcw, rhw;
+  if(d.v === 2 && d.wrong && typeof d.wrong === "object"){
+    rw = d.wrong; rd = d.done || {}; rc = d.codes || {}; rcw = d.cw || {}; rhw = d.hw || {};
+  } else {
+    rw = d; rd = {}; rc = {}; rcw = {}; rhw = {};
+  }
+  function put(base, obj, k, v){
+    var ts = loadTs(base);
+    if(ts[k] && ts[k] > 1) return;
+    if(Object.prototype.hasOwnProperty.call(obj, k)) return;
+    obj[k] = v; ts[k] = 1; saveTs(base, ts); changed++;
+    try { localStorage.setItem(skey(base), JSON.stringify(obj)); } catch(e){}
+  }
+  Object.keys(rw).forEach(function(k){
+    var r = rw[k]; if(!r || typeof r !== "object") return;
+    var ts = loadTs(WKEY);
+    if(!wrong[k]){ wrong[k] = {w: r.w || 0, s: r.s || 0}; ts[k] = 1; saveTs(WKEY, ts); changed++; }
+    else if((r.w || 0) > (wrong[k].w || 0)){ wrong[k] = {w: r.w || 0, s: Math.max(r.s || 0, wrong[k].s || 0)}; ts[k] = 1; saveTs(WKEY, ts); changed++; }
   });
-  Object.keys(rc).forEach(function(k){
-    if(typeof rc[k] === "string" && rc[k] && !codes[k]){ codes[k] = rc[k]; changed++; }
-  });
-  Object.keys(rcw).forEach(function(k){
-    var r = rcw[k], l = codeWrong[k];
-    if(r && typeof r === "object" && (!l || (r.w||0) > (l.w||0))){ codeWrong[k] = {w: r.w||0}; changed++; }
-  });
-  Object.keys(rhw).forEach(function(k){
-    var r = rhw[k], l = hwWrong[k];
-    if(r && typeof r === "object" && (!l || (r.w||0) > (l.w||0))){ hwWrong[k] = {w: r.w||0}; changed++; }
-  });
+  Object.keys(rd).forEach(function(k){ if(rd[k]) put(KEY, done, k, true); });
+  Object.keys(rc).forEach(function(k){ if(typeof rc[k] === "string" && rc[k]) put(CK, codes, k, rc[k]); });
+  Object.keys(rcw).forEach(function(k){ var r = rcw[k]; if(r && typeof r === "object") put(CWKEY, codeWrong, k, {w: r.w || 0}); });
+  Object.keys(rhw).forEach(function(k){ var r = rhw[k]; if(r && typeof r === "object") put(HWKEY, hwWrong, k, {w: r.w || 0}); });
   return changed;
 }
 function syncPull(silent){
-  if(!syncable()){ if(!silent) syncStatus("先填同步ID", 1); return; }
+  if(!syncable()){ if(!silent) syncStatus("请先登录账号", 1); return; }
   var my = uid, seq = ++pullSeq;
-  fetch(WB_API + "/api/wb?uid=" + encodeURIComponent(my))
+  fetch(WB_API + "/api/wb", {headers: authHeaders()})
     .then(function(r){ return r.ok ? r.json() : Promise.reject(r.status); })
     .then(function(j){
       if(seq !== pullSeq || my !== uid) return;
       var changed = mergeData(j.data || {});
-      saveObj(KEY, done); saveObj(CK, codes); saveObj(WKEY, wrong);
-      saveObj(CWKEY, codeWrong); saveObj(HWKEY, hwWrong);
-      var smsg = changed ? ("✓ 已拉取（合并 " + changed + " 项）") : "✓ 已是最新";
-      if(MODE === "code" || MODE === "hw"){ updateStat(); } else { buildPool(); render(); }
-      syncStatus(smsg, 0);
-      if(changed) syncPush();
+      if(changed){
+        refreshBySync();
+        syncStatus("✓ 已拉取（合并 " + changed + " 项）", 0);
+        syncPush();
+      } else {
+        syncStatus("✓ 已是最新", 0);
+      }
     })
-    .catch(function(e){ if(seq === pullSeq) syncStatus("拉取失败 " + e, 1); });
+    .catch(function(e){
+      if(seq !== pullSeq) return;
+      if(e === 401){ authExpired(); return; }
+      syncStatus("拉取失败 " + e, 1);
+    });
 }
 function syncStatus(t, isErr){
   var el = document.getElementById("wsynctip");
   if(el){ el.textContent = t; el.style.color = isErr ? "#a11" : "var(--mid)"; }
 }
-function setUid(){
-  var el = document.getElementById("wuid");
-  var v = el ? el.value.trim() : "";
-  if(v.length > 64) v = v.slice(0, 64);
-  if(v === uid){ if(v) syncPull(); return; }
-  if(syncTimer){ clearTimeout(syncTimer); syncTimer = null; pushNow(); }
-  uid = v;
-  try { localStorage.setItem(UIDKEY, uid); } catch(e){}
-  pullSeq++;
+function syncNow(){ if(!syncable()) return; syncStatus("同步中…", 0); syncPull(); }
+function loadAll(){
+  done = loadObj(KEY); codes = loadObj(CK); wrong = loadObj(WKEY);
+  codeWrong = loadObj(CWKEY); hwWrong = loadObj(HWKEY);
+}
+function resetPracticeUI(){
   if(MODE || CUR_CODE || CUR_HW >= 0){
     MODE = ""; CUR_CODE = null; CUR_HW = -1;
     var pr = document.getElementById("practice");
     if(pr){ pr.style.display = "none"; pr.innerHTML = ""; }
-    document.getElementById("tabs").style.display = "";
+    var tb = document.getElementById("tabs"); if(tb) tb.style.display = "";
   }
-  done = loadObj(KEY); codes = loadObj(CK); wrong = loadObj(WKEY);
-  codeWrong = loadObj(CWKEY); hwWrong = loadObj(HWKEY);
+}
+function rawKeyFor(base, id){ return id ? base + "::" + id : base; }
+/* 换账号时，把本机匿名/旧同步ID 的数据带入空的账号空间（已有账号数据则不覆盖） */
+function carryOldData(oldUid){
+  if(oldUid === uid) return;
+  var bases = [KEY, CK, WKEY, CWKEY, HWKEY], hasOld = false, i;
+  for(i = 0; i < bases.length; i++){
+    try { if(localStorage.getItem(rawKeyFor(bases[i], oldUid))) { hasOld = true; break; } } catch(e){}
+  }
+  if(!hasOld) return;
+  for(i = 0; i < bases.length; i++){
+    try { if(localStorage.getItem(skey(bases[i]))) return; } catch(e){}
+  }
+  var now = Date.now();
+  for(i = 0; i < bases.length; i++){
+    var b = bases[i], raw = null;
+    try { raw = localStorage.getItem(rawKeyFor(b, oldUid)); } catch(e){}
+    if(raw === null) continue;
+    try { localStorage.setItem(skey(b), raw); } catch(e){ continue; }
+    var obj = {}, ts = {};
+    try { obj = JSON.parse(raw) || {}; } catch(e){}
+    Object.keys(obj).forEach(function(k){ ts[k] = now; });
+    saveTs(b, ts);
+  }
+}
+function applyAuth(j){
+  var oldUid = uid;
+  token = j.token || ""; uname = j.name || ""; uid = j.uid || ("a:" + uname);
+  try { localStorage.setItem(TKEY, token); localStorage.setItem(NKEY, uname); localStorage.setItem(UIDKEY, uid); } catch(e){}
+  carryOldData(oldUid);
+  pullSeq++;
+  loadAll();
+  resetPracticeUI();
   buildPool(); render();
-  if(uid){ syncPull(); } else syncStatus("");
+  syncStatus("✓ 已登录：" + uname + "，正在同步…", 0);
+  syncPull();
+}
+function authReq(path, body){
+  return fetch(WB_API + path, {
+    method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)
+  }).then(function(r){
+    return r.json().catch(function(){ return {}; }).then(function(j){
+      if(!r.ok) throw new Error(j.error || ("HTTP " + r.status));
+      return j;
+    });
+  });
+}
+function doAuth(mode){
+  var uEl = document.getElementById("wuser"), pEl = document.getElementById("wpass");
+  var name = uEl ? uEl.value.trim() : "";
+  var pass = pEl ? pEl.value : "";
+  if(name.length < 2){ syncStatus("用户名至少 2 位", 1); return; }
+  if(pass.length < 6){ syncStatus("密码至少 6 位", 1); return; }
+  var isReg = (mode === 2);
+  syncStatus(isReg ? "注册中…" : "登录中…", 0);
+  authReq(isReg ? "/api/auth/register" : "/api/auth/login", {name: name, password: pass})
+    .then(applyAuth)
+    .catch(function(e){ syncStatus((isReg ? "注册失败：" : "登录失败：") + e.message, 1); });
+}
+function authExpired(){
+  token = ""; uname = ""; uid = "";
+  try { localStorage.removeItem(TKEY); localStorage.removeItem(NKEY); localStorage.removeItem(UIDKEY); } catch(e){}
+  pullSeq++;
+  loadAll(); resetPracticeUI();
+  buildPool(); render();
+  syncStatus("登录已过期，请重新登录", 1);
+}
+function doLogout(){
+  var t = token;
+  if(t && WB_API){
+    fetch(WB_API + "/api/auth/logout", {method: "POST", headers: {"Authorization": "Bearer " + t}}).catch(function(){});
+  }
+  token = ""; uname = ""; uid = "";
+  try { localStorage.removeItem(TKEY); localStorage.removeItem(NKEY); localStorage.removeItem(UIDKEY); } catch(e){}
+  pullSeq++;
+  loadAll(); resetPracticeUI();
+  buildPool(); render();
+  syncStatus("已退出，进度仍保存在本机", 0);
+}
+function verifySession(){
+  fetch(WB_API + "/api/auth/me", {headers: authHeaders()})
+    .then(function(r){ if(!r.ok) throw r.status; return r.json(); })
+    .then(function(j){ uname = j.name || uname; try { localStorage.setItem(NKEY, uname); } catch(e){} syncPull(true); })
+    .catch(function(){ authExpired(); });
 }
 
 var F = {paper:"all", tn:"all", onlyW:false, rnd:false};
@@ -642,8 +814,18 @@ function filterHTML(){
   var papers=["一","二","三","四","五"], tns=["单选","判断","填空","解答"];
   var h="";
   if(WB_API){
-    h+='<div class="qsync">同步ID（相当于账号，别用学号）：<input id="wuid" maxlength="64" placeholder="同一 ID 跨设备共享错题本/已掌握/代码" value="'+esc(uid)+'" onchange="setUid()">'
-      +'<button class="btn" onclick="setUid()">保存并同步</button><span id="wsynctip"></span></div>';
+    if(token && uid){
+      h+='<div class="qsync"><span>已登录：<b>'+esc(uname||uid)+'</b></span>'
+        +'<button class="btn" onclick="syncNow()">立即同步</button>'
+        +'<button class="btn ghost" onclick="doLogout()">退出</button><span id="wsynctip"></span></div>';
+    } else {
+      h+='<div class="qsync"><span>账号（登录后跨设备同步错题本/已掌握/代码）：</span>'
+        +'<input id="wuser" maxlength="20" placeholder="用户名" autocomplete="username">'
+        +'<input id="wpass" type="password" maxlength="72" placeholder="密码（至少 6 位）" autocomplete="current-password" onkeydown="if(event.keyCode==13)doAuth(1)">'
+        +'<button class="btn" onclick="doAuth(1)">登录</button>'
+        +'<button class="btn ghost" onclick="doAuth(2)">注册</button>'
+        +'<span id="wsynctip"></span></div>';
+    }
   }
   h+='<div class="qfilters"><span style="font-size:12px;color:var(--mid);align-self:center">卷：</span>';
   h+='<button class="chip '+(F.paper==="all"?"on":"")+'" onclick="selChip(\'paper\',\'all\')">全部</button>';
@@ -717,9 +899,8 @@ function renderQ(){
   document.getElementById("quiz").innerHTML=h;
 }
 buildPool();
-
 render();
-if(syncable()) syncPull(true);
+if(token && uid && WB_API) verifySession();
 </script>
 </body>
 </html>
