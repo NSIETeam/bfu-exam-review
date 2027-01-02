@@ -561,9 +561,9 @@ function syncPull(silent){
       var changed = mergeData(j.data || {});
       saveObj(KEY, done); saveObj(CK, codes); saveObj(WKEY, wrong);
       saveObj(CWKEY, codeWrong); saveObj(HWKEY, hwWrong);
-      syncStatus(changed ? ("✓ 已拉取（合并 " + changed + " 项）") : "✓ 已是最新", 0);
-      if(MODE === "code" || MODE === "hw"){ updateStat(); }
-      else { buildPool(); render(); }
+      var smsg = changed ? ("✓ 已拉取（合并 " + changed + " 项）") : "✓ 已是最新";
+      if(MODE === "code" || MODE === "hw"){ updateStat(); } else { buildPool(); render(); }
+      syncStatus(smsg, 0);
       if(changed) syncPush();
     })
     .catch(function(e){ if(seq === pullSeq) syncStatus("拉取失败 " + e, 1); });
